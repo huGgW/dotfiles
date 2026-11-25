@@ -5,6 +5,7 @@
     "compaction": {
         "auto": true
     },
+    "instructions": ["AGENTS.local.md"],
     "experimental": {
         "todo": true,
         "schedules": true,
@@ -103,7 +104,36 @@
         }
     ],
     "plugins": [
-        "@tarquinen/opencode-dcp@latest",
+        // Disabled while using Blackhole for context management.
+        // "@tarquinen/opencode-dcp@latest",
+        {
+            "package": "opencode-blackhole",
+            "options": {
+                "compaction": {
+                    "handoff": true,
+                    "handoffModel": {
+                        "providerID": "openai",
+                        "id": "gpt-6-luna-fast"
+                    }
+                },
+                "memory": {
+                    "enabled": true,
+                    "sessionFallback": true,
+                    "observerModel": {
+                        "providerID": "openai",
+                        "id": "gpt-6-luna-fast"
+                    },
+                    "reflectorModel": {
+                        "providerID": "openai",
+                        "id": "gpt-6-luna-fast"
+                    },
+                    "dropperModel": {
+                        "providerID": "openai",
+                        "id": "gpt-6-luna-fast"
+                    }
+                }
+            }
+        },
         {
             "package": "@plannotator/opencode@latest",
             "options": {
