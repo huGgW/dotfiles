@@ -27,10 +27,12 @@ stow_common() {
 
 stow_macos() {
     mkdir -p "$HOME/.config/karabiner"
+    mkdir -p "$HOME/.config/rex"
 
     $StowOnHome \
         aerospace \
         karabiner \
+        rex \
         hammerspoon
 }
 
