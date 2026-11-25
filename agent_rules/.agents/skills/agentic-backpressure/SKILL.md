@@ -64,8 +64,15 @@ covering all in-scope changes needing review; do not hide existing in-scope work
 by choosing a convenient base. Protected out-of-scope work remains untouched.
 
 Project a sufficient user-approved plan directly into the contract: skip a
-planning worker. Preserve terminology, sequence, conditions, ownership, public
-API, and non-goals. A materially new plan needs user agreement before patching.
+planning worker. When an approved plan file exists (e.g. from `implementation-planner`),
+project from that file, never from a chat re-summary, and record plan path,
+`plan_hash` (sha256 of the file), and the review record path under Authority. The
+plan's File boundary becomes contract Scope. Preserve terminology, sequence,
+conditions, ownership, public API, and non-goals. A materially new plan needs user
+agreement before patching.
+
+When no sufficient user-approved plan exists, route planning and the user interview
+to `implementation-planner`, then project its plan file; do not patch meanwhile.
 
 Projection also tests the plan. A decision is unresolved, even if nobody flagged
 it, when a criterion cannot be made checkable, linked fields conflict, or plausible
@@ -75,10 +82,9 @@ public API, or criteria become recorded plan assumptions, not questions. Proceed
 when nothing remains; only the manager asks the user about what does.
 
 One independent decision gets one focused question. Several or dependent decisions
-need a user interview that stress-tests the plan: discover/load an available
-capability through supported host tools; if none, ask in rounds every decision whose
-prerequisites are settled, each with a recommended answer. The scope above bounds
-any loaded capability. Stop when every contract field projects without invention
+need a user interview that stress-tests the plan: use `implementation-planner`;
+if unavailable, ask in rounds every decision whose prerequisites are settled, each
+with a recommended answer. The scope above bounds the interview. Stop when every contract field projects without invention
 and the user confirms; record answers as decisions before freezing.
 
 Keep `BACKPRESSURE.md` as a current summary, not a history ledger. Required fields
@@ -157,6 +163,15 @@ material scope uncertainty, or explicit user requirements. Security, migration,
 data-loss, concurrency, or production risk may trigger it; file count alone does
 not. Hash the exact plan and use a fresh `plan-reviewer`. Repeated unresolved
 findings follow the anti-loop stop rather than triggering endless new reviews.
+
+Plan-review evidence (the plan's review record) is reusable iff all hold: its
+`plan_hash` equals sha256 of the currently accepted plan file; every profile required
+by the tier (and any the gate requires) is `COMPLETE`; no BLOCKER remains open
+(open = not accepted-and-applied within the reviewed hash, nor disputed/escalated
+with a recorded user decision). Otherwise run a fresh `plan-reviewer` only for the
+missing or changed profile coverage, choosing profiles by tier (small `readiness`;
+normal adds `comprehension`; risky adds `critic`); never rerun the whole planner.
+The gate stays conditional.
 
 Early targeted verification or focused review is conditional on multiple coherent
 slices, load-bearing uncertainty, or high repair risk where feedback changes the

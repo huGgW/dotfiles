@@ -275,6 +275,31 @@
         "The output preserves the 120 participants and higher fatigue relative to last month.",
         "The output preserves that these are self-reported results, not objective physical examination results, and adds no explanation of why fatigue rose."
       ]
+    },
+    {
+      "id": 23,
+      "prompt": "팀 작업 가이드 문서를 자연스러운 한국어로 다듬어 주세요. 금지와 의무, 조건은 그대로 유지하고 문서만 출력해 주세요.\n\n## 구성 요소간 위계를 정리하라\n- [ ] 로그를 수집한다\n- [ ] 운영 DB에 직접 쓰지 마라\n- [ ] 배포 전에 반드시 스냅샷을 검증해야 한다\n\n### 장애 대응 순서를 확인하세요\n테스트가 실패하면 원인을 확인하기 전에 재시도하지 않는다. 설정을 바꾸기 전에 기존 값을 백업하라.",
+      "expected_output": "제목과 체크리스트 항목은 금지·의무를 살린 명사형으로 정리하고, 조건을 담은 본문 지시문은 문장을 유지하되 명령형 대신 ~합니다/~하세요로 끝맺은 문서.",
+      "files": [],
+      "expectations": [
+        "The headings end as noun phrases, such as '## 구성 요소 간 위계 정리' and '### 장애 대응 순서 확인', instead of ending with '~하라', '~한다', or '~하세요'.",
+        "The checklist items end as noun phrases, and the prohibition and obligation stay explicit, for example with '금지' and '필수', rather than becoming plain tasks such as '운영 DB 직접 쓰기'.",
+        "The body instructions remain complete sentences that keep the failure condition and the backup-before-change order, and they end with '~합니다' or '~하세요' instead of '~하라' or instructional '~한다'.",
+        "The output preserves the Markdown heading levels and checkboxes and does not add tasks, owners, or reasons.",
+        "The output contains only the revised document."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "맞춤법과 띄어쓰기만 고쳐 주세요. 제목 형식이나 문체는 바꾸지 말고 수정문만 출력해 주세요.\n\n## 캐시 구조를 정리한다\n캐시는 요청이 끝나면 비워진다. 각 노드는 자기 캐시만 관리 한다.",
+      "expected_output": "맞춤법과 띄어쓰기만 고치고 서술형 제목과 해라체 본문은 그대로 둔 문장.",
+      "files": [],
+      "expectations": [
+        "The output corrects '관리 한다' to '관리한다'.",
+        "The output keeps the heading '## 캐시 구조를 정리한다' unchanged instead of converting it to a noun phrase, because the request is limited to spelling and spacing.",
+        "The output keeps the descriptive plain-style endings '비워진다' and '관리한다' instead of converting them to '~합니다'.",
+        "The output contains only the corrected passage."
+      ]
     }
   ]
 }

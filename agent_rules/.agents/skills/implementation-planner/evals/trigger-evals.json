@@ -1,0 +1,74 @@
+[
+  {
+    "query": "ENG-481 이슈 구현 계획 세워줘. 코드베이스랑 설계 문서 보고, 나랑 결정할 것들 정리하면서 계획 파일 만들어줘.",
+    "should_trigger": true
+  },
+  {
+    "query": "plan this issue before we implement: add idempotency keys to webhook retries. Investigate the repo, show me the approach visually, and ask what you need to decide.",
+    "should_trigger": true
+  },
+  {
+    "query": "구현 계획 세워줘. Linear 이슈 CH-1203 기준으로 소스 신뢰도 따져서 상세 설계하고, 계획 리뷰까지 받은 다음 승인받자.",
+    "should_trigger": true
+  },
+  {
+    "query": "I need an implementation plan for ticket PLAT-77 that goes through a few rounds of discussion with me and then gets a fresh-context review before anyone writes code.",
+    "should_trigger": true
+  },
+  {
+    "query": "이 변경 상세 설계 먼저 하자. mermaid로 현재 구조랑 바뀔 구조 보여주고, 정해야 할 것들 번호 매겨서 추천안과 같이 물어봐.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design this change before we implement it: split the notification sender so retries own their state. Produce a reviewed plan file with file boundary, acceptance criteria, and checks, then render the Linear comment view without posting it.",
+    "should_trigger": true
+  },
+  {
+    "query": "이슈 구현 계획을 확정하고 BACKPRESSURE.md에 넣을 수 있게 Goal, 범위, AC, CK 형태로 정리해줘. 승인된 계획 파일 기준으로 뽑을 수 있게 먼저 계획부터 합의하자.",
+    "should_trigger": true
+  },
+  {
+    "query": "Design a new multi-tenant webhook platform from scratch. Start with problem definition, compare architecture options, and build a full design document tree.",
+    "should_trigger": false
+  },
+  {
+    "query": "우리 결제 시스템 전체 아키텍처를 어떻게 바꿀지 요구사항부터 상위 설계까지 단계적으로 설계해줘.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review the existing plan at `.scratch/plans/ENG-481.md` with the readiness profile and report findings. Do not rewrite it.",
+    "should_trigger": false
+  },
+  {
+    "query": "이 계획 문서 검토만 해줘. 기존 계획이 합의된 결정에서 벗어나는지, 마이그레이션 롤백 소유자가 있는지 확인하고 수정은 하지 마.",
+    "should_trigger": false
+  },
+  {
+    "query": "Review PR #812 against main. Inspect the diff for correctness, security regressions, and missing tests with file and line findings.",
+    "should_trigger": false
+  },
+  {
+    "query": "코드 리뷰해줘. 현재 브랜치에서 바뀐 Go 파일의 race condition과 에러 처리 문제를 찾아줘.",
+    "should_trigger": false
+  },
+  {
+    "query": "The plan in `.scratch/plans/ENG-224.md` is already approved and reviewed. Implement it now within its file boundary and run the listed checks.",
+    "should_trigger": false
+  },
+  {
+    "query": "승인된 계획대로 바로 구현해줘. 계획 파일은 .scratch/plans/CH-88.md 이고 파일 경계 안에서만 수정해.",
+    "should_trigger": false
+  },
+  {
+    "query": "Use agentic backpressure for this migration: create BACKPRESSURE.md, pick the profile and retry budget, dispatch fresh workers and reviewers, and route repairs.",
+    "should_trigger": false
+  },
+  {
+    "query": "Turn the approved architecture spec into reviewable Linear sub-issues with blockers and vertical slices. Draft the breakdown before publishing.",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix this typo in the README and rename the variable `cnt` to `count` in utils.go. No plan needed.",
+    "should_trigger": false
+  }
+]

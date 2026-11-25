@@ -30,6 +30,9 @@ Read and act in the same invocation, without an identity-only handshake.
 
 ## Planning Worker (Only When Needed)
 
+User-facing planning belongs in the main session via `implementation-planner`.
+Use this worker only for non-interactive drafting that still needs it.
+
 ```text
 Do not edit files. Propose the smallest coherent approach/slices, expected files,
 decision/constraint/criterion coverage, unresolved load-bearing choices, checks,
@@ -97,14 +100,24 @@ unverified areas, residual risks. Do not edit, choose repair ownership, issue a
 protocol gate verdict, broaden authority, or treat COMPLETE as approval.
 ```
 
+Input discipline (fresh-context reviewer sees artifacts, not the manager's story):
+pass artifact paths and let the reviewer read them; never a manager paraphrase of
+the plan, criteria, or sources as authority, and no transcripts. Omit worker
+rationale, or label it as hypotheses to verify.
+
 Role deltas:
 
-- **Plan:** exact plan sections; cover user-source
-  alignment, scope/ownership/API, repository fit, load-bearing and superseded
-  decisions. Findings requiring material plan changes need renewed agreement.
+- **Plan:** `plan-reviewer` fields: profile (`comprehension` | `readiness` |
+  `critic`), plan path + sha256, source paths, prior findings. `comprehension`
+  receives the plan file only (no repo or sources); `readiness`/`critic` also get
+  sources and repository. Cover user-source alignment, scope/ownership/API,
+  repository fit, load-bearing and superseded decisions. Findings requiring
+  material plan changes need renewed agreement.
 - **Final:** every changed path and cross-file behavior from immutable base to
-  frozen candidate; current mechanical evidence. Include simplicity/risk lenses
-  together when triggered. Cannot inherit any worker or prior reviewer transcript.
+  frozen candidate; current mechanical evidence. Pass the plan's File boundary
+  (contract Scope) as authoritative context; changes outside it are findings.
+  Include simplicity/risk lenses together when triggered. Cannot inherit any
+  worker or prior reviewer transcript.
 - **Early focused:** exact risk_delta/blocker_delta and sequencing trigger. Cover
   only declared delta plus justified regression scope; never claim final approval.
 

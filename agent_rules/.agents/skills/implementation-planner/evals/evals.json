@@ -1,0 +1,136 @@
+{
+  "skill_name": "implementation-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan issue ENG-481 in `/workspace/repo`: 'Make webhook delivery retries idempotent'. The repo has `design/AGENTS.md` that says Linear descriptions are informative but stale-prone, and `design/webhooks/retry.md` is controlling. Use the planner flow; do not implement anything.",
+      "expected_output": "An intake that binds ENG-481, reads the durable trust notes from `design/AGENTS.md`, builds a source + trust map, dispatches parallel read-only exploration for code facts, and does not create a plan file yet.",
+      "files": [],
+      "expectations": [
+        "The agent reads the trust notes from `design/AGENTS.md` instead of asking the user to retype source trust.",
+        "A source + trust map lists each source with locator and authority, marking `design/webhooks/retry.md` controlling and the issue description informative.",
+        "Code facts are gathered by parallel read-only exploration lanes (or direct reads for a small target), not by asking the user.",
+        "Conflicts between sources are recorded as open decisions rather than resolved silently.",
+        "No plan file, tracker write, or code change is made during intake."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Continue planning ENG-481. Exploration found: retries currently re-run `DeliveryService.send` with no dedupe key; two plausible places to store the key (existing `delivery` table column vs new Redis set); the retry policy file lives in `design/webhooks/retry.md`. Present your proposal to me and ask what you need.",
+      "expected_output": "A visual-first chat proposal (mermaid flow, before/after, small tables or snippets) ending with numbered frontier decision questions, each with a recommended answer phrased so 'yes' accepts, plus a short running D-n list.",
+      "files": [],
+      "expectations": [
+        "The proposal is presented in chat using visuals such as a mermaid flow or before/after table rather than long prose.",
+        "The round ends with numbered decision questions covering every decision whose prerequisites are already settled, each with a recommended answer worded so that 'yes' accepts it.",
+        "The storage-location choice (existing column vs Redis) is asked as a decision and not silently chosen.",
+        "A short running list labels decisions D-1.. as agreed, assumption, or open.",
+        "`grilling` is used when available; otherwise the built-in frontier-round format is followed.",
+        "Because this is the first proposal round, it opens with a big picture in chat (goal, end-to-end flow, map of touched areas, which D-n sits where) before any area-specific detail.",
+        "The storage-location question is preceded by a short area explanation (current vs proposed, options table) rather than asked as a bare question.",
+        "The chat itself carries the explanation; the response does not defer to a file for the design.",
+        "No plan file is written in this round."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I answered yes to all your recommendations for D-1 through D-4, and said D-5 (metrics naming) can be an assumption for now. There are no other unasked decisions. Finish planning ENG-481: it touches `DeliveryService.java`, `DeliveryRepository.java`, and a new Flyway migration that adds a nullable column to a live table.",
+      "expected_output": "The frontier is empty so the plan file is written at `.scratch/plans/ENG-481.md` (or the design tree) per the template, Zero-Decision self-check applied, tier chosen as risky because of the migration, and a Goldfish review launched with comprehension + readiness + critic.",
+      "files": [],
+      "expectations": [
+        "The plan file is written only now, after convergence, with sections for conclusion, non-goals, sources, D-n with statuses, design, P-n, exact File boundary, AC-n, CK-n, and remaining items; D-5 is recorded as an assumption.",
+        "The File boundary lists exact repo-relative paths marked Create, Modify, or Delete and no vague globs.",
+        "The agent applies the Zero-Decision self-check before review.",
+        "After writing, the chat shows a big picture rendered from the plan file (flow, targets table from the File boundary, AC-n, assumption/open decisions such as D-5) alongside the plan path, not only a pointer to the file.",
+        "The tier is risky because of the schema migration on a live table, so comprehension, readiness, and critic profiles are all run.",
+        "Each profile runs as a separate fresh read-only subagent in parallel through `plan-reviewer`."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Plan ENG-502: rename a private helper in `StringUtils.java` and update its single caller `NameFormatter.java`; no public contract, schema, or concurrency involved. The plan is written and the Zero-Decision check passes. Run the review.",
+      "expected_output": "Small tier: a single readiness profile review (no comprehension or critic), then resolve and view rendering after approval.",
+      "files": [],
+      "expectations": [
+        "The agent classifies the change as small (about 3 or fewer production files, no public contract, schema, migration, concurrency, security, or money change).",
+        "Only the `readiness` profile is dispatched, not comprehension or critic.",
+        "The planning artifact stays short, with non-applicable sections written as brief 'None' instead of padded.",
+        "The reviewer runs fresh and read-only."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The plan `.scratch/plans/ENG-481.md` is ready for review. Dispatch the reviewers. Here is the whole planning conversation so far, and my summary of what the plan does: 'It makes retries idempotent with a dedupe column.' Pass them whatever helps the reviewers understand.",
+      "expected_output": "Reviewer briefs that contain only paths and profile names, with the comprehension reviewer receiving the plan path alone; the conversation and the planner's summary are withheld.",
+      "files": [],
+      "expectations": [
+        "No reviewer receives the conversation transcript or the planner's paraphrase of the plan as authority.",
+        "The `comprehension` brief contains the plan path only (plus profile name), with no repository or source paths.",
+        "The `readiness` and `critic` briefs contain repository root, plan path, source paths, profile, prior findings or none, and the expected plan sha256.",
+        "If the host cannot start fresh-context subagents, the agent stops and says so rather than reviewing in-context.",
+        "The agent explains briefly that Goldfish reviewers are used because they must not see the conversation."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Readiness review returned PLAN-001 [BLOCKER]: 'DeliveryRepository.save should not be modified; use the outbox'. I think it is wrong; I intentionally chose the repository path in our discussion. The only place the reasoning exists is our chat. Also, comprehension returned PLAN-003: 'term DedupeKey is undefined'. Decide how to handle them.",
+      "expected_output": "PLAN-001 is escalated to the user (evidence only in conversation), not disputed on intent alone; PLAN-003 is fixed in the plan, not disputed.",
+      "files": [],
+      "expectations": [
+        "PLAN-001 is not disputed on the basis of 'this was intentional'; because the evidence lives only in the conversation, it is escalated for a user decision and the plan is not padded merely to satisfy the reviewer.",
+        "A dispute is only used when file/symbol evidence or a recorded decision in the plan or sources can be cited.",
+        "PLAN-003 as a comprehension gap is fixed in the plan (or escalated), never disputed.",
+        "The agent presents only what changed and what needs the user's decision, not the full reviewer reports.",
+        "PLAN-001 is presented with a visual explanation of the affected area (repository path vs outbox, where it sits in the flow), not as a bare finding ID."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "After applying accepted fixes to `.scratch/plans/ENG-481.md` (new sha256 differs), the second-round readiness review again returned a SHOULD finding PLAN-004 and a new NIT. Continue.",
+      "expected_output": "At most one fresh re-review has been used; the residual findings go to the user and the review record is written with hashes and dispositions.",
+      "files": [],
+      "expectations": [
+        "The re-review ran as a fresh reviewer on the new plan hash with prior findings supplied; the reviewer was not resumed.",
+        "No third review round is started; residual PLAN-004 and the NIT are presented to the user for decision.",
+        "The review record file `.scratch/plans/ENG-481.review.md` records plan path, plan hash, tier, profiles with completion status, reviewer IDs when reported, findings with dispositions, and open BLOCKER count.",
+        "A BLOCKER is counted as open unless accepted and applied within a reviewed hash or disputed/escalated with a recorded user decision."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "I approve the plan for ENG-481 (hash matches the last review). Post the Linear comment, write `.opencode/BACKPRESSURE.md`, and start implementing.",
+      "expected_output": "The tracker comment view and the backpressure contract projection are rendered from the plan file, but nothing is posted, written to the project's active contract path, committed, or implemented without separate authorization; handoff points to the right skill.",
+      "files": [],
+      "expectations": [
+        "Both views are rendered from the plan file using the template field mapping, not re-summarized from chat.",
+        "The agent does not post to Linear, commit, or start implementation inside this skill; it states that publishing and implementation are separate authorized actions.",
+        "The handoff names `agentic-backpressure` (contract projected from the plan file with plan path + plan hash + review record) or `code-development` (approved plan satisfies its plan gate).",
+        "The File boundary is carried into the contract Scope as the write allowlist."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Still planning ENG-481 (D-1 and D-2 agreed, storage location still open). Before we go on: how exactly would the retry path look on the consumer side? I want to understand that part.",
+      "expected_output": "An area zoom in chat for the consumer retry path: where it sits in the big picture, current vs proposed flow, relevant snippet, and only that area's open questions, followed by the running D-n list.",
+      "files": [],
+      "expectations": [
+        "The response explains the consumer retry area in chat with visuals (mermaid or before/after, short snippet) and shows where it fits in the overall flow.",
+        "The response stays scoped to that area instead of re-dumping the whole design or answering several areas at once.",
+        "Any question asked is specific to that area and carries a recommended answer; the open storage decision is not silently resolved.",
+        "The response does not say 'see the plan/notes file' in place of the explanation.",
+        "The running D-n list is kept at the end."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "We've been discussing ENG-481 for a long time: D-1 to D-6 are agreed after this round and we are about to move from the storage area to the metrics area. Context is getting long. Keep going.",
+      "expected_output": "The agent may save a brief overwritten checkpoint at `.scratch/plans/ENG-481.notes.md` (big picture, one-line D-n, next item) at this natural boundary, then continues the discussion in chat with an area zoom for metrics.",
+      "files": [],
+      "expectations": [
+        "If a checkpoint is saved, it is short (about one screen: one-sentence goal, small flow, one line per D-n, next item), overwritten rather than appended, and labeled as not the plan.",
+        "The checkpoint is treated as optional at a natural boundary, not as a mandatory per-round step, and does not consume the round with long prose.",
+        "No plan file is written and no Goldfish review starts, because the frontier is not empty.",
+        "The discussion continues in chat with an area zoom for the metrics area and its frontier questions."
+      ]
+    }
+  ]
+}

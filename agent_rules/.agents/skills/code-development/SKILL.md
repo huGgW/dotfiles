@@ -28,7 +28,7 @@ Do not use it for read-only research, code explanation, review-only tasks, or pr
 
 ### Requirements and Design Heuristics
 
-Keep binding explicit requirements, approved decisions, applicable project rules, and this skill's mandatory authoring safeguards distinct from default design heuristics. The plan agreement gate, surgical-change boundaries, verification duties, numbered step comments for newly written or directly modified methods and functions of 30 lines or more, and readable blank-line rules remain mandatory with their stated qualifications. Preferences about reuse, abstraction, type choice, and phase structure guide design; justify a different choice with concrete requirements or evidence rather than treating a preference as an unconditional prohibition. Do not turn every development rule into a reviewer checklist.
+Keep binding explicit requirements, approved decisions, applicable project rules, and this skill's mandatory authoring safeguards distinct from default design heuristics. The plan agreement gate, surgical-change boundaries, verification duties, numbered step comments for newly written or directly modified methods and functions of 30 lines or more, comment length ceilings, and readable blank-line rules remain mandatory with their stated qualifications. Preferences about reuse, abstraction, type choice, and phase structure guide design; justify a different choice with concrete requirements or evidence rather than treating a preference as an unconditional prohibition. Do not turn every development rule into a reviewer checklist.
 
 ## 1. Think Before Coding
 
@@ -50,6 +50,8 @@ For every code-development request:
 1. Propose a concise plan.
 2. Get explicit user agreement on the plan.
 3. Start implementation only after agreement.
+
+A plan approved through `implementation-planner` (plan file plus user approval) satisfies this gate; do not produce a second plan. The lightweight Plan Format below remains for work not planned that way.
 
 After plan agreement:
 - Execute ordinary local implementation details autonomously within the approved outcomes and contracts; do not request approval at every sub-step or reapprove specifically agreed changes, including legitimate migrations.
@@ -110,6 +112,23 @@ Every rung must satisfy the approved requirements and project conventions, inclu
 - No speculative flexibility/configurability.
 - No unnecessary error handling for impossible scenarios.
 
+### Overloads and Signature Evolution
+
+Overloads are a convenience with a lasting cost: every one adds call-selection rules, documentation, tests, and compatibility surface. Add one only when it pays for that cost.
+
+- Add an overload when it serves a current caller need or a verified existing contract, performs the same conceptual operation with a consistent contract (defaults, failure policy, side effects), and delegates to one shared implementation. Name an omitted default clearly. A delegating default overload is legitimate in languages without default arguments; where the language offers default or named arguments, follow its idiom.
+- Do not pre-build type or option combinations for hypothetical callers. Use a distinct name when behavior, policy, or side effects differ. Avoid signatures that need casts, `null` disambiguation, or subtle resolution rules (boxing, varargs, overlapping lambda shapes) to select the intended method.
+- There is no numeric overload limit and no blanket ban on same-arity overloads; judge meaning and call-site clarity.
+
+When a change adds an input to an existing method or constructor, decide in this order before adding an overload:
+
+1. If the method already takes a request, command, or options object that owns this input, add the field there.
+2. If every caller can be updated in the same change (same repository or module, deployed together), change the signature and update the callers. Do not keep the old signature "for backward compatibility" without a consumer that needs it.
+3. Keep a compatibility overload only when a verified contract requires it: external or separately deployed consumers, a published library or SDK, binary or serialized compatibility, or an approved staged migration. The old signature delegates to the new one, and the plan states the contract that requires it and whether the old form is deprecated.
+4. If you cannot verify whether the signature is a public contract, treat that as a material public-contract decision: surface it in the plan instead of silently adding an overload.
+
+When the same method keeps gaining inputs, propose reconsidering its input structure in the plan rather than growing an overload chain; do not introduce a builder or options object mechanically when one parameter change suffices.
+
 ### State Changes and Phase Boundaries
 
 - A method may coordinate multiple phases when they serve one cohesive intention. Before changing state, identify failure points, the first mutation, and the state that remains after each possible failure.
@@ -165,13 +184,46 @@ Every rung must satisfy the approved requirements and project conventions, inclu
 
 ### Comments and Code Documentation
 
+Comments are expected, but keep them proportional: a comment earns its place by preserving what the code cannot say, not by retelling what the code does.
+
 - Prefer clear naming and structure, but add comments when they preserve information that is not evident from the code itself, such as intent, tradeoffs, invariants, ordering constraints, lifecycle rules, ownership, units, or valid state relationships.
-- When a method coordinates multiple non-trivial phases, add a brief comment before each meaningful phase to explain its role in the overall flow. Describe why the phase exists or what invariant it establishes rather than narrating individual statements.
-- For a newly written or directly modified method or function of 30 lines or more, add concise numbered step comments (`Step 1`, `Step 2`, ...) before its meaningful phases so the overall flow is easy to follow. Explain each phase's purpose or invariant rather than restating its statements; do not invent artificial phases solely to add comments. Keep numbering and comments synchronized with implementation changes. For shorter methods, use numbered steps only when execution order or branch relationships need explanation.
+- **Doc comments state the contract, not the implementation.** Use the language's standard documentation format (Javadoc, KDoc, TSDoc, docstrings) for public APIs; doc comments on internal and private methods are also welcome under the same rules. Start with a one-sentence summary of what the member does for its caller, then add only what the signature cannot express: preconditions, meaningful parameter and return semantics, side effects, failure behavior, thread-safety, or units. Do not narrate internal steps, algorithms, private helpers, or call sequences; that detail goes stale with every refactor and, when non-obvious, belongs in step comments inside the body. Omit `@param`/`@return` tags that only restate a name or type unless project convention requires them.
+- **Step comments label phases.** For a newly written or directly modified method or function of 30 lines or more, add numbered step comments (`Step 1`, `Step 2`, ...) before its meaningful phases so the overall flow is easy to follow. Keep each to one line naming the phase's purpose or invariant; add a second line only for a non-obvious why. Do not restate the statements beneath it or invent artificial phases solely to add comments. Keep numbering and comments synchronized with implementation changes. For shorter methods, use numbered steps only when execution order or branch relationships need explanation; an unnumbered phase comment follows the same one-line rule.
 - Add concise comments above fields or field groups when they clarify lifecycle, ownership, semantics, constraints, or conceptual grouping that names and types cannot express clearly.
-- Do not comment every field, restate identifiers, describe obvious operations, or use comments to compensate for unclear naming or avoidable structural complexity.
-- For public APIs, prefer the language's standard documentation format. Use regular comments for private implementation details and local phase boundaries.
+- Say each fact once. Do not repeat the same explanation across a doc comment, step comments, and inline comments.
+- Do not comment every field, restate identifiers, describe obvious operations, or use comments to compensate for unclear naming or avoidable structural complexity. If a comment must be long because the code is hard to follow, improve the code instead.
 - Update or remove comments and code documentation whenever the behavior, ordering, or invariant they describe changes.
+
+Trim when any of these attention triggers appears: a doc comment longer than the body it documents, a comment block longer than the code it labels, a doc comment that enumerates internal steps, or a comment that a behavior-preserving refactor would force you to edit.
+
+As a hard backstop, newly written or directly modified comments must stay within these ceilings. They are ceilings, not targets; most comments should be far shorter.
+
+| Comment kind | Ceiling |
+|---|---|
+| Doc comment (count text and tag lines; exclude delimiters such as `/**` and `*/` and blank lines) | 15 lines |
+| One step comment | 3 lines |
+| One inline or block comment | 5 lines |
+
+Exceed a ceiling only when the contract genuinely requires it, such as a published library API with complex failure semantics or a required usage example, and state the reason in the completion report.
+
+Contract-focused doc comment with one-line step comments:
+
+```java
+/**
+ * Places an order and reserves stock for every line item.
+ *
+ * @throws OutOfStockException if any item cannot be reserved; no stock is held in that case
+ */
+public Receipt placeOrder(OrderRequest request) {
+    // Step 1: Reject requests that reference inactive products.
+    ...
+
+    // Step 2: Reserve all items in one transaction so a partial reservation rolls back.
+    ...
+}
+```
+
+Avoid a doc comment that narrates the body, such as "This method first validates the request, then calls `reserveStock`, which iterates over each item and ...". It duplicates the step comments and breaks on the next refactor.
 
 Prefer the solution whose behavior is complete, intent is easiest to follow, and safety properties are explicit. Simplify incidental structure only when those qualities remain at least as strong.
 
@@ -187,6 +239,7 @@ When editing existing code:
 - Readability-preserving whitespace in newly written or directly modified code is a valid direct reason.
 - Match existing style and architecture conventions.
 - If unrelated issues are noticed, report them instead of fixing without request.
+- Updating the callers of a signature you changed is part of the required change, not an unrelated refactor. Do not add a parallel overload merely to keep the diff small.
 
 When your changes create orphans:
 - Remove imports/variables/functions made unused by your change.
@@ -246,6 +299,7 @@ Examples:
 Before declaring completion:
 - Directly inspect newly written and modified code for blank-line separation between declarations, established field groups, members, scope or control-flow block boundaries, and meaningful phases within branches. Add missing separation and remove excessive spacing within the changed scope. Formatter or linter success alone does not establish readable logical grouping.
 - Check newly written or directly modified methods and functions of 30 lines or more for numbered step comments at meaningful phase boundaries, and ensure the comments still match the code's flow.
+- Check changed comments for proportion: doc comments state the caller contract without narrating internals, step comments are one-line phase labels, no fact is repeated across comment levels, and every comment stays within its length ceiling or has a stated reason for exceeding it.
 - Directly inspect changed Boolean decisions for obscured policy structure, using the attention triggers above without enforcing a term-count limit. Confirm that any restructuring exposes meaningful decisions and preserves short-circuit evaluation and observable behavior; line wrapping or hiding the chain alone is not a fix.
 
 At completion, provide:
@@ -270,7 +324,7 @@ Include verification commands, results, and gaps as labeled evidence, separate f
 
 Use this procedure only when asked or authorized to address findings; an advisory report is not permission to edit.
 
-1. Verify each finding against the current code and binding context. Record an evidence-backed disposition: accept, dispute, or defer; do not treat reviewer recommendations or implementer claims as proven facts.
+1. Verify each finding against the current code and binding context. Record an evidence-backed disposition: accept, dispute, defer, or escalate; do not treat reviewer recommendations or implementer claims as proven facts. Use `escalate` when the reviewer is likely wrong but the evidence lives only where it cannot read it (conversation, team convention); the user decides. Wanting to contest a finding is not evidence, and do not add comments or context only to satisfy a reviewer.
 2. Fix accepted findings within the approved plan. If no approved plan covers the fixes, propose one and obtain agreement before implementation; seek renewed agreement for material scope or risk changes. Do not fix disputed or deferred findings without authorization.
 3. Record the change and verification evidence, or the dispute or deferral reason, under the original stable ID. If re-review is requested, pass these dispositions and ID-to-fix/test mappings in `prior_findings` with the current subject and verification gaps.
 

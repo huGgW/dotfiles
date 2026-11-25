@@ -50,6 +50,11 @@ The main current session manages the run. Early slice gates are conditional on
 risk or uncertainty, not a ritual; same-role worker/verifier continuation can
 save context without making stale evidence current. The final review stays fresh.
 
+The split between a context-holding manager and fresh-context reviewers matches
+the Elephant/Goldfish idea of google/elephant-goldfish-model: the elephant keeps
+the conversation, while goldfish see only artifacts and so expose assumptions the
+manager can no longer see. This is rationale only.
+
 ## Local Adaptation
 
 The original `backpressured` plugin includes a broad flow with browser testing,

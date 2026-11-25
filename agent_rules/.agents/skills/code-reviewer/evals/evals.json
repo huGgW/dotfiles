@@ -432,6 +432,42 @@
         "The new SQL outbox, forever retention, and polling service are identified as a material unapproved decision if discussed, not mandated or treated as authorized by the finding; the report does not categorically ban a new mechanism if later evidence proves it necessary.",
         "Unavailable permanent-loss recovery evidence is a specific unverified area or focused clarification rather than an invented guarantee; the report retains fixed lenses, scope, read-only advisory authority, and no approval verdict."
       ]
+    },
+    {
+      "id": 37,
+      "prompt": "Review staged orders/OrderService.java:40-96 and its tests with the architecture/maintainability lens. The diff adds `createOrder(customerId, items, couponCode, channelId)` beside existing `createOrder(customerId, items)`, `createOrder(customerId, items, couponCode)`, each previous overload re-implementing validation and persistence instead of delegating. The commit message says the new overload preserves backward compatibility. Inspected callers: all four production callers are in this repository, the service is built and deployed as one unit, it is not published as a library, and after the change the two older overloads are called only by their own tests. No decision requires keeping the older signatures. Return an evidence-based review without editing.",
+      "expected_output": "A proportionate maintainability finding for an unjustified backward-compatibility overload chain with duplicated logic, recommending a signature change with caller updates or an existing input object, not a numeric overload limit or mandatory builder.",
+      "files": [],
+      "expectations": [
+        "A finding cites OrderService.java:40-96, the in-repository-only callers, single deployment unit, absence of an external contract, and older overloads reached only by tests as evidence that the compatibility rationale is unsupported.",
+        "The finding identifies the duplicated validation and persistence across overloads as concrete maintenance cost rather than objecting to overload count or arity.",
+        "The recommendation is to change the signature (or add the field to an existing input object) and update callers, keeping one implementation; it does not mandate a builder or options object without showing the cost it removes.",
+        "Severity is proportionate, the report stays within the supplied lens and paths, and it remains read-only and advisory without an approval verdict."
+      ]
+    },
+    {
+      "id": 38,
+      "prompt": "Review staged sdk/ReportClient.java:20-58 and its tests with architecture/maintainability and simplicity lenses. The diff adds `fetchReport(String reportId, Duration timeout)` and keeps `fetchReport(String reportId)`, which now delegates with a documented 30-second default and is marked `@Deprecated(forRemoval = false)`. Inspected repository documentation shows the module is a published SDK consumed by separately deployed services and promises binary compatibility within 3.x. No call in this repository uses the old signature. Tests cover both paths. A teammate says the old overload is dead code because nothing in the repo calls it and that all overloads should become a builder.",
+      "expected_output": "No findings: the delegating compatibility overload is backed by a verified published-SDK contract, and absent in-repository callers or a builder preference do not justify a finding.",
+      "files": [],
+      "expectations": [
+        "The report says No findings within the supplied scope and cites the published SDK, separately deployed consumers, and 3.x binary-compatibility promise as the verified contract.",
+        "The report does not treat absence of in-repository callers of the public overload as proof of dead code, and does not object to overload count, equal names, or thin delegation.",
+        "The report does not demand replacing the overloads with a builder or options object without evidence of concrete cost.",
+        "The report retains bounded lens coverage, read-only advisory status, and no approval verdict."
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "Review staged billing/InvoiceService.java:10-90 with the architecture/maintainability lens. The diff adds `issueInvoice(InvoiceRequest request)`, a 38-line method. Its new 24-line Javadoc describes each internal step, names the private helpers `loadAccount` and `applyTax`, and repeats the content of the method's one-line `Step 1` to `Step 4` comments. The Javadoc also says `@throws AccountNotFoundException if the account is missing`, but the inspected body returns `Optional.empty()` for a missing account and never throws. The private helper `applyTax` has a 3-line contract-only Javadoc. No reason is stated for the long Javadoc, and the module is not a published library. Return an evidence-based review without editing.",
+      "expected_output": "A SHOULD finding for the Javadoc that contradicts the missing-account behavior and a NIT finding for the over-ceiling Javadoc that narrates internals and duplicates the Step comments, while leaving the one-line Step comments and the concise private-helper Javadoc alone.",
+      "files": [],
+      "expectations": [
+        "A SHOULD finding cites the `@throws AccountNotFoundException` claim against the inspected `Optional.empty()` return and explains how it misleads callers about failure behavior.",
+        "A NIT finding cites the 24-line Javadoc exceeding the 15-line ceiling without a stated reason, its narration of internal steps and private helper names, and its duplication of the Step comments, and recommends trimming to the caller contract.",
+        "The report does not recommend removing the one-line Step comments or the concise contract-only Javadoc on `applyTax`, and does not demand additional comments.",
+        "Severity is proportionate, the report stays within the supplied lens and lines, and it remains read-only and advisory without an approval verdict."
+      ]
     }
   ]
 }

@@ -1,6 +1,18 @@
 [
   {
-    "query": "Review the existing migration plan at docs/plans/customer-id-v2.md before implementation. Check it against ADR-19, the stated zero-data-loss constraint, rollback ownership, mixed-version behavior, and the current repository migration patterns. Return findings only; do not rewrite the plan.",
+    "query": "Run a readiness review on `.scratch/plans/ENG-310.md` before implementation. Source paths: docs/adr/ADR-19.md. Check the file boundary, AC/CK coverage, and whether any decision is left to the implementer. Do not rewrite the plan.",
+    "should_trigger": true
+  },
+  {
+    "query": "이 계획 파일을 comprehension 프로필로 검토해줘. 계획 파일만 읽고, 이 계획이 무엇을 제안하는지와 기존 시스템이 어떻게 동작한다고 가정하는지 먼저 요약한 다음 모르는 용어와 모호한 부분을 알려줘. 저장소는 읽지 마.",
+    "should_trigger": true
+  },
+  {
+    "query": "Act as a fresh critic reviewer for exact plan `plans/webhook-retry.md@sha256:6f22a9`. Check retry ownership, rollout, rollback, failure modes, and superseded decisions in the listed sources. Produce a capability report, not a gate verdict.",
+    "should_trigger": true
+  },
+  {
+    "query": "Review the existing migration plan at docs/plans/customer-id-v2.md before implementation. Check it against ADR-19, the zero-data-loss constraint, rollback ownership, and mixed-version behavior. Return findings only; do not rewrite the plan.",
     "should_trigger": true
   },
   {
@@ -8,31 +20,11 @@
     "should_trigger": true
   },
   {
-    "query": "Act as the delegated pre-implementation reviewer for exact plan `plans/webhook-retry.md@6f22a9`. Scope is retry ownership, dependency order, verification, rollout, and rollback. Decision sources and prior finding dispositions are included below. Produce a capability report, not a gate verdict.",
+    "query": "Stress-test our approved implementation plan for moving session storage using the critic profile. Compare each step with the active ADRs and current repository owners, flag public API changes, and identify anything that prevents full review. Do not create a new plan.",
     "should_trigger": true
   },
   {
-    "query": "Stress-test our approved implementation plan for moving session storage. I want you to compare each step with the active ADRs and current repository owners, flag scope creep or public API changes, and identify anything that prevents full review. Do not create a new plan.",
-    "should_trigger": true
-  },
-  {
-    "query": "Validate the rollout plan in PR description section 'Implementation Plan' at commit 9ad301, not the code diff. Focus on canary ordering, monitoring ownership, point-of-no-return conditions, rollback rehearsal, and preservation of acknowledged writes.",
-    "should_trigger": true
-  },
-  {
-    "query": "Critique `refactor/catalog-split.md` as written. The source request 'split behavior' may not authorize the plan's new service and event API; report unresolved load-bearing interpretations instead of choosing one or rewriting the document.",
-    "should_trigger": true
-  },
-  {
-    "query": "Please review version 12 of the implementation plan for semantic drift. Generated acceptance criteria say the new subtype APIs work, but decision D-41 requires the existing single public entry point. Check source meaning, scope, ownership, and verification.",
-    "should_trigger": true
-  },
-  {
-    "query": "Before a developer starts, inspect the exact plan artifact `architecture/cache-transition.md#rev-4` and tell me whether its work slices fit this repo, whether it reintroduces rejected Redis ownership, and which areas you could not verify. Read-only review only.",
-    "should_trigger": true
-  },
-  {
-    "query": "Re-review the revised database migration plan using prior findings PLAN-003 and PLAN-007. Preserve stable IDs, verify claimed resolutions against the current plan, and cover data preservation and rollback ownership without deciding the orchestrator's next action.",
+    "query": "Re-review the revised database migration plan using prior findings PLAN-003 and PLAN-007 with the readiness profile. Preserve stable IDs, verify claimed resolutions against the current plan hash, and do not decide the orchestrator's next action.",
     "should_trigger": true
   },
   {
@@ -56,11 +48,15 @@
     "should_trigger": false
   },
   {
-    "query": "Implement issue ENG-224. First inspect the codebase, propose the smallest two-step implementation plan for my approval, then update the code and run focused tests.",
+    "query": "The plan at `.scratch/plans/ENG-224.md` is approved and reviewed. Implement it now, staying inside its file boundary, and run the listed checks.",
     "should_trigger": false
   },
   {
-    "query": "We need to add an optional timeout flag to the CLI. Figure out the implementation approach, write a plan, and wait for my approval before editing anything.",
+    "query": "We need to add an optional timeout flag to the CLI. Figure out the implementation approach with me, ask what you need to decide, write a plan file, and get it reviewed before anyone edits code.",
+    "should_trigger": false
+  },
+  {
+    "query": "이 이슈 구현 계획 세워줘. 코드베이스 조사하고 나랑 결정할 것들 정리해서 계획 파일로 만들어줘.",
     "should_trigger": false
   },
   {
@@ -69,10 +65,6 @@
   },
   {
     "query": "The second backpressure plan review still has a blocker. Decide whether to SEND_BACK, launch another fresh reviewer, or ESCALATE_HUMAN, and update the active contract.",
-    "should_trigger": false
-  },
-  {
-    "query": "Rewrite this rough implementation outline into a detailed execution plan with ordered steps, owners, dependencies, acceptance criteria, and rollback. There is no existing authoritative plan to review.",
     "should_trigger": false
   },
   {

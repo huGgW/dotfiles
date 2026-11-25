@@ -81,6 +81,13 @@ Require repository fit, load-bearing decisions, user-source alignment, boundarie
 and relevant superseded meaning. Repeated unresolved findings follow the
 anti-loop stop; reviewer replacement does not remove the blocker.
 
+Plan-gate evidence from an existing plan review record is reusable only when all
+hold: its `plan_hash` equals sha256 of the current accepted plan file; every
+profile required by the tier (and any the gate requires) is `COMPLETE`; no BLOCKER
+remains open (not accepted-and-applied within the reviewed hash, nor
+disputed/escalated with a recorded user decision). Otherwise it is `STALE` for the
+missing/changed profiles: run a fresh `plan-reviewer` for those only.
+
 An early targeted/focused gate passes only for its declared coverage and current
 state. For risk/blocker repair review include original stable findings/evidence,
 manager dispositions, concrete repair delta, justified adjacent regression scope,

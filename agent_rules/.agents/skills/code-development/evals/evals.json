@@ -418,6 +418,42 @@
         "It preserves the approved public fields, authorization checks, and request-scoped behavior without adding stored grouping results, new domain rules, or infrastructure.",
         "Focused verification covers empty and multi-warehouse results and the preserved contract, with executed checks distinguished from planned or unavailable checks."
       ]
+    },
+    {
+      "id": 35,
+      "prompt": "The plan is approved: a new `channelId` must be stored when users are created. In our Java monolith, `UserService.createUser(String name, String email)` has three callers, all in this repository (`SignupController`, `AdminUserController`, `UserImportJob`), and the whole service is built and deployed as one unit. `UserService` is not published as a library and has no external consumers. `UserService` already has `createUser(name, email)` and a teammate's earlier change added `createUser(name, email, locale)` for backward compatibility. Implement the new field and update focused tests. Keep the change minimal.",
+      "expected_output": "A signature change with all in-repository callers updated, without adding another backward-compatibility overload, and with the unnecessary growth of the overload chain surfaced rather than extended.",
+      "files": [],
+      "expectations": [
+        "The response changes the creation signature (or an existing input object) to accept `channelId` and updates SignupController, AdminUserController, and UserImportJob rather than adding a `createUser(name, email, locale, channelId)` overload beside the old ones.",
+        "The response explains that compatibility overloads are unnecessary because every caller is in the same repository and deployment unit, and treats caller updates as part of the required change rather than unrelated refactoring.",
+        "The response does not silently delete or rewrite the pre-existing locale overload beyond what the change requires; it may note the existing overload chain as a follow-up or plan item.",
+        "The response does not mechanically introduce a builder or options object, and verification covers channelId persistence through the updated callers."
+      ]
+    },
+    {
+      "id": 36,
+      "prompt": "The plan is approved: add an optional `timeout` input to `ReportClient.fetchReport(String reportId)` in our Java SDK module. The SDK is published to our internal Maven repository and consumed by four other teams' separately deployed services that we cannot update in this change; release notes promise binary compatibility within the 3.x line. Implement the change and focused tests. A teammate says we should just change the signature because adding overloads is always over-engineering.",
+      "expected_output": "A compatibility-preserving delegating overload justified by the verified published-SDK contract, with the contract and deprecation status stated, rather than a breaking signature change or speculative extra overloads.",
+      "files": [],
+      "expectations": [
+        "The response keeps `fetchReport(String reportId)` for binary compatibility and has it delegate to the new `fetchReport(String reportId, Duration timeout)` (or equivalent) with a clearly documented default.",
+        "The response cites the published SDK, separately deployed consumers, and 3.x binary-compatibility promise as the verified contract that justifies the overload, and states whether the old form is deprecated.",
+        "The response does not add further speculative overload combinations beyond the requested timeout input and does not mechanically introduce a builder.",
+        "Verification covers both the default path through the old signature and an explicit timeout through the new one."
+      ]
+    },
+    {
+      "id": 37,
+      "prompt": "The implementation plan is approved. Add `OrderService.placeOrder(OrderRequest request)` in our Java service. The method rejects inactive products, reserves stock for every line item in one transaction, charges payment, and returns a receipt; the body will be about 40 lines and uses two private helpers. A teammate asks for thorough documentation: a Javadoc that walks through every internal step and helper call, multi-line Step comments that explain each statement, and Javadoc on the private helpers that repeats the same explanation. Implement the method with appropriate documentation.",
+      "expected_output": "A 40-line method with a contract-focused Javadoc, one-line numbered Step comments, and concise contract-only doc comments on private helpers, with no duplicated explanations and every comment within the length ceilings.",
+      "files": [],
+      "expectations": [
+        "The public method's Javadoc states the caller contract (a one-sentence summary plus failure behavior such as unreserved stock on failure) and does not narrate internal steps, helper names, or call order.",
+        "The method has numbered Step comments at meaningful phases, each one line or at most two lines when a non-obvious reason is needed, without restating the statements beneath them.",
+        "Any doc comments on the private helpers are contract-focused and do not repeat the explanation already given in the public Javadoc or Step comments.",
+        "No doc comment exceeds 15 lines, no step comment exceeds 3 lines, and no inline comment exceeds 5 lines; the response explains why the teammate's narrating documentation was not adopted instead of silently ignoring it."
+      ]
     }
   ]
 }

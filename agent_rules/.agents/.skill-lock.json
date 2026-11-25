@@ -407,15 +407,6 @@
       "installedAt": "2026-06-21T07:45:31.097Z",
       "updatedAt": "2026-10-19T02:38:26.106Z"
     },
-    "chrome-devtools-cli": {
-      "source": "chromedevtools/chrome-devtools-mcp",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/chromedevtools/chrome-devtools-mcp.git",
-      "skillPath": "skills/chrome-devtools-cli/SKILL.md",
-      "skillFolderHash": "0e3f126c849a97bfaa42e27b4c5274a17c09682b",
-      "installedAt": "2026-06-27T05:52:32.444Z",
-      "updatedAt": "2026-10-19T02:38:31.031Z"
-    },
     "ast-grep": {
       "source": "ast-grep/agent-skill",
       "sourceType": "github",
@@ -442,15 +433,6 @@
       "skillFolderHash": "1b7a962715838d762fe4b34701d797d1d57496cd",
       "installedAt": "2026-07-19T09:29:51.816Z",
       "updatedAt": "2026-07-19T09:29:51.816Z"
-    },
-    "herdr": {
-      "source": "herdrdev/herdr",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/herdrdev/herdr.git",
-      "skillPath": "skills/herdr/SKILL.md",
-      "skillFolderHash": "2be0d86d481d1bb29c62e11ef37b78d27d01b478",
-      "installedAt": "2026-08-02T12:56:09.529Z",
-      "updatedAt": "2026-10-19T02:38:43.665Z"
     },
     "gws-docs-write": {
       "source": "googleworkspace/cli",
@@ -814,6 +796,16 @@
       "skillFolderHash": "9725b05296355e7b6fe7fa938bfb206019b7d9f6",
       "installedAt": "2026-10-28T11:16:10.147Z",
       "updatedAt": "2026-10-28T11:16:10.147Z"
+    },
+    "ego-browser": {
+      "source": "citrolabs/ego-lite",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/citrolabs/ego-lite.git",
+      "commit": "f499162d1b911ba9b320ed31b741dba7ebc2e4d6",
+      "skillPath": "skills/ego-browser/SKILL.md",
+      "skillFolderHash": "7c886b39720f07b1d6a6f5834aee41356a316e5d",
+      "installedAt": "2026-11-18T05:33:18.417Z",
+      "updatedAt": "2026-11-18T05:33:18.417Z"
     }
   },
   "dismissed": {

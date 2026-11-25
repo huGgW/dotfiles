@@ -58,9 +58,10 @@ executable runtime tests or a bundled runner.
   reviewer independence. Keep contracts and handoffs compact without hiding hazards.
 - **Plan ambiguity:** failed contract projection reveals unresolved decisions even
   when nobody flags them. One independent decision gets one question; several or
-  dependent decisions get a manager-owned interview through a discovered capability
-  or built-in rounds. The cases require that behavior, not an invented skill
-  dependency. Sufficient plans and anti-loop handoffs open no interview.
+  dependent decisions get a manager-owned interview through `implementation-planner`
+  or, if unavailable, built-in rounds. An approved plan file is projected directly
+  with its plan path and `plan_hash`. Sufficient plans and anti-loop handoffs open
+  no interview.
 
 ## Case Map
 

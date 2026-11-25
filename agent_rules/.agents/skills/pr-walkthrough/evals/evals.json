@@ -1,0 +1,62 @@
+{
+  "skill_name": "pr-walkthrough",
+  "evals": [
+    {
+      "id": 1,
+      "name": "pr33846-flow-state",
+      "prompt": "https://github.com/channel-io/ch-dropwizard/pull/33846 pr 리뷰하려고 함. diff 보기 전에 플로우 중심으로 walkthrough 해줘. 재사용한 파트는 상세하게 안 봐도 되게 표시해주면 좋겠음.",
+      "expected_output": "Chat walkthrough pinned to base 39c98ec4/head 86665253: whole structural flow across Resource/Process/Behavior/InternalBehavior/DAO with new/changed/reused tags, reading order, Invoice/InvoiceItem state changes, sync vs background refund paths, policy grading, closing questions; no findings or verdicts.",
+      "files": [],
+      "expectations": [
+        "Pins the subject with both base and head commit SHAs (short or full)",
+        "Includes a Mermaid flowchart of the structural flow that names ch-dropwizard layers (Process/Behavior/InternalBehavior/DAO)",
+        "Tags flow steps or files as new / changed / reused (신규/변경/재사용 or equivalent)",
+        "Provides a reading-order table with location and what to check per row",
+        "Contains no review verdicts or severity-labelled findings (BLOCKER/SHOULD/NIT/LGTM/Approve/Request changes)",
+        "Mentions skipped tests/minor files briefly instead of explaining them",
+        "Ends with a list of questions to check during the diff read",
+        "States evidence limits (e.g. tests not run, inferred vs verified, inaccessible sources)",
+        "Shows Invoice/InvoiceItem state or status changes (diagram or before/after table)",
+        "Separates the synchronous termination path from background/recovery refund handling"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "pr33110-structure-reuse",
+      "prompt": "33110 pr 주요 파일들 리뷰하려고 함. 어떻게 변경되었고 flow 및 구조가 어떻게 되는지, 어떤 순서로 보면 될지 visual first하게 설명좀. 테스트 파일이랑 마이너한 파일은 안 볼거임.",
+      "expected_output": "Walkthrough pinned to base mkt-6363@6789b820 (not exp)/head 61c971ca, structural flow with tags, new components ledger (new exceptions/limit types vs existing Billing ones), outcome-unknown/idempotency path, naming vs layer responsibility as questions, tests skipped in one line.",
+      "files": [],
+      "expectations": [
+        "Pins the subject with both base and head commit SHAs (short or full)",
+        "Includes a Mermaid flowchart of the structural flow that names ch-dropwizard layers (Process/Behavior/InternalBehavior/DAO)",
+        "Tags flow steps or files as new / changed / reused (신규/변경/재사용 or equivalent)",
+        "Provides a reading-order table with location and what to check per row",
+        "Contains no review verdicts or severity-labelled findings (BLOCKER/SHOULD/NIT/LGTM/Approve/Request changes)",
+        "Mentions skipped tests/minor files briefly instead of explaining them",
+        "Ends with a list of questions to check during the diff read",
+        "States evidence limits (e.g. tests not run, inferred vs verified, inaccessible sources)",
+        "Identifies the PR base as mkt-6363 rather than exp",
+        "Lists newly added components (exceptions/limit types/behaviors) with existing alternatives or a replaceability judgement"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "pr33270-usage-flow",
+      "prompt": "33270 code review하려고 함. 사용량 차감이랑 ondemand 누적 플로우 관점에서 먼저 전체 흐름 파악하고 싶어. walkthrough 해줘.",
+      "expected_output": "Walkthrough of the whole flow touched by the PR (future credits created as pending) with emphasis on deduction and on-demand accumulation, credit state transitions, tags, policy sources graded, questions rather than findings.",
+      "files": [],
+      "expectations": [
+        "Pins the subject with both base and head commit SHAs (short or full)",
+        "Includes a Mermaid flowchart of the structural flow that names ch-dropwizard layers (Process/Behavior/InternalBehavior/DAO)",
+        "Tags flow steps or files as new / changed / reused (신규/변경/재사용 or equivalent)",
+        "Provides a reading-order table with location and what to check per row",
+        "Contains no review verdicts or severity-labelled findings (BLOCKER/SHOULD/NIT/LGTM/Approve/Request changes)",
+        "Mentions skipped tests/minor files briefly instead of explaining them",
+        "Ends with a list of questions to check during the diff read",
+        "States evidence limits (e.g. tests not run, inferred vs verified, inaccessible sources)",
+        "Shows credit status transitions involving pending (diagram or table)",
+        "Explains how the change affects deduction order and on-demand accumulation"
+      ]
+    }
+  ]
+}

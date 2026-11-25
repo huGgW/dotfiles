@@ -24,11 +24,14 @@ Use exact CI/PR revision identities rather than inventing local patch gates.
 <!-- validation-spec:start -->
 ## Goal And Scope
 - Goal: <observable result>
-- Scope / forbidden changes: <exact boundaries>
+- Scope / forbidden changes: <exact boundaries; from a plan file, its File
+  boundary as exact repo-relative paths marked Create|Modify|Delete (globs only
+  for generated output)>
 - Base: <immutable ref or snapshot; rationale exposing all in-scope changes>
 
 ## Accepted Plan And Constraints
-- Authority: <user source or accepted artifact reference>
+- Authority: <user source or accepted artifact reference; for a plan file: plan
+  path, plan_hash (sha256 of the file), review record path>
 - P-1: <faithful step with accepted sequence and conditions>
 - Constraints: <ownership, public API, non-goals, safeguards when applicable>
 

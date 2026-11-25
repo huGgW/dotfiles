@@ -2,37 +2,39 @@
 name: plan-reviewer
 description: >
   Use this skill only to review, critique, validate, or stress-test an existing
-  software implementation, refactoring, migration, rollout, or architecture
-  plan, including a delegated pre-implementation plan review. Evaluate the plan
-  against authoritative decisions, repository evidence, scope, ownership,
-  public API constraints, verification, migration safety, and unresolved
-  decisions. Do not use it to create or rewrite a plan, generate an architecture
-  design, review code or a pull request, perform ordinary code-development
-  planning, or orchestrate agentic backpressure.
+  software implementation, refactoring, migration, rollout, or architecture plan
+  as a fresh-context, read-only "Goldfish" reviewer, including a delegated
+  pre-implementation plan review. The caller names a profile: `comprehension`
+  (plan file only, cold-read check), `readiness` (plan plus sources and
+  repository, zero-decision and coverage check), or `critic` (ownership, public
+  API, migration, failure modes). Do not use it to create or rewrite a plan,
+  generate an architecture design, review code or a pull request, perform
+  ordinary code-development planning, or orchestrate agentic backpressure.
 ---
 
 # Plan Reviewer
 
 ## Purpose
 
-Review an existing software plan without changing it. Produce a capability
-report that states what was reviewed, what the evidence supports, which defects
-were found, and what remains unverified.
+Review an existing software plan without changing it, from a fresh context that
+has not seen the conversation behind the plan. Produce a capability report that
+states what was reviewed, what the evidence supports, which defects were found,
+and what remains unverified.
 
-This skill owns review methodology only. It does not authorize implementation
-or make workflow routing decisions.
+This skill owns review methodology only. It does not authorize implementation or
+make workflow routing decisions. The reviewer is a "Goldfish": it knows only the
+artifacts it is allowed to read, which is what exposes unstated assumptions and
+drift from sources.
 
 ## Boundaries
 
 ### In scope
 
-- Existing implementation, refactoring, migration, rollout, and architecture
-  plans.
-- Explicit requests to review, critique, validate, or stress-test such a plan.
-- Delegated pre-implementation plan review when the caller supplies the exact
-  subject, scope, and authoritative context.
-- Read-only repository inspection needed to test the plan against current code,
-  configuration, tests, migrations, and established conventions.
+- Existing implementation, refactoring, migration, rollout, and architecture plans.
+- Explicit requests to review, critique, validate, or stress-test such a plan, and
+  delegated pre-implementation review by profile.
+- Read-only inspection of sources and repository, as the profile allows, to test
+  the plan against current code, configuration, tests, migrations, and conventions.
 
 ### Out of scope
 
@@ -41,14 +43,13 @@ or make workflow routing decisions.
 - Designing a new architecture or selecting a product direction for the user.
 - Reviewing implementation code, diffs, commits, or pull requests as the primary
   subject.
-- Approving a plan on behalf of the user or authorizing implementation.
-- Owning a Plan Gate or emitting orchestration verdicts such as `PASS`,
-  `SEND_BACK`, `ESCALATE_HUMAN`, or `APPROVE`.
+- Approving a plan or authorizing implementation.
+- Owning a Plan Gate or emitting verdicts such as `PASS`, `SEND_BACK`,
+  `ESCALATE_HUMAN`, or `APPROVE`.
 - Choosing retry limits, repair routes, child freshness, or independence policy.
-- Creating or maintaining `BACKPRESSURE.md` or orchestrating
-  `agentic-backpressure`.
+- Creating or maintaining `BACKPRESSURE.md` or orchestrating `agentic-backpressure`.
 
-Never claim that a review is independent merely because this skill is loaded.
+Never claim a review is independent merely because this skill is loaded.
 Independence is a property the host or orchestrator must establish and report.
 
 ## Read-Only Rule
@@ -58,233 +59,256 @@ repository files, tracker items, or external systems. Use read-only inspection
 only. Recommended corrections describe the smallest needed plan change; they do
 not apply that change.
 
-If the request also asks for mutation, complete only the review capability
-report and state that mutation is outside this skill's scope.
+If the request also asks for mutation, complete only the review report and state
+that mutation is outside this skill's scope.
 
 ## Input Contract
 
-Require the caller to identify:
+The caller supplies paths and a profile, not summaries:
 
-- **Repository root**: the exact repository to inspect.
-- **Plan subject/ref**: the exact plan artifact, message, section, immutable
-  reference, or supplied plan text under review.
-- **Review scope**: the plan sections, decisions, work slices, or risks included
-  in this review.
-- **Authoritative context**:
-  - decision sources and their authority;
-  - active and superseded decisions;
-  - scope and non-goals;
-  - ownership and public API constraints;
-  - acceptance criteria.
-- **Required lenses**: all mandatory review concerns for this invocation.
-- **Prior findings**: stable finding IDs and dispositions, or `none`.
-- **Expected subject identity**: when the caller has one, the expected path,
-  revision, hash, title, or other exact identity.
+- **Repository root**: the repository to inspect.
+- **Plan path**: the plan file under review.
+- **Source paths**: files the plan was derived from; may be empty.
+- **Profile**: exactly one of `comprehension`, `readiness`, `critic`.
+- **Prior findings**: stable `PLAN-nnn` IDs with dispositions, or `none`.
+- **Expected identity** (optional): plan path + sha256.
 
-Do not silently invent missing authority, scope, or identity. Ask for a missing
-value only when interaction is available and it is necessary to review the
-declared scope. Otherwise report `INCOMPLETE` and name the missing evidence.
+Do not require the caller to supply an authority map, scope statement, or
+paraphrase. Read the plan and sources yourself. Never treat conversation text or a
+caller's description of the plan as authority; if one is included, treat it as an
+unverified hint and say so in the report.
+
+Do not silently invent a missing plan, source, or identity. If the plan file is
+unreadable or the profile is missing or unknown, report `INCOMPLETE` and name the
+missing input.
+
+## Profiles
+
+Each profile fixes both the allowed inputs and the checks.
+
+| Profile | Allowed inputs | Checks |
+|---|---|---|
+| `comprehension` | the plan file only | paraphrase; undefined terms; missing background; ambiguity |
+| `readiness` | plan, listed sources, repository | zero-decision; file boundary; P->AC->CK; semantic alignment; scope; repo fit |
+| `critic` | plan, listed sources, repository | ownership/public API; migration/rollout; failure modes; unresolved/superseded; alternatives |
+
+Run only the requested profile's checks. Do not drift into another profile's
+checks unless needed to verify an in-scope claim; note it as a residual risk
+otherwise.
+
+### Profile: `comprehension`
+
+Read only the plan file. Do not read the repository, source files, tickets, or
+other documents, even if paths or content were supplied. If extra material was
+passed, ignore it and record "extra inputs ignored" in the report.
+
+Begin the report body by writing two paraphrases from the plan alone:
+
+1. **What this plan proposes**
+2. **How the existing system works, per this plan**
+
+Then check, as a cold implementer would:
+
+- Undefined terms, acronyms, names, or references the plan does not explain.
+- Missing background needed to act on a step.
+- Ambiguous statements that allow more than one reading.
+- Whether each section can be paraphrased. A section you cannot paraphrase is a
+  `BLOCKER`; cite the section.
+
+Judge only what the plan itself conveys. Do not repair gaps from outside knowledge
+of the repository.
+
+### Profile: `readiness`
+
+Read the plan, listed sources, and repository areas needed to verify its claims.
+Build the authority map yourself (see Authority Model). Check:
+
+#### Zero-Decision Rule
+
+- The implementer must not have to choose a schema, API shape or path, dependency,
+  ownership, or edge-case handling. Each remaining choice is a finding, or
+  `INCOMPLETE` when it prevents applying another check.
+- Do not flag detail that can safely be decided during implementation.
+
+#### File boundary exactness
+
+- File boundary lists exact repo-relative paths marked `Create`, `Modify`, or
+  `Delete`; globs only for generated output.
+- Paths for `Modify` and `Delete` exist now; `Create` paths do not collide.
+- Every change `P-n` and check implies only files in the boundary; no file the
+  steps need is missing.
+
+#### P-n -> AC-n -> CK-n coverage
+
+- Each `P-n` maps to at least one observable `AC-n`; each `AC-n` maps to a `CK-n`
+  or an explicit unverifiable note.
+- Checks name command, cwd, and required/optional, and could actually observe the
+  criterion. Distinguish mechanical checks from semantic review, migration
+  rehearsal, operational observation, and rollback validation.
+
+#### Semantic alignment
+
+- Preserve meaning, terminology, sequencing, and conditions of authoritative
+  decisions. Detect paraphrase that broadens, narrows, or reverses a source.
+- Acceptance criteria test source meaning; they do not replace it.
+
+#### Scope and non-goals
+
+- Detect work that is forbidden, unrelated, speculative, or deferred by the
+  authoritative scope. Check every step serves an in-scope outcome.
+- Report out-of-scope observations without turning them into required plan work.
+
+#### Repository fit and simplest coherent approach
+
+- Judge by `code-development` sections 4 (Smallest Safe Solution Ladder) and 5
+  (Surgical Changes); apply them by name and do not restate or extend them.
+- Compare with existing structure, abstractions, dependencies, and test strategy.
+  Flag unnecessary layers, duplicate mechanisms, or a new dependency where an
+  established capability exists.
+- Do not recommend simplification that removes a load-bearing security,
+  compatibility, migration, or operational safeguard.
+
+Also check that steps are ordered with prerequisites explicit and do not postpone
+integration risk into one late batch.
+
+### Profile: `critic`
+
+Read the plan, listed sources, and relevant repository areas. Check:
+
+#### Ownership and public API
+
+- State, behavior, migration, and operational responsibilities stay with their
+  intended owners.
+- Detect implicit public API changes, competing entry points, leaked internals,
+  and ownership transfers not authorized by source decisions.
+
+#### Migration, rollout, rollback, and data preservation
+
+- Identify owners of forward migration, rollback, compatibility windows, rollout
+  decisions, monitoring, and recovery.
+- Check ordering, reversibility assumptions, mixed-version behavior, retry or
+  replay effects, and point-of-no-return conditions.
+- Require an explicit data-preservation strategy when existing data can be
+  transformed, re-keyed, deleted, overwritten, or made unreadable.
+- Do not accept "restore from backup" without ownership, tested procedure,
+  recovery objective, and treatment of writes after the backup.
+
+#### Failure modes, concurrency, and retries
+
+- Partial failure, duplicate delivery, ordering, races, timeouts, and idempotency
+  where the plan touches such paths.
+
+#### Unresolved and superseded decisions
+
+- Identify unresolved choices that materially change the diff, ownership, public
+  API, migration safety, rollout, or verification. Do not choose one for the user.
+- Detect reintroduction of superseded or rejected decisions, even when generated
+  acceptance criteria describe the old direction as successful.
+
+#### Alternatives
+
+- When a load-bearing choice exists, check that real alternatives were considered
+  and the plan states why the chosen one wins.
 
 ## Authority Model
 
-Build a compact authority map before judging the plan:
+For `readiness` and `critic`, build a compact authority map from the files you
+read before judging the plan:
 
-1. Use the authority ordering explicitly supplied by the caller or repository.
-2. Treat the latest explicit active decision as controlling when the supplied
-   context identifies it as replacing an earlier decision.
+1. Use authority ordering stated in the sources or repository guidance (for
+   example trust notes in `AGENTS.md`).
+2. Treat the latest explicit active decision as controlling when it replaces an
+   earlier one.
 3. Keep active, superseded, rejected, unresolved, and merely informative material
    distinct.
-4. Treat acceptance criteria as derived checks. They can clarify or test a
-   source decision, but they cannot broaden, narrow, or override its meaning.
-5. When sources conflict and no supplied authority rule resolves the conflict,
-   record the load-bearing decision as unresolved. Do not choose one for the
-   user.
+4. Treat acceptance criteria as derived checks that cannot broaden, narrow, or
+   override a source decision.
+5. When sources conflict and no stated rule resolves it, record the load-bearing
+   decision as unresolved. Do not choose for the user.
+
+`comprehension` builds no authority map.
 
 ## Review Workflow
 
 ### 1. Bind the subject
 
-Identify the observed subject using the strongest available identity: immutable
-revision or hash first, then exact path and version, then exact title and supplied
-content boundary.
-
-When an expected identity is supplied and does not match the observed subject,
-return `SUBJECT_MISMATCH`. State both identities and the mismatch evidence. Do
-not review a nearby or newer plan as though it were the requested subject.
+Compute the observed identity: plan path and sha256 of the file content. When an
+expected identity is supplied and does not match, return `SUBJECT_MISMATCH`, state
+both identities and the evidence, and do not review a nearby or newer plan.
 
 ### 2. Establish coverage
 
-List the declared review scope and required lenses. For each lens, record one of:
+List each check of the profile with `REVIEWED`, `PARTIAL`, or `NOT_REVIEWED`.
+Coverage is about review work performed, not plan acceptability.
 
-- `REVIEWED`: sufficient plan and authority evidence was available.
-- `PARTIAL`: some relevant material was reviewed, but named evidence is missing.
-- `NOT_REVIEWED`: the lens could not be evaluated.
+### 3. Inspect within the profile
 
-Coverage is about review work performed, not whether the plan is acceptable.
+Read only what the profile allows. Prefer direct evidence (public symbols,
+callers, tests, migration files, project guidance) over generic best practice. Do
+not turn review into open-ended research; put out-of-scope evidence under
+residual risks unless it directly invalidates an in-scope claim.
 
-### 3. Inspect authoritative context and repository fit
+### 4. Reconcile prior findings
 
-Read the exact plan and supplied decision sources. Inspect only repository areas
-needed to verify its claims and assumptions. Prefer direct evidence such as
-public symbols, callers, tests, migration files, ownership boundaries, and
-project guidance over generic best practices.
+- Reuse the same `PLAN-nnn` ID when the same underlying issue remains.
+- Never recycle an ID for a different issue.
+- Treat a claimed resolution as verified only when the current plan and evidence
+  show the defect is gone.
+- Assign new IDs monotonically after the highest supplied ID.
 
-Do not turn review into open-ended repository research. Put evidence outside the
-declared scope in residual risks unless it directly invalidates an in-scope plan
-claim.
+### 5. Classify findings
 
-### 4. Apply the required lenses
-
-Apply every caller-required lens. Use another core lens only when it is necessary
-to verify an in-scope plan claim or binding constraint; do not broaden the
-declared review scope.
-
-#### Semantic alignment
-
-- Preserve the meaning, terminology, sequencing constraints, and conditions of
-  authoritative decisions.
-- Detect paraphrases that materially broaden, narrow, or reverse source meaning.
-- Check that acceptance criteria test source meaning rather than replace it.
-
-#### Scope and non-goals
-
-- Detect work that is forbidden, unrelated, speculative, or deferred by the
-  authoritative scope.
-- Check that every step contributes to an in-scope outcome.
-- Report out-of-scope observations without turning them into required plan work.
-
-#### Ownership and public API
-
-- Check that state, behavior, migration, and operational responsibilities stay
-  with their intended owners.
-- Detect implicit public API changes, competing entry points, leaked internals,
-  and ownership transfers not authorized by the source decisions.
-
-#### Repository fit and simplest coherent approach
-
-- Compare the plan with established repository structure, abstractions,
-  dependencies, and test strategy.
-- Prefer reuse of the existing owner and the smallest direct approach that
-  satisfies all active constraints.
-- Flag unnecessary layers, speculative flexibility, duplicate mechanisms, or a
-  proposed dependency when a suitable established capability already exists.
-- Do not recommend simplification that removes a load-bearing security,
-  compatibility, migration, or operational safeguard.
-
-#### Steps, dependencies, and work slices
-
-- Check that steps have observable outcomes and preserve a coherent buildable or
-  deployable state where required.
-- Check ordering, prerequisites, dependency direction, ownership handoffs, and
-  opportunities for safe parallel work.
-- Detect component-layer batches that postpone integration risk instead of
-  producing reviewable end-to-end slices.
-
-#### Verification
-
-- Map each active decision and acceptance criterion to an appropriate check or
-  explicit unverified area.
-- Distinguish mechanical checks from semantic review, migration rehearsal,
-  operational observation, and rollback validation.
-- Check that evidence can be attributed to the planned state and that success
-  conditions are observable.
-
-#### Migration, rollout, rollback, and data preservation
-
-- Identify the owner of forward migration, rollback, compatibility windows,
-  rollout decisions, monitoring, and recovery actions.
-- Check ordering, reversibility assumptions, mixed-version behavior, retry or
-  replay effects, and point-of-no-return conditions.
-- Require an explicit data-preservation strategy when existing data can be
-  transformed, re-keyed, deleted, overwritten, or made unreadable.
-- Do not accept "restore from backup" as complete without ownership, tested
-  procedure, recovery objective, and treatment of writes after the backup.
-
-#### Unresolved and superseded decisions
-
-- Identify unresolved choices that materially change the diff, ownership,
-  public API, migration safety, rollout, or verification strategy.
-- Do not choose a load-bearing structural interpretation for the user.
-- Detect reintroduction of superseded or explicitly rejected decisions, even when
-  generated acceptance criteria describe the old direction as successful.
-
-### 5. Reconcile prior findings
-
-Use prior finding IDs and dispositions to keep review history stable:
-
-- Reuse the same ID when the same underlying issue remains.
-- Do not recycle an old ID for a different issue.
-- Treat a claimed resolution as verified only when current plan and evidence show
-  the defect is removed.
-- Assign new IDs monotonically after the highest supplied ID when practical.
-
-### 6. Classify findings
-
-Use these severities:
-
-- `BLOCKER`: the plan cannot safely or correctly proceed as written because it
-  conflicts with controlling meaning, leaves a load-bearing decision unresolved,
-  risks data or compatibility loss, lacks a required owner, or cannot establish a
-  critical outcome.
-- `SHOULD`: a material weakness in scope, sequencing, repository fit,
-  verification, operability, or maintainability that should be corrected but does
-  not by itself make the declared plan incoherent.
+- `BLOCKER`: the plan cannot safely or correctly proceed as written; it conflicts
+  with controlling meaning, leaves a load-bearing decision unresolved, risks data
+  or compatibility loss, lacks a required owner, cannot establish a critical
+  outcome, or (comprehension) contains a section the reviewer cannot paraphrase.
+- `SHOULD`: a material weakness in scope, sequencing, fit, verification,
+  operability, or maintainability that does not make the plan incoherent.
 - `NIT`: a localized clarity or precision improvement with low execution risk.
 
-Severity describes the finding, not an orchestration route or implementation
-authorization.
+Severity describes the finding, not an orchestration route.
 
-Each finding must include:
+Each finding includes: stable ID, severity, exact plan location, repository
+evidence when applicable (not applicable for `comprehension`), issue and evidence,
+impact, recommended correction, and scope relevance.
 
-- stable ID;
-- severity;
-- exact plan location;
-- repository evidence when applicable;
-- issue and evidence;
-- impact;
-- recommended correction;
-- why the finding is relevant to the declared scope.
+### 6. Set review completion
 
-Do not create a finding for optional detail that can safely be decided during
-implementation. Put genuinely unavailable evidence under `unverified_areas`.
+Return exactly one:
 
-### 7. Set review completion
-
-Return exactly one capability status:
-
-- `COMPLETE`: the full declared scope and required lenses were reviewed. This can
-  include any number or severity of findings. It does not authorize
-  implementation or approve the plan.
+- `COMPLETE`: every check of the profile was applied to the full plan. Any number
+  or severity of findings is allowed. It is not approval.
 - `INCOMPLETE`: missing evidence or an unresolved load-bearing decision prevented
-  review of the full declared scope. Report reviewed portions and the exact gaps;
-  do not choose a workflow route.
-- `SUBJECT_MISMATCH`: the observed subject does not match the supplied expected
-  identity. Report the mismatch and do not substitute another subject.
+  a check from being applied. Report reviewed portions and exact gaps; do not
+  choose a route.
+- `SUBJECT_MISMATCH`: observed subject differs from the expected identity.
 
-An observable plan defect or omitted element does not by itself make the review
-incomplete when available evidence is sufficient to assess it. Use `INCOMPLETE`
-when missing evidence or an unresolved load-bearing choice prevents a declared
-lens from being fully applied.
+An observable plan defect does not by itself make the review incomplete when the
+evidence suffices to assess it.
 
 ## Report Format
-
-Use this structure:
 
 ```markdown
 # Plan Review Capability Report
 
 - review_completion: <COMPLETE, INCOMPLETE, or SUBJECT_MISMATCH>
+- profile: <comprehension, readiness, or critic>
 - subject_identity:
-  - expected: <identity | not supplied>
-  - observed: <identity>
-  - basis: <path, revision, hash, title, or supplied-content boundary>
-- reviewed_scope: <exact scope actually reviewed>
+  - expected: <plan path + sha256 | not supplied>
+  - observed: <plan path + sha256>
+- inputs_used: <files actually read; "extra inputs ignored" when applicable>
+
+## What this plan proposes            <!-- comprehension only; first heading -->
+<paraphrase from the plan alone>
+
+## How the existing system works, per this plan   <!-- comprehension only -->
+<paraphrase from the plan alone>
 
 ## Coverage
 
-| Lens | Status | Evidence |
+| Check | Status | Evidence |
 |---|---|---|
-| <lens> | <REVIEWED, PARTIAL, or NOT_REVIEWED> | <source and repository references> |
+| <check> | <REVIEWED, PARTIAL, or NOT_REVIEWED> | <plan sections and repository references> |
 
 ## Findings
 
@@ -294,7 +318,7 @@ Use this structure:
 - Issue and evidence: <what is wrong and what proves it>
 - Impact: <execution, correctness, data, compatibility, or review impact>
 - Recommended correction: <smallest correction, without applying it>
-- Scope relevance: <connection to declared review scope>
+- Scope relevance: <connection to the profile>
 
 <Use "None." when no findings exist.>
 
@@ -307,18 +331,22 @@ Use this structure:
 - <risk that remains after the declared review or "None identified.">
 ```
 
-Use one allowed coverage status per row.
+For `comprehension`, the two paraphrase headings come first, immediately after the
+header block and before Coverage. For other profiles omit those two headings. Use
+one allowed coverage status per row.
 
 ## Final Self-Check
 
-Before returning the report, confirm that:
+Before returning, confirm that:
 
-- The exact subject and scope are explicit.
-- Expected and observed identities were compared when expected identity exists.
+- The profile is stated and only that profile's inputs were read; for
+  `comprehension`, no repository or source file was read.
+- Observed plan path + sha256 are in the header, and expected identity was
+  compared when supplied.
+- A caller-supplied summary was not used as authority.
 - Active sources, superseded sources, and acceptance criteria were not conflated.
-- Every required lens has a coverage status.
-- Every finding has stable identity, evidence, impact, correction, and scope
-  relevance.
+- Every check of the profile has a coverage status.
+- Every finding has stable identity, evidence, impact, correction, and relevance.
 - `COMPLETE` means review coverage only and is not presented as approval.
 - Missing evidence or a load-bearing unresolved decision produces `INCOMPLETE`.
 - No plan, repository, or external state was mutated.

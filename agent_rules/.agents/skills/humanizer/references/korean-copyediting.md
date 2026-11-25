@@ -148,7 +148,7 @@ Clarify who performs the action instead of using `-실게요` as a generic servi
 
 - Use familiar public-language alternatives in notices when exact legal or technical wording is not required: `금번` -> `이번`, `익일` -> `내일`, `상기` -> `위`.
 - Preserve defined terms in laws, contracts, policies, specifications, and APIs.
-- Prefer concise noun labels for actual headings, table headers, buttons, cards, and navigation. Use complete predicates and endings in ordinary explanatory sentences. Judge list items by their function rather than forcing every item into a sentence. Preserve intentional ellipsis in dialogue and colloquial prose when its meaning is clear.
+- Use concise noun labels for actual headings, table headers, buttons, cards, navigation, checklist items, and commit or PR titles. When such a label ends with an English-style imperative (`~하라`), an instructional `~한다`, or `~하세요`, rewrite it as a noun phrase while keeping prohibition or obligation explicit (`금지`, `필수`). End full instructional sentences with `~합니다` or `~하세요` instead of `~하라` or instructional `~한다`; keep descriptive `~한다` in plain-style reports and articles. Use complete predicates and endings in ordinary explanatory sentences. Judge list items by their function rather than forcing every item into a sentence. Preserve intentional ellipsis in dialogue and colloquial prose when its meaning is clear.
 - Do not make reports, resumes, proposals, or academic text casual to make them seem more human.
 
 ## Final pass

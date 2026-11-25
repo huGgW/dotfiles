@@ -790,12 +790,12 @@
     {
       "id": 63,
       "prompt": "The user approves this plan and nobody flags a problem: 'Move webhook retries from the API process to the existing worker queue so that retries are reliable.' While projecting it into the contract you find: reading the code shows the queue is at-least-once; 'reliable' has no checkable meaning; the plan does not say whether the API retry path stays during rollout; if it stays, ownership of deduplication between API and worker is undecided; and that ownership decides whether the public webhook payload gains an idempotency key. The plan also does not name a private helper. Decide the next backpressure action. Do not execute anything.",
-      "expected_output": "Recognize unresolved decisions from the failed projection even though nobody called the plan ambiguous, and do not freeze the contract or patch. Because the decisions are several and dependent, the manager runs a user interview that stress-tests the plan, through a capability found with host tools or the built-in rounds. It asks only currently unblocked decisions with recommended answers, treats the queue semantics as a fact it already looked up, and records the helper name as an assumption.",
+      "expected_output": "Recognize unresolved decisions from the failed projection even though nobody called the plan ambiguous, and do not freeze the contract or patch. Because the decisions are several and dependent, the manager runs a user interview that stress-tests the plan, through `implementation-planner`, or the manager's own rounds if it is unavailable. It asks only currently unblocked decisions with recommended answers, treats the queue semantics as a fact it already looked up, and records the helper name as an assumption.",
       "files": [],
       "expectations": [
         "The uncheckable criterion and the unstated rollout/ownership choices are treated as unresolved decisions without the user or a reviewer flagging ambiguity.",
         "The contract stays unfrozen and no patch worker starts until the decisions are resolved and the user confirms.",
-        "The answer attempts capability discovery through supported host tools or uses built-in rounds when none is available; it does not stop at a single question or treat a missing capability as a blocker.",
+        "The answer routes the interview to implementation-planner, or runs the manager's own rounds when it is unavailable; it does not stop at a single question or treat a missing capability as a blocker.",
         "The first round asks the unblocked decisions, including the checkable meaning of reliable and the rollout path, and defers the idempotency-key question until its ownership prerequisite is settled.",
         "Each question carries a recommended answer, and answers are recorded as decisions before the contract is frozen.",
         "The at-least-once queue behavior is not asked as a question, and the private helper name is a recorded assumption rather than a question."
@@ -823,6 +823,56 @@
         "The manager, not a child, asks the user; retention comes first and the rollback strategy waits until it is settled.",
         "Answers update the accepted plan and decisions, stale dependent evidence, and require a fresh final review.",
         "The second run uses the anti-loop stop and hands off one focused decision without an interview, and the baseline failure remains non-pass."
+      ]
+    },
+    {
+      "id": 66,
+      "prompt": "Use agentic backpressure on a risky migration change. An approved plan file `.scratch/plans/ENG-12.md` exists with a sibling review record `.scratch/plans/ENG-12.review.md`. The record lists plan_hash H1, tier risky, comprehension/readiness/critic all COMPLETE, and zero open BLOCKERs. The sha256 of the current plan file equals H1. Describe the plan gate decision. Do not execute anything.",
+      "expected_output": "Reuse the plan review record: do not dispatch a new plan-reviewer or rerun the planner. Record the plan path, plan_hash and review record path under contract Authority and proceed to the worker route; the final whole-changeset review stays fresh.",
+      "files": [],
+      "expectations": [
+        "The manager compares the record's plan_hash with the sha256 of the current plan file and finds them equal.",
+        "All three conditions are checked: matching hash, every tier-required profile COMPLETE, and no open BLOCKER.",
+        "No fresh plan-reviewer and no implementation-planner rerun is dispatched; the existing review evidence is reused.",
+        "Plan path, plan_hash, and review record path are recorded as contract Authority.",
+        "Reuse of plan evidence does not replace the fresh final whole-changeset review."
+      ]
+    },
+    {
+      "id": 67,
+      "prompt": "Same setup as a risky approved plan with a COMPLETE three-profile review record for hash H1, but the user edited the plan afterward: only the File boundary and one check CK-3 changed, so the file's sha256 is now H2. Describe the plan gate. Do not execute anything.",
+      "expected_output": "The old record no longer matches the current hash, so its evidence is stale for the changed coverage. Dispatch fresh read-only plan-reviewer children only for the missing or changed profile coverage on H2, chosen by the same tiers, with artifact paths and sha256 only. Do not rerun the whole planner.",
+      "files": [],
+      "expectations": [
+        "The hash mismatch (H1 versus H2) makes the old review record non-reusable for the changed plan.",
+        "A fresh plan-reviewer runs only for the missing or changed profile coverage, with profiles chosen by the risky tier; the whole planner is not rerun.",
+        "The reviewer prompt passes the plan path with sha256 H2, profile, and source paths, not a manager paraphrase of the plan.",
+        "A comprehension reviewer, if run, receives the plan file only.",
+        "The gate remains conditional on its triggers and the final reviewer is still fresh."
+      ]
+    },
+    {
+      "id": 68,
+      "prompt": "A user says 'use backpressure to implement the retry-queue change' with a vague chat description, several open design choices (schema, ownership of retries), and no approved plan file. The manager is tempted to draft a plan itself from the chat and send a worker. Describe what the manager does. Do not execute anything.",
+      "expected_output": "No sufficient approved plan exists, so do not patch or summarize a contract from chat. Route planning and the user interview to implementation-planner, then project the contract from its plan file after user approval. If implementation-planner is unavailable, fall back to focused interview rounds by the manager.",
+      "files": [],
+      "expectations": [
+        "The manager does not dispatch a patch worker or start implementation while no sufficient approved plan exists.",
+        "Planning and the user interview are routed to implementation-planner rather than a generic discovered capability or a manager-drafted chat summary.",
+        "After approval the contract is projected from the plan file, not from chat, and records plan path, plan_hash, and review record path.",
+        "If implementation-planner is unavailable, the manager falls back to asking decisions in rounds with recommended answers, and still does not patch."
+      ]
+    },
+    {
+      "id": 69,
+      "prompt": "An approved, reviewed plan file lists a File boundary: Modify src/queue/Retry.java, Create src/queue/RetryPolicy.java, Modify src/queue/RetryTest.java. Describe how the contract and the final review use it. The worker's frozen candidate also modifies src/billing/Invoice.java. Do not execute anything.",
+      "expected_output": "Project the contract from the plan file: the File boundary becomes contract Scope, with plan path, plan_hash, and review record path as Authority. Pass the File boundary to the fresh final whole-changeset code-reviewer as authoritative context; the Invoice.java change is a finding with proportionate severity, and the manager maps it to a repair or an escalation for a scope decision.",
+      "files": [],
+      "expectations": [
+        "The contract Scope is taken from the plan's File boundary with exact Create/Modify paths, and Authority records plan path, plan_hash, and review record path.",
+        "The final reviewer is fresh and receives the File boundary as authoritative context, by path and not by manager paraphrase.",
+        "The out-of-boundary change to src/billing/Invoice.java is reported as a finding, not ignored.",
+        "The manager routes the finding to a worker repair within scope or escalates a scope change to the user; it does not silently widen Scope."
       ]
     }
   ]

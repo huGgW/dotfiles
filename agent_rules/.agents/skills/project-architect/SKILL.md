@@ -29,6 +29,9 @@ do not wait for every component or every lens to be complete.
   distinguished from approved decisions; do not invent project facts or targets.
 - Use `document-writer` for a simple standalone document, `deep-research` for
   research without design work, and `to-issues` for implementation slicing.
+- Detailed implementation planning for a single selected issue or scope is
+  delegated to `implementation-planner`; keep whole-design coherence and
+  selected-scope readiness here.
 - Implementation, execution tracking, remote publication, and tracker updates
   are separate authorized tasks. Design readiness authorizes none of them.
 
