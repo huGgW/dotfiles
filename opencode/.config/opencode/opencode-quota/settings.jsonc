@@ -21,6 +21,9 @@
     "percent": "left"
   },
   "providers": {
-    "off": []
+    "off": [],
+    "checking": {
+      "minIntervalMs": 600000
+    }
   }
 }

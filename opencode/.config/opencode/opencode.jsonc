@@ -175,9 +175,29 @@
             "grep": {
                 "type": "remote",
                 "url": "https://mcp.grep.app"
+            },
+            "open-computer-use": {
+                "type": "local",
+                "command": [
+                    "open-computer-use",
+                    "mcp"
+                ]
+            },
             "linear": {
                 "type": "remote",
                 "url": "https://mcp.linear.app/mcp"
+            },
+            "agentmemory": {
+                "type": "local",
+                "command": [
+                    "npx",
+                    "-y",
+                    "@agentmemory/mcp"
+                ],
+            },
+            "figma": {
+              "type": "remote",
+              "url": "https://mcp.figma.com/mcp"
             },
             "trail": {
                 "type": "local",
