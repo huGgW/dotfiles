@@ -1,10 +1,25 @@
 {
-  "mcpServers" : {
-    "deepwiki" : {
-      "url" : "https://mcp.deepwiki.com/mcp"
+  "mcpServers": {
+    "deepwiki": {
+      "url": "https://mcp.deepwiki.com/mcp"
     },
-    "grep" : {
-      "url" : "https://mcp.grep.app"
+    "grep": {
+      "url": "https://mcp.grep.app"
+    },
+    "open-computer-use": {
+      "command": "open-computer-use",
+      "args": ["mcp"]
+    },
+    "linear": {
+      "url": "https://mcp.linear.app/mcp"
+    },
+    "agentmemory": {
+      "command": "npx",
+      "args": ["-y", "@agentmemory/mcp"]
+    },
+    "trail": {
+      "command": "npx",
+      "args": ["-y", "@trailhq/trail-code", "mcp"]
     }
   }
 }
