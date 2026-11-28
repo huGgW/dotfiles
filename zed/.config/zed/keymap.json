@@ -107,5 +107,17 @@
     "unbind": {
       "cmd-shift-i": "search::ToggleIncludeIgnored"
     }
+  },
+  {
+    "context": "Editor && mode == full",
+    "unbind": {
+      "cmd-i": "assistant::InlineAssist"
+    }
+  },
+  {
+    "context": "Terminal",
+    "unbind": {
+      "cmd-i": "assistant::InlineAssist"
+    }
   }
 ]
