@@ -2,6 +2,88 @@
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
   "preset": "mix",
   "presets": {
+    "free": {
+      "orchestrator": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "high",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "max",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "librarian": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "low",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "explorer": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "low",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "designer": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "high",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "builder": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "high",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "verifier": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "low",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      },
+      "fixer": {
+        "model": "opencode/deepseek-v4.1-flash-free",
+        "variant": "low",
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*"
+        ]
+      }
+    },
     "codex": {
       "orchestrator": {
         "model": "openai/gpt-6.2-sol",
