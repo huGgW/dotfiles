@@ -5,7 +5,9 @@
     "compaction": {
         "auto": true
     },
-    "instructions": ["AGENTS.local.md"],
+    "instructions": [
+        "AGENTS.local.md"
+    ],
     "experimental": {
         "todo": true,
         "schedules": true,
@@ -112,8 +114,8 @@
                 "compaction": {
                     "handoff": true,
                     "handoffModel": {
-                        "providerID": "openai",
-                        "id": "gpt-6-luna-fast"
+                        "providerID": "claude-agent",
+                        "id": "haiku"
                     }
                 },
                 "memory": {
@@ -142,6 +144,7 @@
         },
         "oh-my-opencode-slim",
         "@slkiser/opencode-quota",
+        "~/.config/openchamber/plugins/openchamber",
         // Disabled for OpenCode v2 compatibility.
         // "@mohak34/opencode-notifier@latest",
         // "@sunerpy/opencode-kiro-auth",
@@ -176,6 +179,13 @@
                 "type": "remote",
                 "url": "https://mcp.grep.app"
             },
+            "context7": {
+                "type": "remote",
+                "url": "https://mcp.context7.com/mcp",
+                "headers": {
+                    "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
+                }
+            },
             "open-computer-use": {
                 "type": "local",
                 "command": [
@@ -196,8 +206,8 @@
                 ],
             },
             "figma": {
-              "type": "remote",
-              "url": "https://mcp.figma.com/mcp"
+                "type": "remote",
+                "url": "https://mcp.figma.com/mcp"
             },
             "trail": {
                 "type": "local",
@@ -211,4 +221,7 @@
         }
     },
     "warming": true,
+    "websearch": {
+        "provider": "random"
+    },
 }

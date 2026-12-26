@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "mix",
+  "preset": "claude",
   "presets": {
     "free": {
       "orchestrator": {
@@ -86,7 +86,7 @@
     },
     "codex": {
       "orchestrator": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "variant": "medium",
         "skills": [
           "*"
@@ -96,7 +96,7 @@
         ]
       },
       "oracle": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "variant": "high",
         "skills": [
           "*"
@@ -106,8 +106,8 @@
         ]
       },
       "explorer": {
-        "model": "openai/gpt-6-luna-fast",
-        "variant": "high",
+        "model": "openai/gpt-6.2-sol",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -116,7 +116,7 @@
         ]
       },
       "designer": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "variant": "low",
         "skills": [
           "*"
@@ -126,7 +126,7 @@
         ]
       },
       "builder": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "variant": "low",
         "skills": [
           "*"
@@ -136,8 +136,8 @@
         ]
       },
       "verifier": {
-        "model": "openai/gpt-6-luna-fast",
-        "variant": "high",
+        "model": "openai/gpt-6.2-sol",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -146,8 +146,8 @@
         ]
       },
       "fixer": {
-        "model": "openai/gpt-6-luna-fast",
-        "variant": "high",
+        "model": "openai/gpt-6.2-sol",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -156,7 +156,7 @@
         ]
       },
       "council": {
-        "model": "openai/gpt-6.2-sol",
+        "model": "openai/gpt-6.3-astra",
         "variant": "medium",
         "skills": [
           "*"
@@ -188,8 +188,8 @@
         ]
       },
       "explorer": {
-        "model": "claude-agent/haiku",
-        "variant": "high",
+        "model": "claude-agent/sonnet",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -198,8 +198,8 @@
         ]
       },
       "designer": {
-        "model": "claude-agent/sonnet",
-        "variant": "high",
+        "model": "claude-agent/opus",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -208,8 +208,8 @@
         ]
       },
       "builder": {
-        "model": "claude-agent/sonnet",
-        "variant": "high",
+        "model": "claude-agent/opus",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -218,8 +218,8 @@
         ]
       },
       "verifier": {
-        "model": "claude-agent/haiku",
-        "variant": "high",
+        "model": "claude-agent/sonnet",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -228,8 +228,8 @@
         ]
       },
       "fixer": {
-        "model": "claude-agent/haiku",
-        "variant": "high",
+        "model": "claude-agent/sonnet",
+        "variant": "low",
         "skills": [
           "*"
         ],
@@ -330,173 +330,9 @@
         ]
       }
     },
-    "mix": {
-      "orchestrator": {
-        "model": "claude-agent/opus",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "oracle": {
-        "model": "openai/gpt-6.2-astra",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "explorer": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "low",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "designer": {
-        "model": "openai/gpt-6.2-astra",
-        "variant": "low",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "builder": {
-        "model": "claude-agent/opus",
-        "variant": "medium",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "verifier": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "low",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "fixer": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "low",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "council": {
-        "model": "claude-agent/opus",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      }
-    },
-    "mix_codex": {
-      "orchestrator": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "oracle": {
-        "model": "openai/gpt-6.2-astra",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "explorer": {
-        "model": "openai/gpt-6-luna-fast",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "designer": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "low",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "builder": {
-        "model": "claude-agent/sonnet",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "verifier": {
-        "model": "claude-agent/haiku",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "fixer": {
-        "model": "claude-agent/haiku",
-        "variant": "high",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      },
-      "council": {
-        "model": "openai/gpt-6.2-sol",
-        "variant": "medium",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*"
-        ]
-      }
-    },
     "codex_flex": {
       "orchestrator": {
-        "model": "openai/gpt-6.2-astra-fast",
+        "model": "openai/gpt-6.3-astra-fast",
         "variant": "high",
         "skills": [
           "*"
@@ -506,7 +342,7 @@
         ]
       },
       "oracle": {
-        "model": "openai/gpt-6.2-astra-fast",
+        "model": "openai/gpt-6.3-astra-fast",
         "variant": "high",
         "skills": [
           "*"
@@ -526,8 +362,8 @@
         ]
       },
       "designer": {
-        "model": "openai/gpt-6.2-astra-fast",
-        "variant": "low",
+        "model": "openai/gpt-6.3-astra-fast",
+        "variant": "medium",
         "skills": [
           "*"
         ],
@@ -536,8 +372,8 @@
         ]
       },
       "builder": {
-        "model": "openai/gpt-6.2-astra-fast",
-        "variant": "low",
+        "model": "openai/gpt-6.3-astra-fast",
+        "variant": "medium",
         "skills": [
           "*"
         ],
@@ -566,7 +402,7 @@
         ]
       },
       "council": {
-        "model": "openai/gpt-6.2-astra-fast",
+        "model": "openai/gpt-6.3-astra-fast",
         "variant": "high",
         "skills": [
           "*"
@@ -581,7 +417,7 @@
     "presets": {
       "default": {
         "codex": {
-          "model": "openai/gpt-6.2-astra",
+          "model": "openai/gpt-6.3-astra",
           "variant": "high"
         },
         "claude": {
