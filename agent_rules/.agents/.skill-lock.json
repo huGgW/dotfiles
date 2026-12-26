@@ -1,813 +1,4 @@
 {
-  "version": 3,
-  "skills": {
-    "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
-      "pluginName": "example-skills",
-      "installedAt": "2026-05-04T05:06:29.724Z",
-      "updatedAt": "2026-05-04T05:06:29.724Z"
-    },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "76a98a285cb0434f3d39e1a873823556330e398b",
-      "installedAt": "2026-05-04T05:06:35.437Z",
-      "updatedAt": "2026-07-19T09:32:00.334Z"
-    },
-    "web-design-guidelines": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
-      "installedAt": "2026-05-13T13:54:06.568Z",
-      "updatedAt": "2026-08-12T07:08:23.404Z"
-    },
-    "dd-pup": {
-      "source": "datadog-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/datadog-labs/agent-skills.git",
-      "skillPath": "dd-pup/SKILL.md",
-      "skillFolderHash": "e5bec3501a18a6dc479cf0d1292987ec70389cfe",
-      "installedAt": "2026-05-14T10:50:43.153Z",
-      "updatedAt": "2026-08-02T12:55:32.397Z"
-    },
-    "golang-code-style": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-code-style/SKILL.md",
-      "skillFolderHash": "22fb4807a19faee2955bd45b3eee737cfdeaed41",
-      "installedAt": "2026-05-25T05:34:55.242Z",
-      "updatedAt": "2026-08-24T06:16:22.027Z"
-    },
-    "golang-data-structures": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-data-structures/SKILL.md",
-      "skillFolderHash": "00d3a7743f61ec78b00bb7e8e9e086c17c0f5991",
-      "installedAt": "2026-05-25T05:34:55.245Z",
-      "updatedAt": "2026-09-07T12:47:02.311Z"
-    },
-    "golang-database": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-database/SKILL.md",
-      "skillFolderHash": "c59d7c349403d0e1d32155b2db6463710d2e9994",
-      "installedAt": "2026-05-25T05:34:55.247Z",
-      "updatedAt": "2026-09-07T12:47:07.025Z"
-    },
-    "golang-design-patterns": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-design-patterns/SKILL.md",
-      "skillFolderHash": "fb87c71aa1f81e500a8ddf852e0c1bcc10d546e8",
-      "installedAt": "2026-05-25T05:34:55.248Z",
-      "updatedAt": "2026-09-07T12:47:11.536Z"
-    },
-    "golang-documentation": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-documentation/SKILL.md",
-      "skillFolderHash": "a9e44c1be20e532335c6d05c475106b6b46fcd56",
-      "installedAt": "2026-05-25T05:34:55.249Z",
-      "updatedAt": "2026-09-07T12:47:16.677Z"
-    },
-    "golang-error-handling": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-error-handling/SKILL.md",
-      "skillFolderHash": "aaad19ba1ebd07b7498f30805f40ae56087d81e6",
-      "installedAt": "2026-05-25T05:34:55.251Z",
-      "updatedAt": "2026-09-07T12:47:21.156Z"
-    },
-    "golang-naming": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-naming/SKILL.md",
-      "skillFolderHash": "181da3ab2e1d18b6ce5bac8c9b166f9ff277e190",
-      "installedAt": "2026-05-25T05:34:55.252Z",
-      "updatedAt": "2026-09-07T12:47:25.660Z"
-    },
-    "golang-modernize": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-modernize/SKILL.md",
-      "skillFolderHash": "b94386e9996fcfc57e65c50b0f489cce15c86f9f",
-      "installedAt": "2026-05-25T05:34:55.253Z",
-      "updatedAt": "2026-09-07T12:47:30.196Z"
-    },
-    "golang-safety": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-safety/SKILL.md",
-      "skillFolderHash": "1de15ca12c35b1c7e26bdf45f136ce799ebb1388",
-      "installedAt": "2026-05-25T05:34:55.254Z",
-      "updatedAt": "2026-09-07T12:47:34.636Z"
-    },
-    "golang-samber-lo": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-samber-lo/SKILL.md",
-      "skillFolderHash": "b55d6a097b941247c412f2290ded59d559b10994",
-      "installedAt": "2026-05-25T05:34:55.255Z",
-      "updatedAt": "2026-09-07T12:47:39.318Z"
-    },
-    "golang-testing": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-testing/SKILL.md",
-      "skillFolderHash": "dcae2aa30026d1ffba3397da2d990a0f8566fccc",
-      "installedAt": "2026-05-25T05:34:55.255Z",
-      "updatedAt": "2026-09-07T12:47:43.977Z"
-    },
-    "golang-troubleshooting": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-troubleshooting/SKILL.md",
-      "skillFolderHash": "b5aa3ed0718d1332274696399b12077aaa76d1e4",
-      "installedAt": "2026-05-25T05:34:55.256Z",
-      "updatedAt": "2026-09-07T12:47:48.688Z"
-    },
-    "golang-security": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-security/SKILL.md",
-      "skillFolderHash": "07087f49965f376cfccc21c763cb5b1504023c8b",
-      "installedAt": "2026-05-25T05:34:55.257Z",
-      "updatedAt": "2026-09-07T12:47:53.406Z"
-    },
-    "golang-uber-fx": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-uber-fx/SKILL.md",
-      "skillFolderHash": "6d8f8586ff4e5ef82c8cb2d1e347f45d918ab247",
-      "installedAt": "2026-05-25T05:34:55.258Z",
-      "updatedAt": "2026-09-07T12:47:57.656Z"
-    },
-    "golang-concurrency": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-concurrency/SKILL.md",
-      "skillFolderHash": "8396cc7b30ae9ec5dfd64b4b00b5bd6eb5460e78",
-      "installedAt": "2026-05-25T05:34:55.259Z",
-      "updatedAt": "2026-09-07T12:48:02.016Z"
-    },
-    "golang-cli": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-cli/SKILL.md",
-      "skillFolderHash": "3e8613f91b71918591edb203a1d64838c3ccc71c",
-      "installedAt": "2026-05-25T05:34:55.260Z",
-      "updatedAt": "2026-08-24T06:17:31.779Z"
-    },
-    "golang-context": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-context/SKILL.md",
-      "skillFolderHash": "5d5555f81f4bc93c70ee1a734f323b57b81dd88a",
-      "installedAt": "2026-05-25T05:34:55.261Z",
-      "updatedAt": "2026-09-07T12:48:06.586Z"
-    },
-    "golang-performance": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-performance/SKILL.md",
-      "skillFolderHash": "9260cac6353890eddd985b87530c1febbe6be853",
-      "installedAt": "2026-05-25T05:34:55.261Z",
-      "updatedAt": "2026-09-07T12:48:11.236Z"
-    },
-    "golang-popular-libraries": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-popular-libraries/SKILL.md",
-      "skillFolderHash": "d1bb864693af89cf97fdcd9be57715ece27654b4",
-      "installedAt": "2026-05-25T05:34:55.262Z",
-      "updatedAt": "2026-09-07T12:48:15.787Z"
-    },
-    "golang-project-layout": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-project-layout/SKILL.md",
-      "skillFolderHash": "244cb5d36d7ed080679ad5b3fea56a7eb8df6802",
-      "installedAt": "2026-05-25T05:34:55.262Z",
-      "updatedAt": "2026-09-07T12:48:20.357Z"
-    },
-    "golang-stretchr-testify": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-stretchr-testify/SKILL.md",
-      "skillFolderHash": "765107dd093b9bfa95915936edb7511013504dc6",
-      "installedAt": "2026-05-25T05:34:55.263Z",
-      "updatedAt": "2026-09-07T12:48:24.839Z"
-    },
-    "golang-structs-interfaces": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-structs-interfaces/SKILL.md",
-      "skillFolderHash": "1d4372490899fe559c2bced7a8da8c3f2303a403",
-      "installedAt": "2026-05-25T05:34:55.263Z",
-      "updatedAt": "2026-09-07T12:48:29.050Z"
-    },
-    "golang-swagger": {
-      "source": "samber/cc-skills-golang",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
-      "skillPath": "skills/golang-swagger/SKILL.md",
-      "skillFolderHash": "a0eab4435e0eb65793797aaa958f1318ca722950",
-      "installedAt": "2026-05-25T05:34:55.264Z",
-      "updatedAt": "2026-09-07T12:48:33.099Z"
-    },
-    "create-agentsmd": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/github/awesome-copilot.git",
-      "skillPath": "skills/create-agentsmd/SKILL.md",
-      "skillFolderHash": "290ab8ae85ba8695e9bceb674e74177e76f8633d",
-      "installedAt": "2026-05-27T16:01:23.864Z",
-      "updatedAt": "2026-05-27T16:01:23.864Z"
-    },
-    "channel-talk-cli": {
-      "source": "channel-io/plugin-hub",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
-      "skillPath": "plugins/channel-talk-cli/skills/channel-talk-cli/SKILL.md",
-      "skillFolderHash": "409e693daf8f428d3770f56da7dc7316b005bc74",
-      "installedAt": "2026-06-03T09:24:05.446Z",
-      "updatedAt": "2026-09-07T12:48:40.482Z"
-    },
-    "google-calendar-to-linear": {
-      "source": "channel-io/plugin-hub",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
-      "skillPath": "plugins/google-calendar-to-linear/skills/google-calendar-to-linear/SKILL.md",
-      "skillFolderHash": "f051dc209a9a64f2bc60d93368dfc5bb991d1bda",
-      "installedAt": "2026-06-03T09:24:05.449Z",
-      "updatedAt": "2026-08-02T12:55:23.898Z"
-    },
-    "querypie": {
-      "source": "channel-io/plugin-hub",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
-      "skillPath": "plugins/querypie/skills/querypie/SKILL.md",
-      "skillFolderHash": "00df4add8cc859ecc72a4f532107fef51b24f6eb",
-      "installedAt": "2026-06-03T09:24:05.453Z",
-      "updatedAt": "2026-06-21T05:21:25.915Z"
-    },
-    "141-java-refactoring-with-modern-features": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/141-java-refactoring-with-modern-features/SKILL.md",
-      "skillFolderHash": "2749bd39ea3aa8cf778a7759ecc96c0ddf869ef2",
-      "installedAt": "2026-06-15T02:14:17.646Z",
-      "updatedAt": "2026-10-09T11:38:28.613Z"
-    },
-    "142-java-functional-programming": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/142-java-functional-programming/SKILL.md",
-      "skillFolderHash": "a34160b568ae1eb04c31af5917cfe2bee3b13011",
-      "installedAt": "2026-06-15T02:14:39.573Z",
-      "updatedAt": "2026-10-09T11:38:50.643Z"
-    },
-    "144-java-data-oriented-programming": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/144-java-data-oriented-programming/SKILL.md",
-      "skillFolderHash": "0ac26c0cb35363fa1df6a184880779ddff50454f",
-      "installedAt": "2026-06-15T02:15:01.924Z",
-      "updatedAt": "2026-10-09T11:39:12.946Z"
-    },
-    "122-java-type-design": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/122-java-type-design/SKILL.md",
-      "skillFolderHash": "96977d3fe64b5a60dabde8a093b80a99ed797016",
-      "installedAt": "2026-06-15T02:15:24.815Z",
-      "updatedAt": "2026-10-09T11:39:34.549Z"
-    },
-    "121-java-object-oriented-design": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/121-java-object-oriented-design/SKILL.md",
-      "skillFolderHash": "ab5dd761311b3a9a15210511df4ab35cdcc8d9a0",
-      "installedAt": "2026-06-15T02:15:46.157Z",
-      "updatedAt": "2026-10-09T11:39:56.933Z"
-    },
-    "126-java-exception-handling": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/126-java-exception-handling/SKILL.md",
-      "skillFolderHash": "ba868ba5b47e6f28a162801ba7ed417130f2aecf",
-      "installedAt": "2026-06-15T02:19:28.388Z",
-      "updatedAt": "2026-10-09T11:40:18.824Z"
-    },
-    "128-java-generics": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/128-java-generics/SKILL.md",
-      "skillFolderHash": "564e0252ad1447f7384625e5d9acb30594312102",
-      "installedAt": "2026-06-15T02:19:54.006Z",
-      "updatedAt": "2026-10-09T11:40:40.224Z"
-    },
-    "125-java-concurrency": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/125-java-concurrency/SKILL.md",
-      "skillFolderHash": "24fed7cbddb1a6d2b0b747ff19a336e745c90500",
-      "installedAt": "2026-06-15T02:20:18.258Z",
-      "updatedAt": "2026-10-09T11:41:04.163Z"
-    },
-    "124-java-secure-coding": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/124-java-secure-coding/SKILL.md",
-      "skillFolderHash": "a59aec6b15a7c2c9769a926f927dd2963cb32588",
-      "installedAt": "2026-06-15T02:20:45.421Z",
-      "updatedAt": "2026-10-09T11:41:26.480Z"
-    },
-    "130-java-testing-strategies": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/130-java-testing-strategies/SKILL.md",
-      "skillFolderHash": "33b826f4dccc6d00d4cc0e5003db3585e1aa5083",
-      "installedAt": "2026-06-15T02:21:09.831Z",
-      "updatedAt": "2026-10-09T11:41:48.247Z"
-    },
-    "131-java-testing-unit-testing": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/131-java-testing-unit-testing/SKILL.md",
-      "skillFolderHash": "1e9b8a996c4150164af43e26b2f27dfde927da45",
-      "installedAt": "2026-06-15T02:21:35.851Z",
-      "updatedAt": "2026-10-09T11:42:10.676Z"
-    },
-    "132-java-testing-integration-testing": {
-      "source": "jabrena/cursor-rules-java",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/jabrena/cursor-rules-java.git",
-      "skillPath": "skills/132-java-testing-integration-testing/SKILL.md",
-      "skillFolderHash": "11ceededc0d2dac7d88ccdd9a6b19f93de238465",
-      "installedAt": "2026-06-15T02:22:00.373Z",
-      "updatedAt": "2026-10-09T11:42:33.101Z"
-    },
-    "notion-cli": {
-      "source": "makenotion/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/makenotion/skills.git",
-      "skillPath": "skills/notion-cli/SKILL.md",
-      "skillFolderHash": "4360360f674f12699a66fffa1ab80174abbca93b",
-      "installedAt": "2026-06-21T07:43:07.922Z",
-      "updatedAt": "2026-06-21T07:43:07.922Z"
-    },
-    "context7-cli": {
-      "source": "upstash/context7",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/upstash/context7.git",
-      "skillPath": "skills/context7-cli/SKILL.md",
-      "skillFolderHash": "5874844bb6925b0da9903f0beebe8f6e17827a67",
-      "installedAt": "2026-06-21T07:45:31.097Z",
-      "updatedAt": "2026-10-19T02:38:26.106Z"
-    },
-    "ast-grep": {
-      "source": "ast-grep/agent-skill",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ast-grep/agent-skill.git",
-      "skillPath": "ast-grep/skills/ast-grep/SKILL.md",
-      "skillFolderHash": "1f1877bfb051fff6e6de5ebe529fb47758a03367",
-      "installedAt": "2026-06-27T05:53:11.819Z",
-      "updatedAt": "2026-09-10T02:32:55.208Z"
-    },
-    "gh": {
-      "source": "cli/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cli/cli.git",
-      "skillPath": "skills/gh/SKILL.md",
-      "skillFolderHash": "aa4e890259da30a39cb15ff6f51027f338aedaa1",
-      "installedAt": "2026-07-17T13:29:58.981Z",
-      "updatedAt": "2026-10-19T02:38:37.771Z"
-    },
-    "mermaid-diagrams": {
-      "source": "softaworks/agent-toolkit",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/softaworks/agent-toolkit.git",
-      "skillPath": "skills/mermaid-diagrams/SKILL.md",
-      "skillFolderHash": "1b7a962715838d762fe4b34701d797d1d57496cd",
-      "installedAt": "2026-07-19T09:29:51.816Z",
-      "updatedAt": "2026-07-19T09:29:51.816Z"
-    },
-    "gws-docs-write": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-docs-write/SKILL.md",
-      "skillFolderHash": "6a9ce7b7d982afc5cead13d64a85fe1875d411e9",
-      "installedAt": "2026-08-04T11:58:08.681Z",
-      "updatedAt": "2026-08-04T11:58:08.681Z"
-    },
-    "gws-docs": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-docs/SKILL.md",
-      "skillFolderHash": "455f7468d4a2e3b0b352fbd7ad0937354427af82",
-      "installedAt": "2026-08-04T11:58:08.683Z",
-      "updatedAt": "2026-08-04T11:58:08.683Z"
-    },
-    "gws-calendar": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-calendar/SKILL.md",
-      "skillFolderHash": "62a27859dbdf798c1f7288d04750e743283a6b4f",
-      "installedAt": "2026-08-04T11:58:08.683Z",
-      "updatedAt": "2026-08-04T11:58:08.683Z"
-    },
-    "gws-calendar-agenda": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-calendar-agenda/SKILL.md",
-      "skillFolderHash": "f79ea98b1c11ae13701d100967d6042872fd736d",
-      "installedAt": "2026-08-04T11:58:08.684Z",
-      "updatedAt": "2026-08-04T11:58:08.684Z"
-    },
-    "gws-calendar-insert": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-calendar-insert/SKILL.md",
-      "skillFolderHash": "1f6f872119aee5b19e36993933da1d61e9c09863",
-      "installedAt": "2026-08-04T11:58:08.684Z",
-      "updatedAt": "2026-08-04T11:58:08.684Z"
-    },
-    "gws-gmail": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail/SKILL.md",
-      "skillFolderHash": "95c83c1280def63651f99025fa707bc0e4781a79",
-      "installedAt": "2026-08-04T11:58:08.685Z",
-      "updatedAt": "2026-08-04T11:58:08.685Z"
-    },
-    "gws-gmail-forward": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-forward/SKILL.md",
-      "skillFolderHash": "095e67b9279c979505f16575e7ca29630c11d245",
-      "installedAt": "2026-08-04T11:58:08.686Z",
-      "updatedAt": "2026-08-04T11:58:08.686Z"
-    },
-    "gws-gmail-read": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-read/SKILL.md",
-      "skillFolderHash": "60c03e87b735de125736f0c11ad1fcc891aebdb8",
-      "installedAt": "2026-08-04T11:58:08.687Z",
-      "updatedAt": "2026-08-04T11:58:08.687Z"
-    },
-    "gws-gmail-reply": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-reply/SKILL.md",
-      "skillFolderHash": "ac6ef6015b3f70414034c0813c2a1c1cd8fd814a",
-      "installedAt": "2026-08-04T11:58:08.687Z",
-      "updatedAt": "2026-08-04T11:58:08.687Z"
-    },
-    "gws-gmail-reply-all": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-reply-all/SKILL.md",
-      "skillFolderHash": "b15c059214076f575a5565f3eae198761cfe3790",
-      "installedAt": "2026-08-04T11:58:08.688Z",
-      "updatedAt": "2026-08-04T11:58:08.688Z"
-    },
-    "gws-gmail-send": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-send/SKILL.md",
-      "skillFolderHash": "b80148cb44ba92558c4842251c4fd111b9efda0a",
-      "installedAt": "2026-08-04T11:58:08.689Z",
-      "updatedAt": "2026-08-04T11:58:08.689Z"
-    },
-    "gws-gmail-triage": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-triage/SKILL.md",
-      "skillFolderHash": "083258f448ed51fd951b0e85fc35d9da3aaa73b3",
-      "installedAt": "2026-08-04T11:58:08.689Z",
-      "updatedAt": "2026-08-04T11:58:08.689Z"
-    },
-    "gws-gmail-watch": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-gmail-watch/SKILL.md",
-      "skillFolderHash": "5bfb574866f4c0c9e654ec3caddc37b3f36b1cd6",
-      "installedAt": "2026-08-04T11:58:08.690Z",
-      "updatedAt": "2026-08-04T11:58:08.690Z"
-    },
-    "gws-sheets": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-sheets/SKILL.md",
-      "skillFolderHash": "50758ea65d12833e48361aa541c0acaff0d96f67",
-      "installedAt": "2026-08-04T11:58:08.691Z",
-      "updatedAt": "2026-08-04T11:58:08.691Z"
-    },
-    "gws-sheets-append": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-sheets-append/SKILL.md",
-      "skillFolderHash": "943def878600c64ad8eaede62762d3f9523e127a",
-      "installedAt": "2026-08-04T11:58:08.691Z",
-      "updatedAt": "2026-08-04T11:58:08.691Z"
-    },
-    "gws-sheets-read": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-sheets-read/SKILL.md",
-      "skillFolderHash": "e7073d8b029f7b1a7659795f6fe13a5f86f78f6d",
-      "installedAt": "2026-08-04T11:58:08.692Z",
-      "updatedAt": "2026-08-04T11:58:08.692Z"
-    },
-    "gws-slides": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-slides/SKILL.md",
-      "skillFolderHash": "a1aef615fb11bcce264c1eff679d15c3d2a73f10",
-      "installedAt": "2026-08-04T11:58:08.692Z",
-      "updatedAt": "2026-08-04T11:58:08.692Z"
-    },
-    "gws-drive": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-drive/SKILL.md",
-      "skillFolderHash": "46b7e75840ff26db80b6b74238e423dfa4b75c11",
-      "installedAt": "2026-08-05T02:30:42.782Z",
-      "updatedAt": "2026-08-05T02:30:42.782Z"
-    },
-    "gws-admin-reports": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-admin-reports/SKILL.md",
-      "skillFolderHash": "5f17cbe089fa02b46efeea13c3f298a83bf64342",
-      "installedAt": "2026-08-05T02:30:42.784Z",
-      "updatedAt": "2026-08-05T02:30:42.784Z"
-    },
-    "gws-drive-upload": {
-      "source": "googleworkspace/cli",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/googleworkspace/cli.git",
-      "skillPath": "skills/gws-drive-upload/SKILL.md",
-      "skillFolderHash": "a9526bcb2b1b1e672d881e1788e9bc76539fbcab",
-      "installedAt": "2026-08-05T02:30:42.785Z",
-      "updatedAt": "2026-08-05T02:30:42.785Z"
-    },
-    "xlsx": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/xlsx/SKILL.md",
-      "skillFolderHash": "fe6471cc9b5b97aae0b576ccb92ffd9b0207589d",
-      "pluginName": "document-skills",
-      "installedAt": "2026-08-05T05:35:35.065Z",
-      "updatedAt": "2026-08-05T05:35:35.065Z"
-    },
-    "handoff": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "skillFolderHash": "ce24892bd2d4b9e7fd5ac9b95c03175e18bef388",
-      "installedAt": "2026-08-05T14:47:45.261Z",
-      "updatedAt": "2026-10-09T11:42:48.606Z"
-    },
-    "gcx": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/gcx/SKILL.md",
-      "skillFolderHash": "b11c97404584ca64d3f17ed752227fbfcc1c7353",
-      "installedAt": "2026-08-07T04:19:28.771Z",
-      "updatedAt": "2026-10-19T02:38:50.234Z"
-    },
-    "gcx-observability": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/gcx-observability/SKILL.md",
-      "skillFolderHash": "0221f87c3c2fb682f14e97d2b28aa42c5679b4ef",
-      "installedAt": "2026-08-07T04:19:28.774Z",
-      "updatedAt": "2026-10-09T11:43:13.453Z"
-    },
-    "create-dashboard": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/create-dashboard/SKILL.md",
-      "skillFolderHash": "9c7377e2ebb9e5cbada36bd8cb1ea152fb30592f",
-      "installedAt": "2026-08-07T04:19:28.775Z",
-      "updatedAt": "2026-08-07T08:02:08.877Z"
-    },
-    "setup-gcx": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/setup-gcx/SKILL.md",
-      "skillFolderHash": "7fb4bb0f61c01435d253364dc6c15e96158c2184",
-      "installedAt": "2026-08-07T04:19:28.777Z",
-      "updatedAt": "2026-10-09T11:43:19.745Z"
-    },
-    "pup": {
-      "source": "DataDog/pup",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/DataDog/pup.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "5c4d24534ab3123c782ba9ad2742b36f53308412",
-      "installedAt": "2026-08-07T04:20:28.835Z",
-      "updatedAt": "2026-10-19T02:39:03.209Z"
-    },
-    "debug-with-grafana": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/debug-with-grafana/SKILL.md",
-      "skillFolderHash": "95522144885dde00b93909e642316b1e2f98fa49",
-      "installedAt": "2026-08-07T08:02:08.878Z",
-      "updatedAt": "2026-10-19T02:38:56.134Z"
-    },
-    "manage-dashboards": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/manage-dashboards/SKILL.md",
-      "skillFolderHash": "b622c58fb3b45ef67301eb302f716a2f456ec925",
-      "installedAt": "2026-08-07T08:02:08.878Z",
-      "updatedAt": "2026-08-07T08:02:08.878Z"
-    },
-    "investigate-alert": {
-      "source": "grafana/gcx",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/grafana/gcx.git",
-      "skillPath": "claude-plugin/skills/investigate-alert/SKILL.md",
-      "skillFolderHash": "8c8699bec99d53cb4fbaefd653cb565ba0755fd6",
-      "installedAt": "2026-08-07T08:02:08.879Z",
-      "updatedAt": "2026-08-07T08:02:08.879Z"
-    },
-    "pdf": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "skillPath": "skills/pdf/SKILL.md",
-      "skillFolderHash": "6369f4649de69bd6857c9bc3b058a77206009238",
-      "pluginName": "document-skills",
-      "installedAt": "2026-08-07T14:25:56.078Z",
-      "updatedAt": "2026-08-07T14:25:56.078Z"
-    },
-    "uv": {
-      "source": "astral-sh/claude-code-plugins",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/astral-sh/claude-code-plugins.git",
-      "skillPath": "plugins/astral/skills/uv/SKILL.md",
-      "skillFolderHash": "bca0368b210d4b3ce04b4895829afe0dbc6949a8",
-      "installedAt": "2026-08-07T14:37:14.752Z",
-      "updatedAt": "2026-08-07T14:37:14.752Z"
-    },
-    "gh-stack": {
-      "source": "github/gh-stack",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/github/gh-stack.git",
-      "skillPath": "skills/gh-stack/SKILL.md",
-      "skillFolderHash": "bde7bcf5a96697d31aa55b33565fa0ff002167ca",
-      "installedAt": "2026-08-08T13:13:24.337Z",
-      "updatedAt": "2026-10-09T11:43:41.119Z"
-    },
-    "vercel-react-best-practices": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-best-practices/SKILL.md",
-      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
-      "installedAt": "2026-08-12T07:08:23.403Z",
-      "updatedAt": "2026-08-12T07:08:23.403Z"
-    },
-    "vercel-react-view-transitions": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/react-view-transitions/SKILL.md",
-      "skillFolderHash": "13063dbbfc1b085cbc11b9bd5d4324aa2f41bb3a",
-      "installedAt": "2026-08-12T07:08:23.404Z",
-      "updatedAt": "2026-09-01T04:55:47.539Z"
-    },
-    "vercel-composition-patterns": {
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
-      "skillPath": "skills/composition-patterns/SKILL.md",
-      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
-      "installedAt": "2026-08-12T07:08:23.405Z",
-      "updatedAt": "2026-08-12T07:08:23.405Z"
-    },
-    "diagram-design": {
-      "source": "cathrynlavery/diagram-design",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
-      "skillPath": "skills/diagram-design/SKILL.md",
-      "skillFolderHash": "01e393ce6ef4820bc71b90102895815fa6e6676b",
-      "installedAt": "2026-09-10T07:32:22.585Z",
-      "updatedAt": "2026-10-19T02:40:13.200Z"
-    },
-    "operating-qwer": {
-      "source": "channel-io/plugin-hub",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
-      "skillPath": "plugins/qwer-cli/skills/operating-qwer/SKILL.md",
-      "skillFolderHash": "59af2550eb669df7ed4e6e66cc308a39a004aa7e",
-      "installedAt": "2026-10-10T19:16:23.287Z",
-      "updatedAt": "2026-10-10T19:16:23.287Z"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "28aceb4c9567b985cb47f7db88cf23c9f33af8b8",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-10-20T10:25:38.831Z",
-      "updatedAt": "2026-10-20T10:25:38.831Z"
-    },
-    "open-computer-use": {
-      "source": "iFurySt/open-computer-use",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/iFurySt/open-computer-use.git",
-      "skillPath": "skills/open-computer-use/SKILL.md",
-      "skillFolderHash": "9725b05296355e7b6fe7fa938bfb206019b7d9f6",
-      "installedAt": "2026-10-28T11:16:10.147Z",
-      "updatedAt": "2026-10-28T11:16:10.147Z"
-    },
-    "ego-browser": {
-      "source": "citrolabs/ego-lite",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/citrolabs/ego-lite.git",
-      "commit": "f499162d1b911ba9b320ed31b741dba7ebc2e4d6",
-      "skillPath": "skills/ego-browser/SKILL.md",
-      "skillFolderHash": "7c886b39720f07b1d6a6f5834aee41356a316e5d",
-      "installedAt": "2026-11-18T05:33:18.417Z",
-      "updatedAt": "2026-11-18T05:33:18.417Z"
-    }
-  },
   "dismissed": {
     "findSkillsPrompt": true
   },
@@ -826,5 +17,934 @@
     "pi",
     "warp",
     "zed"
-  ]
+  ],
+  "skills": {
+    "121-java-object-oriented-design": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:15:46.157Z",
+      "skillFolderHash": "ab5dd761311b3a9a15210511df4ab35cdcc8d9a0",
+      "skillPath": "skills/121-java-object-oriented-design/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.522Z"
+    },
+    "122-java-type-design": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:15:24.815Z",
+      "skillFolderHash": "96977d3fe64b5a60dabde8a093b80a99ed797016",
+      "skillPath": "skills/122-java-type-design/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.526Z"
+    },
+    "124-java-secure-coding": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:20:45.421Z",
+      "skillFolderHash": "a59aec6b15a7c2c9769a926f927dd2963cb32588",
+      "skillPath": "skills/124-java-secure-coding/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.528Z"
+    },
+    "125-java-concurrency": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:20:18.258Z",
+      "skillFolderHash": "24fed7cbddb1a6d2b0b747ff19a336e745c90500",
+      "skillPath": "skills/125-java-concurrency/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.530Z"
+    },
+    "126-java-exception-handling": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:19:28.388Z",
+      "skillFolderHash": "ba868ba5b47e6f28a162801ba7ed417130f2aecf",
+      "skillPath": "skills/126-java-exception-handling/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.532Z"
+    },
+    "128-java-generics": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:19:54.006Z",
+      "skillFolderHash": "564e0252ad1447f7384625e5d9acb30594312102",
+      "skillPath": "skills/128-java-generics/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.532Z"
+    },
+    "130-java-testing-strategies": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:21:09.831Z",
+      "skillFolderHash": "33b826f4dccc6d00d4cc0e5003db3585e1aa5083",
+      "skillPath": "skills/130-java-testing-strategies/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.534Z"
+    },
+    "131-java-testing-unit-testing": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:21:35.851Z",
+      "skillFolderHash": "1e9b8a996c4150164af43e26b2f27dfde927da45",
+      "skillPath": "skills/131-java-testing-unit-testing/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.534Z"
+    },
+    "132-java-testing-integration-testing": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:22:00.373Z",
+      "skillFolderHash": "11ceededc0d2dac7d88ccdd9a6b19f93de238465",
+      "skillPath": "skills/132-java-testing-integration-testing/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.535Z"
+    },
+    "141-java-refactoring-with-modern-features": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:14:17.646Z",
+      "skillFolderHash": "2749bd39ea3aa8cf778a7759ecc96c0ddf869ef2",
+      "skillPath": "skills/141-java-refactoring-with-modern-features/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.536Z"
+    },
+    "142-java-functional-programming": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:14:39.573Z",
+      "skillFolderHash": "a34160b568ae1eb04c31af5917cfe2bee3b13011",
+      "skillPath": "skills/142-java-functional-programming/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.537Z"
+    },
+    "144-java-data-oriented-programming": {
+      "commit": "1981428ab0038e024b31fd0a99389983bbd0e54c",
+      "installedAt": "2026-06-15T02:15:01.924Z",
+      "skillFolderHash": "0ac26c0cb35363fa1df6a184880779ddff50454f",
+      "skillPath": "skills/144-java-data-oriented-programming/SKILL.md",
+      "source": "jabrena/plinth",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/jabrena/plinth.git",
+      "updatedAt": "2026-11-30T04:01:36.538Z"
+    },
+    "ast-grep": {
+      "commit": "eeaf83b410a230308f611dccdb8c701c1c667e20",
+      "installedAt": "2026-06-27T05:53:11.819Z",
+      "skillFolderHash": "f6910f14ad9dc5d2546ba0da28696c4806c43e4c",
+      "skillPath": "ast-grep/skills/ast-grep/SKILL.md",
+      "source": "ast-grep/agent-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ast-grep/agent-skill.git",
+      "updatedAt": "2026-12-11T02:39:48.126Z"
+    },
+    "channel-talk-cli": {
+      "commit": "3c03ffa05f811c8b84019a14b7ce78c082a6f089",
+      "installedAt": "2026-06-03T09:24:05.446Z",
+      "skillFolderHash": "f1f3d727ba89c23a59a6086b75fd80a7e8496bb7",
+      "skillPath": "plugins/channel-talk-cli/skills/channel-talk-cli/SKILL.md",
+      "source": "channel-io/plugin-hub",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
+      "updatedAt": "2026-11-30T04:00:50.365Z"
+    },
+    "create-agentsmd": {
+      "commit": "2824beb742e016ff49afa323849982ffadecbf67",
+      "installedAt": "2026-05-27T16:01:23.864Z",
+      "skillFolderHash": "290ab8ae85ba8695e9bceb674e74177e76f8633d",
+      "skillPath": "skills/create-agentsmd/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/github/awesome-copilot.git",
+      "updatedAt": "2026-11-30T04:01:07.063Z"
+    },
+    "create-dashboard": {
+      "commit": "6d9f9e557a4d44bb3bbe1f9b91841fe4eebd8cb8",
+      "installedAt": "2026-08-07T04:19:28.775Z",
+      "skillFolderHash": "3aa2a084577cac4f3ca7690b89f76a96185a06ee",
+      "skillPath": "claude-plugin/skills/create-dashboard/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-12-23T07:41:03.304Z"
+    },
+    "dd-pup": {
+      "commit": "08f698841e0dfbba09832296f20f13faa44680eb",
+      "installedAt": "2026-05-14T10:50:43.153Z",
+      "pluginName": "agent-skills",
+      "skillFolderHash": "59f0d70046740b2e0fa872726dd3298a46774671",
+      "skillPath": "dd-pup/SKILL.md",
+      "source": "datadog-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/datadog-labs/agent-skills.git",
+      "updatedAt": "2026-11-30T04:00:58.229Z"
+    },
+    "debug-with-grafana": {
+      "commit": "6efc98db5ec6ab5e30872e4b6294f232bbbbcac0",
+      "installedAt": "2026-08-07T08:02:08.878Z",
+      "skillFolderHash": "1ac41526d49543b3a159b111a778e6909837fd5e",
+      "skillPath": "claude-plugin/skills/debug-with-grafana/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-12-11T02:39:48.429Z"
+    },
+    "diagram-design": {
+      "commit": "aadb0331b392a43329d6bae45f5976e22a519a24",
+      "installedAt": "2026-09-10T07:32:22.585Z",
+      "skillFolderHash": "b32b57aa678c3a2b081fc47b78582cf8e7211333",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cathrynlavery/diagram-design.git",
+      "updatedAt": "2026-12-23T07:41:33.740Z"
+    },
+    "ego-browser": {
+      "commit": "aa6659cf86bb3e0e16625baa1d5785bbad0e38f5",
+      "installedAt": "2026-11-18T05:33:18.417Z",
+      "skillFolderHash": "cb90c1900b94fcd0b7d76d87714707699d4d9663",
+      "skillPath": "skills/ego-browser/SKILL.md",
+      "source": "citrolabs/ego-lite",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/citrolabs/ego-lite.git",
+      "updatedAt": "2026-12-11T02:39:50.166Z"
+    },
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "installedAt": "2026-05-04T05:06:35.437Z",
+      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-23T07:41:34.300Z"
+    },
+    "gcx": {
+      "commit": "6d9f9e557a4d44bb3bbe1f9b91841fe4eebd8cb8",
+      "installedAt": "2026-08-07T04:19:28.771Z",
+      "skillFolderHash": "74d04f721ada35cffe0a008ba2217f0b298ca571",
+      "skillPath": "claude-plugin/skills/gcx/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-12-23T07:41:32.170Z"
+    },
+    "gcx-observability": {
+      "commit": "52c3f57eca10a47ca6874889c546ecd68cd9021d",
+      "installedAt": "2026-08-07T04:19:28.774Z",
+      "skillFolderHash": "0e592f2d0be03837d329d497f7f8a986b62a6c53",
+      "skillPath": "claude-plugin/skills/gcx-observability/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-11-30T04:01:19.931Z"
+    },
+    "gh": {
+      "commit": "18686526c8ca92e83c2bbc20cfe17987b2b98fb5",
+      "installedAt": "2026-07-17T13:29:58.981Z",
+      "skillFolderHash": "08529e3397aae44c4dcfe65b3afe67b751b6988a",
+      "skillPath": "skills/gh/SKILL.md",
+      "source": "cli/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cli/cli.git",
+      "updatedAt": "2026-12-23T07:41:35.066Z"
+    },
+    "gh-stack": {
+      "commit": "80b6d6e910cc1b7eaa26b961d7721ade21084fed",
+      "installedAt": "2026-08-08T13:13:24.337Z",
+      "skillFolderHash": "1f58c48379bc9fcab68e8a37cb41aad3ad937419",
+      "skillPath": "skills/gh-stack/SKILL.md",
+      "source": "github/gh-stack",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/github/gh-stack.git",
+      "updatedAt": "2026-11-30T04:01:10.416Z"
+    },
+    "golang-cli": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.260Z",
+      "skillFolderHash": "4071324aab5e048c94ea84e9d5a72f71bd221d90",
+      "skillPath": "skills/golang-cli/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.183Z"
+    },
+    "golang-code-style": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.242Z",
+      "skillFolderHash": "22fb4807a19faee2955bd45b3eee737cfdeaed41",
+      "skillPath": "skills/golang-code-style/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.185Z"
+    },
+    "golang-concurrency": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.259Z",
+      "skillFolderHash": "8396cc7b30ae9ec5dfd64b4b00b5bd6eb5460e78",
+      "skillPath": "skills/golang-concurrency/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.185Z"
+    },
+    "golang-context": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.261Z",
+      "skillFolderHash": "5d5555f81f4bc93c70ee1a734f323b57b81dd88a",
+      "skillPath": "skills/golang-context/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.186Z"
+    },
+    "golang-data-structures": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.245Z",
+      "skillFolderHash": "00d3a7743f61ec78b00bb7e8e9e086c17c0f5991",
+      "skillPath": "skills/golang-data-structures/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.187Z"
+    },
+    "golang-database": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.247Z",
+      "skillFolderHash": "c59d7c349403d0e1d32155b2db6463710d2e9994",
+      "skillPath": "skills/golang-database/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.188Z"
+    },
+    "golang-design-patterns": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.248Z",
+      "skillFolderHash": "fb87c71aa1f81e500a8ddf852e0c1bcc10d546e8",
+      "skillPath": "skills/golang-design-patterns/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.189Z"
+    },
+    "golang-documentation": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.249Z",
+      "skillFolderHash": "a9e44c1be20e532335c6d05c475106b6b46fcd56",
+      "skillPath": "skills/golang-documentation/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.190Z"
+    },
+    "golang-error-handling": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.251Z",
+      "skillFolderHash": "aaad19ba1ebd07b7498f30805f40ae56087d81e6",
+      "skillPath": "skills/golang-error-handling/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.190Z"
+    },
+    "golang-how-to": {
+      "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "installedAt": "2026-12-09T09:56:35.025Z",
+      "skillFolderHash": "86b8fe3926d68943e8c0a2773b522533b3c699ce",
+      "skillPath": "skills/golang-how-to/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-12-09T09:56:35.025Z"
+    },
+    "golang-lint": {
+      "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "installedAt": "2026-12-09T09:58:46.967Z",
+      "skillFolderHash": "1395527150c90db1097a367137bd2ff1bb5566b2",
+      "skillPath": "skills/golang-lint/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-12-09T09:58:46.967Z"
+    },
+    "golang-modernize": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.253Z",
+      "skillFolderHash": "b94386e9996fcfc57e65c50b0f489cce15c86f9f",
+      "skillPath": "skills/golang-modernize/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.191Z"
+    },
+    "golang-naming": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.252Z",
+      "skillFolderHash": "181da3ab2e1d18b6ce5bac8c9b166f9ff277e190",
+      "skillPath": "skills/golang-naming/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.192Z"
+    },
+    "golang-performance": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.261Z",
+      "skillFolderHash": "9260cac6353890eddd985b87530c1febbe6be853",
+      "skillPath": "skills/golang-performance/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.192Z"
+    },
+    "golang-popular-libraries": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.262Z",
+      "skillFolderHash": "d1bb864693af89cf97fdcd9be57715ece27654b4",
+      "skillPath": "skills/golang-popular-libraries/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.193Z"
+    },
+    "golang-project-layout": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.262Z",
+      "skillFolderHash": "244cb5d36d7ed080679ad5b3fea56a7eb8df6802",
+      "skillPath": "skills/golang-project-layout/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.194Z"
+    },
+    "golang-refactoring": {
+      "commit": "545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf",
+      "installedAt": "2026-12-09T09:56:35.031Z",
+      "skillFolderHash": "60a604b956be9d4cca4de2d22ca68cb372e81d69",
+      "skillPath": "skills/golang-refactoring/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-12-09T09:56:35.031Z"
+    },
+    "golang-safety": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.254Z",
+      "skillFolderHash": "1de15ca12c35b1c7e26bdf45f136ce799ebb1388",
+      "skillPath": "skills/golang-safety/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.194Z"
+    },
+    "golang-samber-lo": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.255Z",
+      "skillFolderHash": "b55d6a097b941247c412f2290ded59d559b10994",
+      "skillPath": "skills/golang-samber-lo/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.195Z"
+    },
+    "golang-security": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.257Z",
+      "skillFolderHash": "07087f49965f376cfccc21c763cb5b1504023c8b",
+      "skillPath": "skills/golang-security/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.196Z"
+    },
+    "golang-stretchr-testify": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.263Z",
+      "skillFolderHash": "765107dd093b9bfa95915936edb7511013504dc6",
+      "skillPath": "skills/golang-stretchr-testify/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.196Z"
+    },
+    "golang-structs-interfaces": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.263Z",
+      "skillFolderHash": "1d4372490899fe559c2bced7a8da8c3f2303a403",
+      "skillPath": "skills/golang-structs-interfaces/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.197Z"
+    },
+    "golang-swagger": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.264Z",
+      "skillFolderHash": "a0eab4435e0eb65793797aaa958f1318ca722950",
+      "skillPath": "skills/golang-swagger/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.197Z"
+    },
+    "golang-testing": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.255Z",
+      "skillFolderHash": "dcae2aa30026d1ffba3397da2d990a0f8566fccc",
+      "skillPath": "skills/golang-testing/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.198Z"
+    },
+    "golang-troubleshooting": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.256Z",
+      "skillFolderHash": "b5aa3ed0718d1332274696399b12077aaa76d1e4",
+      "skillPath": "skills/golang-troubleshooting/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.198Z"
+    },
+    "golang-uber-fx": {
+      "commit": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "installedAt": "2026-05-25T05:34:55.258Z",
+      "skillFolderHash": "6d8f8586ff4e5ef82c8cb2d1e347f45d918ab247",
+      "skillPath": "skills/golang-uber-fx/SKILL.md",
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "updatedAt": "2026-11-30T04:01:46.199Z"
+    },
+    "google-calendar-to-linear": {
+      "commit": "3c03ffa05f811c8b84019a14b7ce78c082a6f089",
+      "installedAt": "2026-06-03T09:24:05.449Z",
+      "skillFolderHash": "f051dc209a9a64f2bc60d93368dfc5bb991d1bda",
+      "skillPath": "plugins/google-calendar-to-linear/skills/google-calendar-to-linear/SKILL.md",
+      "source": "channel-io/plugin-hub",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
+      "updatedAt": "2026-11-30T04:00:50.360Z"
+    },
+    "grilling": {
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "installedAt": "2026-10-20T10:25:38.831Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-11T02:39:50.371Z"
+    },
+    "gws-admin-reports": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-05T02:30:42.784Z",
+      "skillFolderHash": "5f17cbe089fa02b46efeea13c3f298a83bf64342",
+      "skillPath": "skills/gws-admin-reports/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.137Z"
+    },
+    "gws-calendar": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.683Z",
+      "skillFolderHash": "62a27859dbdf798c1f7288d04750e743283a6b4f",
+      "skillPath": "skills/gws-calendar/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.139Z"
+    },
+    "gws-calendar-agenda": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.684Z",
+      "skillFolderHash": "f79ea98b1c11ae13701d100967d6042872fd736d",
+      "skillPath": "skills/gws-calendar-agenda/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.140Z"
+    },
+    "gws-calendar-insert": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.684Z",
+      "skillFolderHash": "1f6f872119aee5b19e36993933da1d61e9c09863",
+      "skillPath": "skills/gws-calendar-insert/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.141Z"
+    },
+    "gws-docs": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.683Z",
+      "skillFolderHash": "455f7468d4a2e3b0b352fbd7ad0937354427af82",
+      "skillPath": "skills/gws-docs/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.142Z"
+    },
+    "gws-docs-write": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.681Z",
+      "skillFolderHash": "6a9ce7b7d982afc5cead13d64a85fe1875d411e9",
+      "skillPath": "skills/gws-docs-write/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.143Z"
+    },
+    "gws-drive": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-05T02:30:42.782Z",
+      "skillFolderHash": "46b7e75840ff26db80b6b74238e423dfa4b75c11",
+      "skillPath": "skills/gws-drive/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.143Z"
+    },
+    "gws-drive-upload": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-05T02:30:42.785Z",
+      "skillFolderHash": "a9526bcb2b1b1e672d881e1788e9bc76539fbcab",
+      "skillPath": "skills/gws-drive-upload/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.144Z"
+    },
+    "gws-gmail": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.685Z",
+      "skillFolderHash": "95c83c1280def63651f99025fa707bc0e4781a79",
+      "skillPath": "skills/gws-gmail/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.145Z"
+    },
+    "gws-gmail-forward": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.686Z",
+      "skillFolderHash": "095e67b9279c979505f16575e7ca29630c11d245",
+      "skillPath": "skills/gws-gmail-forward/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.145Z"
+    },
+    "gws-gmail-read": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.687Z",
+      "skillFolderHash": "60c03e87b735de125736f0c11ad1fcc891aebdb8",
+      "skillPath": "skills/gws-gmail-read/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.146Z"
+    },
+    "gws-gmail-reply": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.687Z",
+      "skillFolderHash": "ac6ef6015b3f70414034c0813c2a1c1cd8fd814a",
+      "skillPath": "skills/gws-gmail-reply/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.147Z"
+    },
+    "gws-gmail-reply-all": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.688Z",
+      "skillFolderHash": "b15c059214076f575a5565f3eae198761cfe3790",
+      "skillPath": "skills/gws-gmail-reply-all/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.147Z"
+    },
+    "gws-gmail-send": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.689Z",
+      "skillFolderHash": "b80148cb44ba92558c4842251c4fd111b9efda0a",
+      "skillPath": "skills/gws-gmail-send/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.148Z"
+    },
+    "gws-gmail-triage": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.689Z",
+      "skillFolderHash": "083258f448ed51fd951b0e85fc35d9da3aaa73b3",
+      "skillPath": "skills/gws-gmail-triage/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.149Z"
+    },
+    "gws-gmail-watch": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.690Z",
+      "skillFolderHash": "5bfb574866f4c0c9e654ec3caddc37b3f36b1cd6",
+      "skillPath": "skills/gws-gmail-watch/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.149Z"
+    },
+    "gws-sheets": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.691Z",
+      "skillFolderHash": "50758ea65d12833e48361aa541c0acaff0d96f67",
+      "skillPath": "skills/gws-sheets/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.150Z"
+    },
+    "gws-sheets-append": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.691Z",
+      "skillFolderHash": "943def878600c64ad8eaede62762d3f9523e127a",
+      "skillPath": "skills/gws-sheets-append/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.150Z"
+    },
+    "gws-sheets-read": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.692Z",
+      "skillFolderHash": "e7073d8b029f7b1a7659795f6fe13a5f86f78f6d",
+      "skillPath": "skills/gws-sheets-read/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.151Z"
+    },
+    "gws-slides": {
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "installedAt": "2026-08-04T11:58:08.692Z",
+      "skillFolderHash": "a1aef615fb11bcce264c1eff679d15c3d2a73f10",
+      "skillPath": "skills/gws-slides/SKILL.md",
+      "source": "googleworkspace/cli",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/googleworkspace/cli.git",
+      "updatedAt": "2026-11-30T04:01:14.152Z"
+    },
+    "handoff": {
+      "commit": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+      "installedAt": "2026-08-05T14:47:45.261Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "44fecd2acde867438e5373f50921487af6313a83",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-11T02:39:50.428Z"
+    },
+    "herdr-core": {
+      "commit": "b7a5ad18f4c96ed49d1242d7aa43dc07abfde70e",
+      "installedAt": "2026-11-30T04:59:32.653Z",
+      "skillFolderHash": "9691960a86a372aaa06eae674f93192b8e54cfad",
+      "skillPath": "skills/herdr-core/SKILL.md",
+      "source": "herdrdev/herdr-core",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/herdrdev/herdr-core.git",
+      "updatedAt": "2026-12-23T07:41:37.770Z"
+    },
+    "investigate-alert": {
+      "commit": "6efc98db5ec6ab5e30872e4b6294f232bbbbcac0",
+      "installedAt": "2026-08-07T08:02:08.879Z",
+      "skillFolderHash": "19cbb2e523aab0b4326d60e56643cd599733406c",
+      "skillPath": "claude-plugin/skills/investigate-alert/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-12-11T02:39:48.738Z"
+    },
+    "manage-dashboards": {
+      "commit": "6d9f9e557a4d44bb3bbe1f9b91841fe4eebd8cb8",
+      "installedAt": "2026-08-07T08:02:08.878Z",
+      "skillFolderHash": "d732040f207c6e623affcca69365f020ba0cd0b8",
+      "skillPath": "claude-plugin/skills/manage-dashboards/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-12-23T07:41:32.881Z"
+    },
+    "notion-cli": {
+      "commit": "10e976aa591995fd60c75ef13beba1a8aa827fcc",
+      "installedAt": "2026-06-21T07:43:07.922Z",
+      "skillFolderHash": "4360360f674f12699a66fffa1ab80174abbca93b",
+      "skillPath": "skills/notion-cli/SKILL.md",
+      "source": "makenotion/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/makenotion/skills.git",
+      "updatedAt": "2026-11-30T04:01:39.085Z"
+    },
+    "open-computer-use": {
+      "commit": "9cd68cdb86abdf65b547783f0c4255f154ea5d45",
+      "installedAt": "2026-10-28T11:16:10.147Z",
+      "skillFolderHash": "f1a8d7118e2f3ba00c88ea8535253c4ee3732060",
+      "skillPath": "skills/open-computer-use/SKILL.md",
+      "source": "iFurySt/open-computer-use",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/iFurySt/open-computer-use.git",
+      "updatedAt": "2026-12-23T07:41:38.565Z"
+    },
+    "operating-qwer": {
+      "commit": "2a91a14ae3da228d2aab7cef3f73e4ae9f7883a2",
+      "installedAt": "2026-10-10T19:16:23.287Z",
+      "skillFolderHash": "cc18a45a312c50fa47bc7c721c7e85c21c1407ac",
+      "skillPath": "plugins/qwer-cli/skills/operating-qwer/SKILL.md",
+      "source": "channel-io/plugin-hub",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
+      "updatedAt": "2026-12-23T05:28:44.442Z"
+    },
+    "pdf": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "installedAt": "2026-08-07T14:25:56.078Z",
+      "pluginName": "document-skills",
+      "skillFolderHash": "ff7f37394819e5fa311324f953e3c0053a12309d",
+      "skillPath": "skills/pdf/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-30T04:00:32.503Z"
+    },
+    "pup": {
+      "commit": "0d4ab19a40291d4a3af46f1253a9b50707692595",
+      "installedAt": "2026-08-07T04:20:28.835Z",
+      "skillFolderHash": "0d4ab19a40291d4a3af46f1253a9b50707692595",
+      "skillPath": "SKILL.md",
+      "source": "DataDog/pup",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DataDog/pup.git",
+      "updatedAt": "2026-12-23T07:41:39.380Z"
+    },
+    "querypie": {
+      "commit": "2a91a14ae3da228d2aab7cef3f73e4ae9f7883a2",
+      "installedAt": "2026-06-03T09:24:05.453Z",
+      "skillFolderHash": "bf4ab67195dfa737e5c0d11339cb97380dbfef65",
+      "skillPath": "plugins/querypie/skills/querypie/SKILL.md",
+      "source": "channel-io/plugin-hub",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/channel-io/plugin-hub.git",
+      "updatedAt": "2026-12-23T05:28:44.451Z"
+    },
+    "setup-gcx": {
+      "commit": "52c3f57eca10a47ca6874889c546ecd68cd9021d",
+      "installedAt": "2026-08-07T04:19:28.777Z",
+      "skillFolderHash": "f599b3f34532f5d74ee08179e0dde9c1c3e7ff8a",
+      "skillPath": "claude-plugin/skills/setup-gcx/SKILL.md",
+      "source": "grafana/gcx",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/grafana/gcx.git",
+      "updatedAt": "2026-11-30T04:01:19.935Z"
+    },
+    "skill-creator": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "installedAt": "2026-05-04T05:06:29.724Z",
+      "pluginName": "example-skills",
+      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-30T04:00:32.507Z"
+    },
+    "slidev": {
+      "commit": "d6246eaf5087668cffa4756c9efa723a64fe4e96",
+      "installedAt": "2026-12-03T12:43:04.004Z",
+      "skillFolderHash": "6a9b0837dacd4af071da9d0af9befc55179b66b3",
+      "skillPath": "skills/slidev/SKILL.md",
+      "source": "slidevjs/slidev",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/slidevjs/slidev.git",
+      "updatedAt": "2026-12-23T07:41:39.986Z"
+    },
+    "uv": {
+      "commit": "855418fb9ebfada49a8345a5c3ada9db2cdc2419",
+      "installedAt": "2026-08-07T14:37:14.752Z",
+      "skillFolderHash": "46f8fea3384b4d49360a1ad91bf2325ee3736ede",
+      "skillPath": "plugins/astral/skills/uv/SKILL.md",
+      "source": "astral-sh/agent-plugins",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/astral-sh/agent-plugins.git",
+      "updatedAt": "2026-11-30T04:00:37.252Z"
+    },
+    "vercel-composition-patterns": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "installedAt": "2026-08-12T07:08:23.405Z",
+      "skillFolderHash": "e55d99229b270a9a9ae203937ae20fc0868db07f",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-12-23T07:41:39.993Z"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "installedAt": "2026-08-12T07:08:23.403Z",
+      "skillFolderHash": "a77b7afc12ff3069c9742c7e821e03657c1ebd39",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-12-23T07:41:39.999Z"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "installedAt": "2026-08-12T07:08:23.404Z",
+      "skillFolderHash": "05dd9148a0484dc2333d85a9fbf2451f5e88a00f",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-12-23T07:41:40.002Z"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "installedAt": "2026-05-13T13:54:06.568Z",
+      "skillFolderHash": "8ff770c9b25b9fdb5a97503fc98d86b723813031",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "updatedAt": "2026-11-30T04:01:53.262Z"
+    },
+    "xlsx": {
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "installedAt": "2026-08-05T05:35:35.065Z",
+      "pluginName": "document-skills",
+      "skillFolderHash": "aad9fca510bd437479fdd5f55cbd70247f7b5780",
+      "skillPath": "skills/xlsx/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "updatedAt": "2026-11-30T04:00:32.508Z"
+    }
+  },
+  "version": 3
 }

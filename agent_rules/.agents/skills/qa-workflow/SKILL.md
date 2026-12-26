@@ -69,6 +69,12 @@ redact secrets and unnecessary personal data in commands, artifacts, and reports
    existing suitable baseline; collect a new baseline only when comparison,
    attribution, or restoration needs it.
 
+When attributing a failure to a change, compare the same failing cases under
+equivalent conditions on the baseline and candidate. Check the failing step,
+diagnostics, and evidence of the underlying cause, not just the failure count.
+If the results are not comparable, report attribution as uncertain rather
+than assuming a regression or dismissing the failure as pre-existing.
+
 Distinguish contractual checks from exploratory questions. For example, without
 a rule for repeated spaces, ask “How are internal spaces preserved?” rather than
 inventing an expected normalization policy and marking divergence as failure.
@@ -79,6 +85,17 @@ Reported unit-test success can guide risk selection; it is not observed UI,
 persistence, or live permission evidence. Avoid declaring QA complete from it.
 
 ## EXECUTE: establish a trustworthy observation path
+
+For browser checks, inspect the route and the smallest relevant UI elements
+before capturing a whole page or accessibility tree that may contain personal
+data. Before asking the user to sign in, confirm they can see and interact
+with the same browser profile, window, and tab you control. If not, pause and
+agree on a connection method; get permission before attaching to a personal session.
+
+When mocks or request interception are possible, verify which handler served
+the specific request. A successful status or an active service worker alone
+does not distinguish a mock from a live response. If the source is uncertain,
+report it as unverified rather than claiming live coverage.
 
 Before the first write, make a safe read through the intended runner,
 credentials, transport, and parser/helper path. Validate the target identity,
@@ -105,6 +122,10 @@ If there is no safe same-path read, describe the limitation and alternatives
 (such as a documented read-only probe or isolated fixture). Resolve material
 uncertainty with the user before writing; lack of a probe is not automatic
 permission, automatic success, or a reason to silently widen access.
+
+For a negative-permission check on a mutating action, first confirm which layer
+enforces the permission, then use a disposable fixture. The call may succeed
+and change state, so never probe with a fixture that other work depends on.
 
 ### Execute the bounded check
 
