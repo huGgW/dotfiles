@@ -66,12 +66,12 @@ on-mode-changed = []
 #                 See:
 #                 https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-    inner.horizontal = 16
-    inner.vertical =   16
-    outer.left =       16
-    outer.bottom =     16
+    inner.horizontal = 8
+    inner.vertical =   8
+    outer.left =       8
+    outer.bottom =     8
     outer.top =        8
-    outer.right =      16
+    outer.right =      8
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -220,3 +220,6 @@ on-mode-changed = []
 [[on-window-detected]]
 if.window-title-regex-substring = '.*PIP.*'
 run = ['layout floating']
+
+# experimental
+experimental-native-tabs = true
