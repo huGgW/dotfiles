@@ -1,9 +1,9 @@
 # Font
-font-family = "Sarasa Term K Nerd Font"
-font-size = 13
+font-family = "Jetendard"
+font-size = 12
 
 # Theme
-theme = light:TokyoNight Day, dark:TokyoNight Moon
+theme = light:Catppuccin Latte, dark:Catppuccin Mocha
 background-opacity=0.95
 background-blur=64
 
