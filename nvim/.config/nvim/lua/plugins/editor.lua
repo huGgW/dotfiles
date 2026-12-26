@@ -160,6 +160,11 @@ return {
         dependencies = { "MunifTanjim/nui.nvim" },
         opts = {
             capture_mode = "location",
+            virtual_text = true,
         },
+    },
+    {
+        "MarcusSanchez/crease.nvim",
+        opts = {},
     },
 }

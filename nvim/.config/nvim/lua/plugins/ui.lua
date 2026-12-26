@@ -1,4 +1,4 @@
-local colorscheme = "tokyonight" -- single source of truth
+local colorscheme = "catppuccin" -- single source of truth
 
 -- Diff backgrounds are blended toward the palette background so syntax colors
 -- stay readable. The same alpha produces different contrast per palette, so
@@ -11,6 +11,10 @@ local diff_alpha = {
     onedark = {
         dark = { line_insert = 0.10, line_delete = 0.15, text = 0.15 },
         light = { line_insert = 0.15, line_delete = 0.13, text = 0.23 },
+    },
+    kanagawa = {
+        dark = { line_insert = 0.05, line_delete = 0.07, text = 0.10 },
+        light = { line_insert = 0.20, line_delete = 0.16, text = 0.30 },
     },
 }
 
@@ -112,6 +116,45 @@ local themes = {
                     DiffText = { bg = blend(colors.blue, colors.bg0, diff.text) },
                 },
             }
+        end,
+    },
+    {
+        id = "kanagawa",
+        name = "kanagawa.nvim",
+        plugin = "rebelot/kanagawa.nvim",
+        scheme = "kanagawa",
+        setup = function()
+            -- Step 1: Blend against the palette even when the editor is transparent.
+            local color = require("kanagawa.lib.color")
+
+            -- Step 2: Recompute highlights whenever the active variant changes.
+            require("kanagawa").setup({
+                transparent = true,
+                overrides = function(colors)
+                    local theme = colors.theme
+                    local bg = theme.ui.bg
+                    local intensity = 0.35
+                    local diff = diff_alpha.kanagawa[is_light_color(bg) and "light" or "dark"]
+
+                    local function blend(fg, alpha)
+                        return color(bg):blend(fg, alpha):to_hex()
+                    end
+
+                    return {
+                        RainbowIndentRed = { fg = blend(theme.diag.error, intensity) },
+                        RainbowIndentYellow = { fg = blend(theme.diag.warning, intensity) },
+                        RainbowIndentBlue = { fg = blend(theme.syn.fun, intensity) },
+                        RainbowIndentOrange = { fg = blend(theme.syn.constant, intensity) },
+                        RainbowIndentGreen = { fg = blend(theme.syn.string, intensity) },
+                        RainbowIndentViolet = { fg = blend(theme.syn.keyword, intensity) },
+                        RainbowIndentCyan = { fg = blend(theme.syn.type, intensity) },
+
+                        DiffAdd = { bg = blend(theme.vcs.added, diff.line_insert) },
+                        DiffDelete = { bg = blend(theme.vcs.removed, diff.line_delete) },
+                        DiffText = { bg = blend(theme.syn.fun, diff.text) },
+                    }
+                end,
+            })
         end,
     },
     {
