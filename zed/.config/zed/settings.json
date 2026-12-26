@@ -7,25 +7,6 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  // font
-  "format_on_save": "off",
-  "buffer_font_size": 13,
-  "buffer_font_family": "Sarasa Term K Nerd Font",
-  "ui_font_family": ".SystemUIFont",
-  "ui_font_size": 16,
-
-  // theme
-  "theme": {
-    "mode": "system",
-    "light": "Tokyo Night Light",
-    "dark": "Tokyo Night Moon",
-  },
-  "icon_theme": {
-    "mode": "system",
-    "light": "Material Icon Theme",
-    "dark": "Material Icon Theme"
-  },
-
   // keymap
   "base_keymap": "VSCode",
   "vim_mode": true,
@@ -34,6 +15,7 @@
   },
 
   // behavior
+  "format_on_save": "off",
   "restore_on_startup": "launchpad",
   "autosave": "on_focus_change",
   "diagnostics": {
@@ -55,8 +37,28 @@
     "diff_base": "default_branch"
   },
   "cli_default_open_behavior": "existing_window",
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
 
   // style
+  "buffer_font_size": 13,
+  "buffer_font_family": "Jetendard",
+  "ui_font_family": "Pretendard",
+  "ui_font_size": 16,
+  "terminal": {
+    "font_size": 12.0
+  },
+  "markdown_preview": {
+    "font_size": 13.0,
+    "max_width": 1200.0,
+    "open_markdown_files_in_preview": true
+  },
   "indent_guides": {
     "coloring": "indent_aware",
     "line_width": 2,
@@ -85,6 +87,18 @@
     "enable_preview_from_file_finder": false
   },
   "diff_view_style": "split",
+
+  // theme
+  "theme": {
+    "mode": "system",
+    "light": "Catppuccin Latte",
+    "dark": "Catppuccin Mocha",
+  },
+  "icon_theme": {
+    "mode": "system",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
 
   // language configs
   "languages": {
