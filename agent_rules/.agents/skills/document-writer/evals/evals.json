@@ -24,7 +24,8 @@
         "The explanation accurately connects the transactional outbox decision to broker-failure isolation and its latency and deduplication costs.",
         "The at-least-once guarantee, seven-day eventId deduplication, and per-orderId ordering scope are explicit.",
         "Connected rationale remains readable as an argument rather than being fragmented into isolated bullets.",
-        "Any diagram, if present, clarifies the component or message flow and does not merely repeat the prose.",
+        "The document opens with the core design point (transactional outbox for broker-failure isolation, at-least-once delivery) before background or component details.",
+        "Any diagram, if present, clarifies the component or message flow, and the surrounding prose does not re-narrate the components or arrows the diagram already shows.",
         "The document does not drift into an operational procedure or invent system details."
       ]
     },
@@ -52,6 +53,19 @@
         "The curl request and success response are concrete and consistent with the supplied contract.",
         "The reference does not invent authentication, a priority range, or additional errors.",
         "The document remains reference-oriented and avoids unnecessary narrative or diagrams."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "팀 리뷰 회의에서 화면 공유로 볼 세션 저장소 교체 설계 문서를 한국어 Markdown으로 작성해줘. 확인된 사실은 다음과 같다. 현재 session은 auth-service 메모리에 저장되어 배포나 pod 재시작 때 모든 사용자가 로그아웃된다. 후보는 Redis와 PostgreSQL 두 가지다. Redis는 TTL을 기본 지원하고 조회 지연이 낮지만 새 인프라 운영이 필요하다. PostgreSQL은 이미 운영 중이지만 만료 session 정리 job이 필요하고 조회마다 DB 부하가 생긴다. 팀은 Redis를 선택했고, 이유는 session 조회가 모든 API 요청마다 일어나서 지연과 DB 부하가 가장 중요하기 때문이다. 전환은 dual-write 후 read 전환 순서로 진행한다. 비용, 일정, 담당자는 확인되지 않았다.",
+      "expected_output": "결정과 이유가 맨 앞에 오고, 비교 표나 흐름도에 담긴 내용을 글로 다시 설명하지 않는 compact 설계 문서",
+      "files": [],
+      "expectations": [
+        "The first lines state the decision (Redis) and its main reason (per-request session lookup latency and DB load) before the current-state background or the option comparison.",
+        "Each section opens with its takeaway rather than ending with it.",
+        "If the Redis/PostgreSQL trade-offs are shown in a table, the prose does not restate the same pros and cons row by row.",
+        "If the dual-write migration is shown as a diagram or numbered steps, it is not narrated again in prose.",
+        "The document does not invent cost, schedule, owners, TTL values, or migration details beyond dual-write followed by read switch."
       ]
     }
   ]

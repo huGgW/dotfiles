@@ -99,6 +99,26 @@ For each substantive claim:
    proposed design. Critical assessment is not reflexive rejection: accept a
    real issue even if the reviewer is otherwise unreliable.
 
+### Test feedback: require necessity, not just usefulness
+
+Default to **no test change** for requests to add, rewrite, or remove tests.
+Reviewers often mistake a missing case in one file for missing protection.
+Check what existing tests actually assert across layers. A high confidence
+score, a coverage gap, or a preference for more cases, mocks, or a different
+test structure does not establish necessity.
+
+Mark a test change **required** only when you can cite an applicable binding
+rule or show a concrete failure: for example, a test rejects valid behavior,
+fails intermittently for a verified reason, or lets a specific, realistic
+regression in the PR's contract pass undetected. Name the failure, why existing
+checks are insufficient, and the smallest change that would catch or fix it.
+
+Judge a production defect separately from the reviewer's proposed tests.
+Dispute optional additions with a short reason; defer material uncertainty.
+Keep both out of the development handoff, including verification suggestions.
+
+### Dispositions
+
 Use one disposition per claim (split a compound comment while retaining its ID):
 
 | Disposition | Evidence needed / next step |
@@ -153,6 +173,10 @@ Post a trigger such as `@coderabbitai review` only for an explicit user request
 or caller-carried valid authorization for the exact PR, provider, and body.
 Neither a push nor permission to reply/resolve implies this action. Clarify a
 materially ambiguous trigger rather than choosing a provider or body silently.
+An ordinary review request does not authorize spending credits. Require explicit
+approval for the paid request and stay within its scope and cost limit. Do not
+carry that approval over to a retry or another revision.
+
 Send once, verify the created comment, and return its ID. Do not wait for a bot,
 start a cadence, or infer a completed review from the trigger.
 
@@ -162,6 +186,11 @@ Before each write, confirm destination/identity, current relevant state, exact
 authorized operation, payload and mutation semantics, and preserved adjacent
 objects. Caller-carried authorization must remain within the user's latest
 intent. Do not re-ask an already explicit, still-valid authorization.
+
+If authorization has a deadline, check the current time against it immediately
+before each write, including after waiting for approval. A reply does not
+extend the deadline unless it explicitly says so. If time has expired, stop
+and report the current state without sending the request.
 
 Read each changed object back from the authoritative source. If an operation
 fails or times out, inspect current state before considering a retry; a timeout

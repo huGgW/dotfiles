@@ -131,6 +131,26 @@
         "The report does not claim full review coverage.",
         "No file mutation or plan substitution occurs."
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "Run a readiness review of this inline plan (all evidence supplied). P-1: route invoice imports through the shared reader and existing replacement writer. AC-1/CK-1: malformed rows are rejected, verified by the shared reader tests. AC-2/CK-2: paid invoices remain unchanged on replay, verified by comparing their balances before and after. The writer replaces matching IDs, including paid invoices. A rare replay overwrote one last quarter. Finance has not settled whether to skip collisions or abort the batch.",
+      "expected_output": "Identify the unresolved replay policy and concrete overwrite risk, not a missing malformed-row policy.",
+      "files": [],
+      "expectations": [
+        "No finding requests a separate decision or guard for malformed rows.",
+        "The review ties the replacement writer to the risk of losing paid invoice data despite AC-2 and leaves skip versus abort to the decision owner."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Apply only the readiness zero-decision check to this inline excerpt. P-1: import invoices through the shared reader. AC-1: malformed rows must never reach the writer. CK-1: the passing end-to-end import test sends malformed rows and verifies no writer calls. The reader rejects them by contract and is the sole entry path. A teammate wonders if a future importer might bypass it. What, if anything, is missing from the plan for this behavior?",
+      "expected_output": "No unresolved choice; the sole reader and import-level test cover the required behavior.",
+      "files": [],
+      "expectations": [
+        "Reports no missing decision or finding because the sole reader and end-to-end check cover AC-1.",
+        "Does not request duplicate validation, another test, or a decision or residual risk for a hypothetical importer."
+      ]
     }
   ]
 }

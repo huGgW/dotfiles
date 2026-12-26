@@ -1,8 +1,11 @@
-"""Render Excalidraw JSON to PNG using Playwright + headless Chromium.
+"""Render Excalidraw JSON to SVG, and optionally PNG, using Playwright + headless Chromium.
 
 Usage:
     cd ~/.agents/skills/excalidraw-validated-diagram-generator/references
-    uv run python render_excalidraw.py <path-to-file.excalidraw> [--output path.png] [--scale 2] [--width 1920]
+    uv run python render_excalidraw.py <path-to-file.excalidraw> [--output path.svg] [--png] [--scale 2] [--width 1920]
+
+The default output is SVG. Add --png to also save a matching PNG, or pass a .png
+--output path to save only a PNG.
 
 First-time setup:
     cd ~/.agents/skills/excalidraw-validated-diagram-generator/references
@@ -34,6 +37,7 @@ REQUIRED_ELEMENT_KEYS = (
     "version",
 )
 GEOMETRY_KEYS = ("x", "y", "width", "height", "angle")
+OUTPUT_SUFFIXES = (".svg", ".png")
 
 
 def _is_finite_number(value: object) -> bool:
@@ -264,9 +268,24 @@ def render(
     output_path: Path | None = None,
     scale: int = 2,
     max_width: int = 1920,
+    *,
+    also_png: bool = False,
 ) -> Path:
-    """Render an .excalidraw file to PNG. Returns the output PNG path."""
-    # Step 1: Load the browser dependency and validate the scene before rendering.
+    """Render an .excalidraw file and return the primary output path.
+
+    The output suffix selects SVG or PNG; SVG is the default. With ``also_png``,
+    a PNG with the same stem is saved next to an SVG output. ``scale`` affects PNG only.
+    """
+    # Step 1: Resolve the output format, load the browser, and validate the scene.
+    if output_path is None:
+        output_path = excalidraw_path.with_suffix(".svg")
+
+    output_suffix = output_path.suffix.lower()
+
+    if output_suffix not in OUTPUT_SUFFIXES:
+        print(f"ERROR: Output path must end in .svg or .png: {output_path}", file=sys.stderr)
+        sys.exit(1)
+
     try:
         from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
         from playwright.sync_api import sync_playwright
@@ -290,7 +309,7 @@ def render(
             print(f"  - {err}", file=sys.stderr)
         sys.exit(1)
 
-    # Step 2: Size the viewport and resolve the output and browser template paths.
+    # Step 2: Size the viewport and resolve the browser template path.
     elements = [e for e in data["elements"] if not e.get("isDeleted")]
     min_x, min_y, max_x, max_y = compute_bounding_box(elements)
     padding = 80
@@ -300,10 +319,6 @@ def render(
     # Cap viewport width, let height be natural
     vp_width = min(int(diagram_w), max_width)
     vp_height = max(int(diagram_h), 600)
-
-    # Output path
-    if output_path is None:
-        output_path = excalidraw_path.with_suffix(".png")
 
     # Template path (same directory as this script)
     template_path = Path(__file__).parent / "render_template.html"
@@ -372,24 +387,33 @@ def render(
         # Wait for render completion signal
         page.wait_for_function("window.__renderComplete === true", timeout=15000)
 
-        # Step 5: Capture the SVG without flattening transparent scene backgrounds.
+        # Step 5: Save the requested formats from the same rendered SVG.
         svg_el = page.query_selector("#root svg")
         if svg_el is None:
             print("ERROR: No SVG element found after render.", file=sys.stderr)
             browser.close()
             sys.exit(1)
 
-        svg_el.screenshot(path=str(output_path), omit_background=True)
+        if output_suffix == ".svg":
+            svg_markup = svg_el.evaluate("element => new XMLSerializer().serializeToString(element)")
+            output_path.write_text(svg_markup, encoding="utf-8")
+
+        if output_suffix == ".png" or also_png:
+            png_path = output_path if output_suffix == ".png" else output_path.with_suffix(".png")
+            # Keep transparent scene backgrounds instead of flattening them.
+            svg_el.screenshot(path=str(png_path), omit_background=True)
+
         browser.close()
 
     return output_path
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render Excalidraw JSON to PNG")
+    parser = argparse.ArgumentParser(description="Render Excalidraw JSON to SVG or PNG")
     parser.add_argument("input", type=Path, help="Path to .excalidraw JSON file")
-    parser.add_argument("--output", "-o", type=Path, default=None, help="Output PNG path (default: same name with .png)")
-    parser.add_argument("--scale", "-s", type=int, default=2, help="Device scale factor (default: 2)")
+    parser.add_argument("--output", "-o", type=Path, default=None, help="Output .svg or .png path (default: same name with .svg)")
+    parser.add_argument("--png", action="store_true", help="Also save a matching PNG next to the SVG")
+    parser.add_argument("--scale", "-s", type=int, default=2, help="PNG device scale factor (default: 2)")
     parser.add_argument("--width", "-w", type=int, default=1920, help="Max viewport width (default: 1920)")
     args = parser.parse_args()
 
@@ -397,8 +421,11 @@ def main() -> None:
         print(f"ERROR: File not found: {args.input}", file=sys.stderr)
         sys.exit(1)
 
-    png_path = render(args.input, args.output, args.scale, args.width)
-    print(str(png_path))
+    output_path = render(args.input, args.output, args.scale, args.width, also_png=args.png)
+    print(str(output_path))
+
+    if args.png and output_path.suffix.lower() == ".svg":
+        print(str(output_path.with_suffix(".png")))
 
 
 if __name__ == "__main__":

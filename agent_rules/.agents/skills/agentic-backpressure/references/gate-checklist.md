@@ -125,8 +125,14 @@ PASS requires all of:
 - Repository-changing work stopped; specification/base/candidate frozen.
 - Required targeted and final checks covered by current verifier evidence.
   One combined verifier set is sufficient; rerun only uncovered/invalidated checks.
-- Fresh independent whole-changeset `code-reviewer` report with complete required
-  coverage, applicable simplicity/risk lenses, and no unresolved BLOCKER/SHOULD.
+- One fresh independent `code-reviewer` report per selected lens, including
+  separate correctness and testing reports. Check each against the same entire
+  in-scope changeset and frozen identity, including across batches. A missing
+  report or unverifiable lens coverage is `BLOCKED`; identity drift is `STALE`.
+- The manager verifies findings against cited evidence. Merge duplicates by
+  underlying defect, retaining source lenses, stable IDs and evidence; resolve
+  disagreements from the subject and binding criteria, not by vote. Apply the
+  capability mapping above; no unresolved `BLOCKER`/`SHOULD` can pass.
 - Every active decision and criterion mapped to current evidence, not a blocker.
 - No candidate/specification drift during the gate; all prerequisite gates pass.
 

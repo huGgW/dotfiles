@@ -261,4 +261,4 @@ The shape and its label are separate, and the title uses the required font famil
 - Connectors precede nodes in z-order and avoid non-endpoint nodes.
 - The scene respects the selected template budgets.
 - `appState.gridSize` is 20; any optional 4 px coordinate rhythm is only a placement convention.
-- The final JSON renders, and the final PNG has been read after the last edit.
+- The final JSON renders, and the validation PNG has been read after the last edit.

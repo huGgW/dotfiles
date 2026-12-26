@@ -72,6 +72,12 @@ snippet; prose only where a visual cannot carry the point). Use three layers:
    paths, line ranges, and findings. Read only the key locations yourself.
 4. Record conflicts between sources as open decisions. Do not pick for the user.
 
+For changes to an existing UI, inspect the current screen when accessible and
+compare it with the components that render it. Base the proposal on the existing
+information hierarchy, interactions, and visual conventions. Unless a redesign
+is requested, show the smallest change that meets the goal. If the screen is
+unavailable, label code-based assumptions and note what needs visual confirmation.
+
 ### 2. Propose and discuss (chat)
 
 - Open the first round with the **big picture** (see Chat-First Communication),
@@ -105,12 +111,14 @@ unasked), write the plan file using
 [the plan template](references/plan-template.md).
 
 - Default path `.scratch/plans/<issue-id>.md`; use the `design/` tree instead if a
-  `project-architect` tree exists. Promote to `docs/designs/` only on request.
+  `design-workspace` tree exists, following that skill for placement. Promote to `docs/designs/` only on request.
 - Content defaults to Korean; identifiers (`D-n`, `P-n`, `AC-n`, `CK-n`, paths)
   stay exact.
-- Apply the **Zero-Decision Rule**: not ready if the implementer would still choose
-  a schema, API shape or path, dependency, ownership, or edge-case handling. Turn
-  each such gap into a question to the user or an explicit `D-n`.
+- Apply the **Zero-Decision Rule**: ask or record a `D-n` only for unresolved
+  choices (schema, API shape or path, dependency, ownership, edge cases)
+  that affect the current contract or a reachable, material risk.
+  Include rare but credible paths to serious loss. When verified defaults
+  suffice, no question or `D-n` is needed.
 - Small scope: keep sections short and write "None" for sections that do not apply.
   Do not pad.
 - After writing, show the **big picture** in chat, rendered from the plan file:

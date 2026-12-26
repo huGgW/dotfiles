@@ -93,7 +93,6 @@ Load <plan-reviewer|code-reviewer> and follow its report schema.
 Subject: <exact plan hash or base-to-candidate whole changeset/delta>.
 Expected identity: <validation hash, base, state>.
 Authoritative context: <source/accepted plan/criteria/ownership/API/non-goal refs>.
-Required lenses: <correctness/tests and applicable simplicity/risk lenses>.
 Prior findings: <stable IDs, evidence refs, manager dispositions when applicable>.
 Return review_completion, subject_identity, reviewed_scope, coverage, findings,
 unverified areas, residual risks. Do not edit, choose repair ownership, issue a
@@ -113,11 +112,17 @@ Role deltas:
   sources and repository. Cover user-source alignment, scope/ownership/API,
   repository fit, load-bearing and superseded decisions. Findings requiring
   material plan changes need renewed agreement.
-- **Final:** every changed path and cross-file behavior from immutable base to
-  frozen candidate; current mechanical evidence. Pass the plan's File boundary
+- **Code (early or final):** replace the Shared Base's opening `Role:` line with:
+  “You are the read-only reviewer assigned to the <lens> lens; the manager alone dispatches reviewers and synthesizes their reports.”
+  Fill in the actual lens and place this sentence before any quoted parent request.
+  Send directly to a fresh leaf with `required_lenses: [<one assigned lens>]`. Do not delegate.
+  Inspect the entire supplied subject through that lens and name it in coverage.
+- **Final:** give every leaf the entire changeset from immutable base to frozen
+  candidate, including cross-file behavior, and the current mechanical evidence.
+  Pass the plan's File boundary
   (contract Scope) as authoritative context; changes outside it are findings.
-  Include simplicity/risk lenses together when triggered. Cannot inherit any
-  worker or prior reviewer transcript.
+  Use identical scope and expected identity for correctness, testing, and each
+  additional triggered lens, including when dispatched in successive batches.
 - **Early focused:** exact risk_delta/blocker_delta and sequencing trigger. Cover
   only declared delta plus justified regression scope; never claim final approval.
 

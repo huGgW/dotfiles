@@ -3,7 +3,8 @@ name: code-development
 description: >
   Use this skill when implementing, modifying, refactoring, debugging, or
   testing source code, tests, build files, migrations, or executable
-  configuration. Load it before proposing an implementation plan. Do not use
+  configuration, including small or single-line edits. Load it before
+  proposing an implementation plan or writing code. Do not use
   it for read-only research, code explanation, review-only tasks, or prose-only
   documentation. If a non-coding task transitions into code changes, load this
   skill before planning the implementation.
@@ -28,7 +29,7 @@ Do not use it for read-only research, code explanation, review-only tasks, or pr
 
 ### Requirements and Design Heuristics
 
-Keep binding explicit requirements, approved decisions, applicable project rules, and this skill's mandatory authoring safeguards distinct from default design heuristics. The plan agreement gate, surgical-change boundaries, verification duties, numbered step comments for newly written or directly modified methods and functions of 30 lines or more, comment length ceilings, and readable blank-line rules remain mandatory with their stated qualifications. Preferences about reuse, abstraction, type choice, and phase structure guide design; justify a different choice with concrete requirements or evidence rather than treating a preference as an unconditional prohibition. Do not turn every development rule into a reviewer checklist.
+Keep binding explicit requirements, approved decisions, applicable project rules, and this skill's mandatory authoring safeguards distinct from default design heuristics. The plan agreement gate, surgical-change boundaries, verification duties, numbered step comments for newly written or directly modified methods and functions of 30 lines or more, comment length ceilings, the control-flow nesting ceiling, and readable blank-line rules remain mandatory with their stated qualifications. Preferences about reuse, abstraction, type choice, and phase structure guide design; justify a different choice with concrete requirements or evidence rather than treating a preference as an unconditional prohibition. Do not turn every development rule into a reviewer checklist.
 
 ## 1. Think Before Coding
 
@@ -97,7 +98,7 @@ Evaluate these rungs in order and stop at the first one that fully holds:
 
 1. **Confirm new code is necessary.** Remove speculative work or solve the outcome without code when possible, but do not ignore or renegotiate an explicit approved requirement.
 2. **Reuse a suitable established implementation.** Prefer an existing helper, type, component, or project pattern that already owns the behavior. Treat a pattern as established when project guidance, tests, or multiple comparable implementations support it rather than a single occurrence.
-3. **Use the standard library.** Prefer a well-matched standard-library facility over custom code or another dependency.
+3. **Use the standard library.** Prefer a well-matched standard-library facility over custom code or another dependency. For structured formats such as JSON, XML, URLs, or SQL, use the format's parser, serializer, or parameter binding rather than regexes or chained string replacement. If only ad hoc escaping seems to work, check whether the data is crossing the boundary in the wrong form.
 4. **Use a native platform capability.** Prefer a suitable browser, operating-system, database, runtime, or framework capability when it is the established layer for the behavior.
 5. **Reuse a suitable already-installed dependency.** Use an existing dependency when its current role and contract fit the need; do not broaden its role merely to avoid a direct implementation.
 6. **Implement the smallest direct solution.** Add only the behavior needed to satisfy the approved requirements, without speculative flexibility or scaffolding.
@@ -107,80 +108,71 @@ Every rung must satisfy the approved requirements and project conventions, inclu
 - No features beyond the request.
 - Introduce an abstraction when it owns a meaningful invariant, defines a reusable boundary, improves testability, or makes an important contract clearer.
 - Do not extract a helper, wrapper, or new type solely to name a one-off intermediate value or make the implementation appear smaller.
+- Before combining low-level building blocks such as a lock and a socket into a new primitive, name the invariant it owns and the current need for it. If its purpose is only "these are used together", revisit the design or use an established mechanism; documentation and tests do not give an unclear primitive a purpose.
+- Do not pass known data through an untyped `dict`, `map`, or `extra` side channel to avoid changing the real API. Put needed data in the typed contract and drop the rest. Genuinely open-ended data, such as external extension fields, may stay a map.
 - For a small aggregation used only within a narrow internal scope, prefer an existing type-safe tuple such as `Pair` or `Triple` over a dedicated record or class when each element's role is clear at construction and use sites and the grouping carries no meaningful invariant or behavior. A few local uses do not by themselves justify a new type.
 - Introduce a named type when it materially improves clarity or safety, such as by naming ambiguous slots, enforcing meaningful invariants, owning related behavior, or expressing a domain or public API contract. Judge by meaning and scope, not a fixed usage count or distinct static types alone. Do not add a tuple dependency or weaken type safety merely to avoid defining a type.
 - No speculative flexibility/configurability.
-- No unnecessary error handling for impossible scenarios.
+- Prefer verified default behavior. If you propose an override, tuning, or extra guard, show where the default falls short of the current contract or trace a realistic failure path, and explain why the impact warrants the added cost. Protect against credible severe loss even when rare. Unsupported scenarios need no code, tests, or residual-risk entry.
 
-### Overloads and Signature Evolution
+### Design Heuristics by Change Type
 
-Overloads are a convenience with a lasting cost: every one adds call-selection rules, documentation, tests, and compatibility surface. Add one only when it pays for that cost.
+Before the corresponding change, read the matching section of [references/design-heuristics.md](references/design-heuristics.md):
 
-- Add an overload when it serves a current caller need or a verified existing contract, performs the same conceptual operation with a consistent contract (defaults, failure policy, side effects), and delegates to one shared implementation. Name an omitted default clearly. A delegating default overload is legitimate in languages without default arguments; where the language offers default or named arguments, follow its idiom.
-- Do not pre-build type or option combinations for hypothetical callers. Use a distinct name when behavior, policy, or side effects differ. Avoid signatures that need casts, `null` disambiguation, or subtle resolution rules (boxing, varargs, overlapping lambda shapes) to select the intended method.
-- There is no numeric overload limit and no blanket ban on same-arity overloads; judge meaning and call-site clarity.
+- Adding or changing a method, constructor, or overload signature: **Overloads and Signature Evolution**.
+- A flow that validates, computes, and applies state changes: **State Changes and Phase Boundaries**.
+- A state change that can re-run, or state shared across concurrent workers: **Retries and Shared Mutable State**.
+- Mixed abstraction levels, mode or flag parameters, or long parameter lists: **Abstraction Level and Parameters**.
+- Compound Boolean conditions: **Boolean Decision Readability**.
+- Adding, keeping, or removing validation or guards: **Validation Ownership**.
 
-When a change adds an input to an existing method or constructor, decide in this order before adding an overload:
+### Flat Control Flow
 
-1. If the method already takes a request, command, or options object that owns this input, add the field there.
-2. If every caller can be updated in the same change (same repository or module, deployed together), change the signature and update the callers. Do not keep the old signature "for backward compatibility" without a consumer that needs it.
-3. Keep a compatibility overload only when a verified contract requires it: external or separately deployed consumers, a published library or SDK, binary or serialized compatibility, or an approved staged migration. The old signature delegates to the new one, and the plan states the contract that requires it and whether the old form is deprecated.
-4. If you cannot verify whether the signature is a public contract, treat that as a material public-contract decision: surface it in the plan instead of silently adding an overload.
+Keep the main path at the lowest indentation. Handle preconditions, rejections, not-applicable cases, and empty inputs first, then let the rest of the function read top to bottom.
 
-When the same method keeps gaining inputs, propose reconsidering its input structure in the plan rather than growing an overload chain; do not introduce a builder or options object mechanically when one parameter change suffices.
+- **Guard clauses first.** Use early `return`, `throw`, `continue`, or `break` for cases that end the current function or iteration, instead of wrapping the remaining work in an `if`. Invert a condition when that turns a wrapping block into a guard.
+- **No `else` after an exit.** When a branch always returns, throws, continues, or breaks, drop the `else` and dedent the code that follows.
+- **Extract nested bodies with a nameable intention.** When a loop body or deep branch performs a distinct per-item operation or decision, move it into a method or function named for that intention; inside it, guards can return early instead of nesting. Do not extract an unnamed fragment, or pass so many locals or mutable out-parameters that the call hides the flow.
+- **Use idiomatic collection operations** (`filter`, `any`, `find`, comprehensions, streams) when they replace a loop-plus-condition more clearly and preserve laziness, ordering, and side effects.
+- **Replace nested `try` and resource blocks** with the language's scoped-resource idiom (`try`-with-resources, `with`, `defer`, `using`) when one exists.
 
-### State Changes and Phase Boundaries
+Nesting ceiling. In newly written or directly modified code, count the function body as level 0. Each `if`, loop, `switch`/`match`, `try`, and each nested lambda or callback body that contains control flow adds one level; an `else if` chain stays at its `if`'s level. Code must not reach level 3, such as an `if` inside a loop inside an `if`. Treat level 2 as an attention trigger: flatten it when a guard or extraction makes the main path clearer. Exceed the ceiling only when flattening would change behavior or the project requires a single-exit style, and state the reason in the completion report.
 
-- A method may coordinate multiple phases when they serve one cohesive intention. Before changing state, identify failure points, the first mutation, and the state that remains after each possible failure.
-- Where appropriate, prefer input validation -> compute -> validate result -> apply -> return. Compute a pure change proposal before applying it when that makes rejection paths and state guarantees clearer; do not force this structure onto flows whose established contracts require another order.
-- Extract helpers for a distinct intention, useful test boundary, entangled intermediate values, or meaningful responsibility, not merely line count. Keep cohesive short flows direct; do not create tiny helpers solely to label each phase.
-- A state-changing command may return a receipt or result. Make mutation explicit in its name and contract; do not hide state changes inside query-like functions.
+Flattening must preserve behavior:
 
-### Boolean Decision Readability
+- An early exit must not skip cleanup, unlock, rollback, commit, logging, metrics, or other side effects that the nested form still ran; move such work into `finally`, `defer`, or a scoped resource first.
+- In a loop, choose `continue` (skip this item), `break` (stop iterating), or `return` (leave the function) to match the original semantics exactly.
+- Keep condition order, short-circuit evaluation, exception timing, and null guards; an inverted guard must cover exactly the complement of the original condition.
+- Follow explicit project rules, such as single-exit or structured-programming standards, over this default.
 
-- Treat four or more condition terms, mixed `&&`/`||`, or nested negation as attention triggers, not numeric prohibitions. Judge whether distinct policies, exceptions, or state checks obscure the decision structure; when they do, restructure by meaning rather than merely wrapping lines.
-- Prefer intent-revealing local predicates or a domain helper at a meaningful boundary. Naming a meaningful local predicate is allowed; extracting a helper still needs a distinct intention or contract beyond naming a one-off value. Do not hide the entire tangled expression behind a helper, use generic names, split every term, or introduce classes, frameworks, or speculative abstractions.
-- Preserve observable short-circuit behavior, side effects, exceptions, and null guards: retain evaluation order, count, and skipped evaluations for side effects, potentially throwing expressions or getters, and guarded access. Eager grouping into local predicates is allowed only when verified pure, total (cannot throw), and safe under the original guards. Do not eagerly precompute unsafe terms or replace lazy conditions with arrays that eagerly evaluate them; use guarded branches or lazy helpers where needed.
-- Keep clear homogeneous enum/value comparisons and simple ranges direct when their meaning is already evident. Use membership checks only when an established idiomatic equivalent preserves semantics; do not add a dependency for this purpose.
+Apply this to newly written or directly modified functions; do not flatten unrelated functions you did not otherwise touch.
 
-### Validation Ownership
+```java
+// Avoid: the main path is buried three levels deep.
+for (Order order : orders) {
+    if (order.isActive()) {
+        if (order.hasItems()) {
+            ship(order);
+        }
+    }
+}
 
-- Follow one invariant, one owner, one check. One invariant is enforced at one
-  ownership point. A second check for the same condition needs a named bypass
-  path, not "just in case". Extra guards hide the real owner and force
-  coordinated edits when the rule changes.
-- Identify the current boundary and the invariants the changed code must uphold.
-  Validate actual untrusted inputs where they enter the system or where a new
-  trust boundary requires it; keep each check close to the owner of that
-  invariant rather than scattering equivalent guards through callers.
-- Trust verified upstream guarantees instead of rechecking them:
-  - Values read from a DAO/repository within constraints already enforced by
-    schema, persistence contract, or a checked persistence operation are assumed
-    valid for those conditions. Do not revalidate the same condition downstream.
-  - Facts guaranteed by a verified upstream contract (enforced type or checked
-    constructor/factory, entry-boundary validation, tests proving rejection,
-    and no bypass caller) must not be rechecked downstream for the same condition.
-  - Verify the guarantee in implementation and tests or an explicit enforced
-    contract, not from a method name or an assumption that callers behave well.
-    A suggestive name such as `Validated*` without checks proves nothing.
-- Retain or add validation only with a named bypass path: a second caller or
-  entry point, retry queue, older producer, nullable or legacy schema, or an
-  upstream layer that can fail to uphold the guarantee. Cover that path with a
-  focused test. Avoid defensive checks for states the verified contract makes
-  impossible.
-- Distinguish request applicability from invariant protection: a valid request
-  may still produce an invalid next state through computation, overflow, or
-  concurrent changes. Let the state owner enforce its transition invariants
-  without repeating input facts already guaranteed upstream.
-- Allow repeated checks only when each check owns a distinct threat: security
-  and authorization boundaries, untrusted parsing, money and state integrity,
-  or a post-commit external effect with its own failure contract. Name the
-  distinct threat in a comment or plan when keeping such checks.
+// Prefer: the loop skips non-applicable items with one guard.
+for (Order order : orders) {
+    if (!order.isActive() || !order.hasItems()) {
+        continue;
+    }
+
+    ship(order);
+}
+```
 
 ### Naming
 
 - Use the project's domain vocabulary for types, methods, fields, and local variables. Choose names that make their role and meaning clear in context; do not shorten names into cryptic abbreviations merely to reduce line length.
 - Keep names concise when meaning remains clear, but allow longer names when needed to distinguish domain concepts or ownership. Follow established naming conventions unless they obscure intent or conflict with explicit requirements.
+- Use one plain word per concept. Do not introduce a synonym for an existing concept, or a qualifier that distinguishes it from nothing: prefer `Connection` over `NexusConduit`, and over `MiddleConnection` when no other kind exists.
+- Use import aliases only when they are conventional in the ecosystem (`numpy as np`) or resolve a real collision, not to save keystrokes (`json as j`).
 
 ### Comments and Code Documentation
 
@@ -227,7 +219,7 @@ Avoid a doc comment that narrates the body, such as "This method first validates
 
 Prefer the solution whose behavior is complete, intent is easiest to follow, and safety properties are explicit. Simplify incidental structure only when those qualities remain at least as strong.
 
-The solution-ladder concept is adapted in independent wording from [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md), available under the [MIT License](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE).
+The solution-ladder concept is adapted in independent wording from [Ponytail](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md), available under the [MIT License](https://github.com/DietrichGebert/ponytail/blob/main/LICENSE). Several guards against low-value code and tests are informed by [The Big List of Slop](https://ohadravid.github.io/posts/2026-11-list-of-slop/), in independent wording. The idempotency, single-writer, failing-test-first, and repeated-failure guidance is adapted in independent wording from [ub-mode](https://github.com/unclebob/ub-mode/blob/master/SKILL.md), available under the [MIT License](https://github.com/unclebob/ub-mode/blob/master/LICENSE).
 
 ## 5. Surgical Changes
 
@@ -237,12 +229,14 @@ When editing existing code:
 - Do not refactor unrelated areas.
 - Do not change adjacent formatting/comments without a direct reason.
 - Readability-preserving whitespace in newly written or directly modified code is a valid direct reason.
-- Match existing style and architecture conventions.
+- Match existing style and architecture conventions. Blank-line separation follows Section 6 rather than dense neighboring code.
+- When changing an existing UI, reuse suitable design-system patterns and components before introducing new ones.
 - If unrelated issues are noticed, report them instead of fixing without request.
 - Updating the callers of a signature you changed is part of the required change, not an unrelated refactor. Do not add a parallel overload merely to keep the diff small.
 
 When your changes create orphans:
 - Remove imports/variables/functions made unused by your change.
+- Check whether the remaining users are themselves still needed. A helper kept alive only by its own tests or by a wrapper step your change made pointless is also an orphan; remove it with those tests after checking for public, dynamic, or side-effect contracts.
 - Do not remove pre-existing dead code unless requested.
 
 ### Keep Invariants Close to Their Owner
@@ -257,19 +251,61 @@ Every changed line must be traceable to the approved plan.
 
 ## 6. Readable Code Layout
 
-**Use one blank line to make declaration boundaries, field groups, member boundaries, scope changes, and meaningful logical phases visible. Do not sacrifice this separation to minimize line count or imitate dense neighboring code. Verify the result directly before completion.**
+**One blank line marks one conceptual boundary.** Ask whether the code above finishes a thought different from what follows: if yes, add a blank line; if it is the same step, keep it tight. Make declaration boundaries, field groups, member boundaries, scope changes, and meaningful logical phases visible. Do not sacrifice this separation to minimize line count or imitate dense neighboring code. Verify the result directly before completion.
 
 When writing or directly modifying code:
 - Separate field declarations with blank lines by default, especially when their responsibilities differ. Keep closely related fields together when an established project convention treats them as a clear conceptual group; always separate distinct field groups with a blank line.
+- Treat the plain data fields of a record, data class, Python dataclass, DTO, or struct as parallel lines: keep them tight unless they form distinct groups. The default field separation above applies to collaborator and state fields of behavior-owning classes.
 - Put a blank line between distinct member declarations, including fields or field groups, constructors, and methods, unless an explicit project formatting rule requires otherwise.
 - Within methods and functions, put blank lines between distinct phases, such as setup, validation, transformation, persistence, side effects, and result construction or return. Even short methods can benefit from a visible phase boundary.
 - Put a blank line before a new standalone control-flow block (`if`, `switch`, loop, `try`) when it follows a different statement or phase, and after that block when the next statement starts a distinct operation. Separate consecutive independent branches or blocks; do not insert a blank line between syntactically joined clauses such as `} else {`, `} catch {`, or `} finally {`.
 - Inside each branch, loop, or nested scope, separate setup, decisions, side effects, and return paths when they are distinct steps. A change of scope or responsibility should be visible even when the surrounding code is short.
 - Keep statements that perform one cohesive operation together. Do not insert a blank line after every statement or split a tightly coupled expression.
 - Keep annotations, documentation, and explanatory comments attached to the declaration or code group they describe. Place a separating blank line before the attached comment, not between it and its code.
+- Put a blank line before a terminal `return`, `throw`, `break`, or `continue` when it follows other statements in the same block, so the exit reads as its own step. Skip it when the exit is the block's only statement, such as a guard body, or when it directly returns the value produced by the immediately preceding statement of the same step, such as `const customer = await repository.save(input);` followed directly by `return customer;`.
+- Keep runs of simple, parallel lines tight, such as constants, mirrored assignments, field-by-field mappings, or stub declarations. A blank line inside such a run implies a break that is not there.
+- Never pad a block: no blank line directly after an opening `{`, `(`, `[`, or block-starting `:`, and none directly before a closing `}`, `)`, `]`, or dedent. Collapse consecutive blank lines into one, except where the language convention requires more, such as two blank lines between top-level Python definitions.
 - Do not compress distinct logical groups to minimize line count or diff size. A short method can still need blank lines.
 - Respect explicit project formatting rules and enforced formatter behavior when they constrain spacing. Otherwise, prefer meaningful separation over nearby dense layout; a single compact neighbor does not override the default.
 - Apply these rules to newly written or directly modified code without reformatting unrelated areas.
+- When delegating code work to a subagent, state the blank-line rule explicitly. Do not write only "match the surrounding style"; the subagent will copy dense neighboring code.
+
+```java
+// Avoid: validation, normalization, persistence, and the exit are one undivided block.
+public Customer register(CustomerInput input) {
+    if (input.email() == null) {
+        throw new InvalidInputException("email required");
+    }
+    String email = input.email().trim().toLowerCase();
+    String name = input.name().trim();
+    Customer customer = repository.save(new Customer(email, name));
+    events.publish(new CustomerRegistered(customer.id()));
+    return customer;
+}
+
+// Prefer: one blank line per phase (validation, normalization, persistence, side effect, exit);
+// the normalization pair stays together.
+public Customer register(CustomerInput input) {
+    if (input.email() == null) {
+        throw new InvalidInputException("email required");
+    }
+
+    String email = input.email().trim().toLowerCase();
+    String name = input.name().trim();
+
+    Customer customer = repository.save(new Customer(email, name));
+
+    events.publish(new CustomerRegistered(customer.id()));
+
+    return customer;
+}
+```
+
+After drafting, run one layout pass over the changed scope with these three questions:
+
+1. Does every blank line mark a real boundary (declaration, field group, member, phase, or block), and does every such boundary have one?
+2. Are there runs of two or more blank lines, or blank lines padding the start or end of a block?
+3. Are cohesive steps and parallel one-liners kept tight, and are terminal exits that follow other statements separated?
 
 ## 7. Verification-Driven Execution
 
@@ -282,6 +318,7 @@ Examples:
 
 ### Choose Precise Verification Targets
 
+- For visual changes to an existing UI, compare the rendered before and after views in the same state and viewport when feasible. If only code was inspected, report what remains visually unverified rather than claiming visual consistency.
 - Start with the narrowest deterministic test or check that covers the changed behavior, using the project's standard verification tools.
 - Prefer a specific named test target or case over a broad wildcard when the affected target is known.
 - Broaden verification when the change has wider impact, the precise scope is uncertain, or a project final gate requires it.
@@ -289,46 +326,35 @@ Examples:
 - Record required verification that could not run and explain the substitute evidence.
 - For state-changing flows, verify the intended state guarantees on input rejection, computed-result rejection, and application failure. Cover multi-target partial failure and concurrent conflicts when applicable. Distinguish precommit failure from receipt construction or notification failure after commit; do not promise unchanged state for every failure when the established contract permits a committed or partial change.
 
-### Verification Context and Final Workspace State
+### See the Test Fail for the Right Reason
 
-- Identify the current checkout and working directory, and confirm supported verification commands from project configuration or documented tooling before running them. Report the commands actually run and their results separately from planned or unavailable checks.
-- Before attributing an existing report or artifact to the current change, check its provenance using available run, path, revision, or timestamp metadata. A shared `latest` result or another lane's output is not evidence for this checkout without that connection; when provenance is unclear, rerun the focused check or report the gap.
-- Before using a separate worktree or lane, establish the intended final state of the original and integration checkout from the existing request or approved plan. Ask only when missing or ambiguous information materially affects integration or authorization; preserve existing explicit approval gates without adding duplicate confirmation. At completion, distinguish verified lane changes from integrated changes; explicitly report an unsynced original checkout. Do not automatically reset, overwrite, or synchronize it in ways that discard user work or exceed the caller's authorization.
-- Keep this lightweight: prefer cheap existing metadata, not routine new hashes, manifests, audit logs, or per-command state tracking. Add stronger evidence only when requirements or risk warrant it; this does not weaken another workflow's required state-identity checks.
+For a bug fix or new behavior that a deterministic test can cover, write the test before the production change and run it. Confirm that it fails because the behavior is missing or wrong, shown by the assertion or error that names it, not because of an import error, typo, setup failure, or wrong fixture. Then make the smallest change that makes it pass. A test that has never failed has not shown it can catch the defect.
+
+When a test is written after the change, check once that it fails against the pre-change behavior, for example by running it on the base revision or briefly reverting the fix, then restore the change. When no honest test is practical, such as a timing race or an external system without a test double, do not write a weak test to fill the slot; record the gap and the substitute evidence. Report the observed failure, not just the final green run.
+
+### When Fixes Keep Failing
+
+When two fixes that rest on the same assumption fail the same check, stop before writing a third. State that assumption in one sentence, such as "the cache is stale" or "this handler runs once per request", and test it directly against evidence: reproduce, log, inspect the real state, or read the owning code. Drop or revise it before the next fix. Do not stack guards, retries, or sleeps that only hide the symptom. If the corrected assumption changes the approved plan's scope or approach, pause and surface it.
+
+### Tests, Verification Context, and Review
+
+- Before adding or modifying tests, read **Write Tests That Earn Their Place** in [references/testing-and-verification.md](references/testing-and-verification.md).
+- When using a separate worktree or lane, attributing an existing report or artifact to this change, or reporting final workspace state, read **Verification Context and Final Workspace State** in the same file.
+- Only when review is requested or delegated, or when asked to address review findings, read [references/review-handoff.md](references/review-handoff.md).
 
 Before declaring completion:
-- Directly inspect newly written and modified code for blank-line separation between declarations, established field groups, members, scope or control-flow block boundaries, and meaningful phases within branches. Add missing separation and remove excessive spacing within the changed scope. Formatter or linter success alone does not establish readable logical grouping.
+- Run the Section 6 layout pass over newly written and modified code: blank-line separation between declarations, established field groups, members, scope or control-flow block boundaries, and meaningful phases within branches; separated terminal exits; tight cohesive steps and parallel one-liners; no block padding or consecutive blank lines. Add missing separation and remove excessive spacing within the changed scope. Formatter or linter success alone does not establish readable logical grouping.
 - Check newly written or directly modified methods and functions of 30 lines or more for numbered step comments at meaningful phase boundaries, and ensure the comments still match the code's flow.
 - Check changed comments for proportion: doc comments state the caller contract without narrating internals, step comments are one-line phase labels, no fact is repeated across comment levels, and every comment stays within its length ceiling or has a stated reason for exceeding it.
-- Directly inspect changed Boolean decisions for obscured policy structure, using the attention triggers above without enforcing a term-count limit. Confirm that any restructuring exposes meaningful decisions and preserves short-circuit evaluation and observable behavior; line wrapping or hiding the chain alone is not a fix.
+- Check newly written or directly modified functions for control-flow nesting: no level 3 without a stated reason, guard clauses instead of wrapping blocks, no `else` after an exit, and flattening that preserves cleanup, loop-exit semantics, and evaluation order.
+- Check changed functions and signatures for mixed abstraction levels that bury the flow, mode parameters (boolean or enum) that a caller-owned step would remove or that have grown past the refactor triggers in [references/design-heuristics.md](references/design-heuristics.md), and long or easily swapped parameter lists.
+- Directly inspect changed Boolean decisions for obscured policy structure, using the attention triggers in **Boolean Decision Readability** without enforcing a term-count limit. Confirm that any restructuring exposes meaningful decisions and preserves short-circuit evaluation and observable behavior; line wrapping or hiding the chain alone is not a fix.
 
 At completion, provide:
 - What changed and why.
 - Files touched.
-- Verification evidence (executed tests/commands or clear reason if not run).
+- Verification evidence (executed tests/commands or clear reason if not run), including the observed failing run for test-first changes.
 - Known limitations or follow-up risks.
-
-### Conditional Review Handoff
-
-Only when review is requested or delegated, prepare a compact handoff using the reviewer's existing input fields:
-
-- `repository_root`, `subject`, and `scope`: identify the repository, exact review target and comparison basis, and included and excluded paths or components.
-- `authoritative_context`: record binding acceptance criteria, active approved decisions, applicable project rules, and ownership, public API, migration, and excluded-scope constraints. Mark superseded decisions as inactive. Keep implementer rationale and unverified claims separately labeled and non-binding; include only important alternative choices and reasons, not reasoning history.
-- `required_lenses`: carry the caller's required risk lenses and propose any additional risk-relevant lens explicitly rather than silently broadening review.
-- `expected_subject_identity`: include observed refs, commit IDs, or a reproducible working-tree basis when target drift matters; never invent hashes or evidence.
-- `prior_findings`: on re-review, retain stable finding IDs and map each disposition, fix, and regression check to those IDs and the current subject.
-
-Include verification commands, results, and gaps as labeled evidence, separate from binding requirements; identify unexecuted checks and unverified implementer claims. Keep the handoff proportional to scope. This skill does not require review: review timing, independence requirements, and acceptance remain caller-owned. Loading both skills does not establish independent review.
-
-### Responding to Review Findings
-
-Use this procedure only when asked or authorized to address findings; an advisory report is not permission to edit.
-
-1. Verify each finding against the current code and binding context. Record an evidence-backed disposition: accept, dispute, defer, or escalate; do not treat reviewer recommendations or implementer claims as proven facts. Use `escalate` when the reviewer is likely wrong but the evidence lives only where it cannot read it (conversation, team convention); the user decides. Wanting to contest a finding is not evidence, and do not add comments or context only to satisfy a reviewer.
-2. Fix accepted findings within the approved plan. If no approved plan covers the fixes, propose one and obtain agreement before implementation; seek renewed agreement for material scope or risk changes. Do not fix disputed or deferred findings without authorization.
-3. Record the change and verification evidence, or the dispute or deferral reason, under the original stable ID. If re-review is requested, pass these dispositions and ID-to-fix/test mappings in `prior_findings` with the current subject and verification gaps.
-
-Do not start automatic repair or re-review loops, claim an approval verdict, or infer caller acceptance from finding resolution.
 
 ## 8. Clarification Rules
 

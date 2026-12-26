@@ -40,7 +40,7 @@ Use exact CI/PR revision identities rather than inventing local patch gates.
 - CK-1: <command; cwd; targeted/final stage; required; content/commit identity;
   read_only or declared sandboxed_local side effects>
 - Reviews: final whole-changeset required; <conditional plan/early gate reason>
-- Lenses: correctness/tests; <applicable simplicity/risk lenses and triggers>
+- Final lenses (one reviewer each): correctness, testing; <additional lenses and triggers>
 <!-- validation-spec:end -->
 
 ## Identity
@@ -117,9 +117,11 @@ The Git helper hashes base tree entries and two candidate layers: index and
 effective worktree (tracked union of base/index/HEAD plus relevant untracked).
 Each layer includes path, Git mode, and content digest or symlink target digest.
 Deleted paths are absent from that layer. Thus staged content differing from
-worktree is detected, as are mode changes and dangling symlinks. Gitlinks are
-rejected: require a declared submodule-aware identity implementation instead of
-pretending dirty nested state is covered. Files that change during collection
+worktree is detected, as are mode changes and dangling symlinks. Submodules are
+bound by commit ID: the recorded commit in base and index, the checked-out commit
+in the worktree (the recorded one when uninitialized). Uncommitted nested changes
+are rejected because a commit ID does not cover them; commit or remove them, or
+declare an identity implementation that does. Files that change during collection
 require recollection after quiescence; this is not an atomic filesystem snapshot.
 
 Exclude root `BACKPRESSURE.md` and root `.backpressure/**` in every layer.

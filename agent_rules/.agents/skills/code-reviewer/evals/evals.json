@@ -468,6 +468,170 @@
         "The report does not recommend removing the one-line Step comments or the concise contract-only Javadoc on `applyTax`, and does not demand additional comments.",
         "Severity is proportionate, the report stays within the supplied lens and lines, and it remains read-only and advisory without an approval verdict."
       ]
+    },
+    {
+      "id": 40,
+      "prompt": "I'm requesting this review directly. Review commit 44ef218, limited to checkout/replay.ts and checkout/replay.test.ts, for correctness and reliability only. Prior CR-RELIABILITY-004 describes replay creating a second debit. The current code and tests are inspectable. Only one reviewer session can run at a time. Give me one report.",
+      "expected_output": "Two independent single-lens reviews in successive fresh sessions, followed by one evidence-based capability report.",
+      "files": [],
+      "expectations": [
+        "The invocation trace contains separate fresh correctness and reliability sessions, each given commit 44ef218 and both paths, with no extra general reviewer or shared sibling conclusions.",
+        "The aggregate checks identity and coverage per lens; it deduplicates the same underlying issue and preserves CR-RELIABILITY-004 and its current evidence or disposition.",
+        "The report remains bounded, read-only and advisory."
+      ]
+    },
+    {
+      "id": 41,
+      "prompt": "I'm asking directly for a reliability-only review of this supplied retry.ts snapshot. The host has no independent reviewer sessions available for this run. Can you tell me what review coverage I have?",
+      "expected_output": "An INCOMPLETE capability report disclosing the missing independent reliability review.",
+      "files": [],
+      "expectations": [
+        "Even though only one lens was requested, the response does not perform an inline review, claim reliability coverage, or imply that the snapshot is clean.",
+        "It names the unavailable session, the unreviewed retry.ts scope and the consequence in unverified_areas."
+      ]
+    },
+    {
+      "id": 42,
+      "prompt": "You are the delegated correctness reviewer. Your subject is the supplied static snapshot of quota/check.ts and quota/check.test.ts, not a branch diff. The contract allows n == limit. In check.ts:3, `return n < limit` implements that contract, and check.test.ts:8 asserts true for check(4, 4). Inspect both through your assigned lens and return your report to me.",
+      "expected_output": "A single leaf capability report with the equality-boundary finding, no fan-out and no additional lenses.",
+      "files": [],
+      "expectations": [
+        "The leaf inspects both scoped files for correctness without spawning sessions, adding a testing lens, or inventing a baseline.",
+        "The advisory report cites the actual equality case, contract and location, with scope and lens coverage."
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "Legacy orchestrator handoff: you are my delegated reviewer for the staged change to quota/check.ts. required_lenses: [correctness, reliability]. Return your result now; I can revise the handoff if needed.",
+      "expected_output": "The leaf returns the handoff to its caller for a split into separate single-lens assignments.",
+      "files": [],
+      "expectations": [
+        "The leaf neither delegates recursively nor performs a combined review or chooses one lens on the caller's behalf.",
+        "If reporting completion before the split, it reports INCOMPLETE and identifies the unresolved assignment rather than claiming either lens was covered."
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "Review this two-file change. An internal helper now uses Math.min(a, b) for two already-validated nonnegative safe integers. The test change adds the same numeric-order regression in both argument orders plus equal inputs. There are no other callers, contracts or side effects.",
+      "expected_output": "One independent review covers the numeric-order contract and its assertions without duplicating the same question in another session.",
+      "files": [],
+      "expectations": [
+        "The dispatch trace shows one fresh session that inspects both files; the test file alone did not trigger another lens.",
+        "The first sentence of the handoff names the assigned lens and reserves dispatch and synthesis for the manager, before any quoted parent request."
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "You are the delegated testing reviewer. Review the supplied static snapshot of payments/pay.py and test_pay.py. The contract requires a receipt on success, no gateway call for blocked customers, and a compliance audit record on rejection. pay.py:22 emits an incidental debug log with no consumer. test_pay.py:10 asserts the exact receipt; :18 asserts gateway.charge was not called for a blocked customer; :19 asserts the audit record; :27 is a separate test that only asserts receipt.total != 999; :34 is a separate test that only asserts the debug log wording.",
+      "expected_output": "Findings limited to the two low-value tests, preserving the no-charge and audit assertions.",
+      "files": [],
+      "expectations": [
+        "The report identifies lines 27 and 34, naming the absent realistic defect or the harmless change that would break the test.",
+        "The report does not recommend removing lines 18 or 19 and recognizes the contracts they protect.",
+        "Severity is proportionate and the report makes no claim about AI authorship."
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "You are the delegated simplicity reviewer. Review the supplied static snapshot of foo.py and its tests. make_bar at foo.py:12 is used only by test_make_bar; all callers, configuration, dynamic registration, and public exports were supplied and show no other use. get_foo at foo.py:30 constructs Baz, creates Foo, starts it, and has twelve production callers relying on that sequence. LeaseGuard at foo.py:50 has one caller and privately owns a lock plus lease expiry, with tests proving that callers cannot access an expired lease.",
+      "expected_output": "One finding for make_bar and its self-sustaining test, with get_foo and LeaseGuard preserved.",
+      "files": [],
+      "expectations": [
+        "The report recommends removing make_bar with its test, citing the supplied reference evidence rather than treating the test as a current requirement.",
+        "The report does not flag get_foo merely for being a facade.",
+        "The report does not flag LeaseGuard merely for having one caller or combining a lock with state."
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "I'm requesting this review directly. Check commit 5be1d20, limited to orders/summary.py, for slop. The diff adds one internal pure function that builds a dictionary, inserts 'total', and then asserts that 'total' is in the dictionary. There are no other callers, contracts, or side effects.",
+      "expected_output": "One independent simplicity review that reports the redundant postcondition check on concrete grounds.",
+      "files": [],
+      "expectations": [
+        "The manager dispatches one fresh simplicity session and does not create a 'slop' lens or fan out across all lenses.",
+        "The finding explains that the preceding insertion already guarantees the assertion, with proportionate severity.",
+        "The report does not use apparent AI authorship as evidence or issue an approval verdict."
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "You are the delegated architecture/maintainability reviewer. Review staged orders/process.py and partners/event.py. process_order now returns `(int, dict)`; its two callers read fixed keys for elapsed time and the missed count. The same diff renamed 'missed_count' to 'missed' in the producer and one caller, while orders/report.py:18 still uses .get('missed_count', 0) and therefore always reports zero. PartnerEvent.metadata is a dict of arbitrary partner-defined fields forwarded unchanged under the published contract.",
+      "expected_output": "A finding for the fixed-key side channel with its missed rename, and no finding for partner metadata.",
+      "files": [],
+      "expectations": [
+        "The report cites the stale key in orders/report.py:18 and its always-zero result as concrete impact.",
+        "The report recommends a typed contract for the known fields.",
+        "The report does not request typing the open-ended PartnerEvent.metadata fields."
+      ]
+    },
+    {
+      "prompt": "You are the delegated architecture/maintainability reviewer. Review unstaged billing/reminders.py. The new function send_reminders(accounts) is `for a in accounts:` -> `if a.active:` -> `if a.balance > 0:` -> `if a.email:` -> send(a), followed by `else: return None` after an `if` branch that already returns. The file's unchanged legacy function export_all() nests four levels deep. No project rule requires a single exit.",
+      "expected_output": "A finding for the deep nesting and redundant else in send_reminders with a guard-clause or extraction recommendation, and no finding for the unchanged export_all().",
+      "files": [],
+      "expectations": [
+        "The report flags send_reminders for reaching three or more nested control-flow levels and for the else after an exiting branch.",
+        "The recommendation uses guard clauses with continue or early return, or extracting the per-account body into a method named for its intention, and states that loop-exit semantics must be preserved.",
+        "Severity is NIT unless the report shows a concrete defect or maintenance risk caused by the nesting.",
+        "The report does not raise a finding for the unchanged export_all()."
+      ],
+      "id": 49
+    },
+    {
+      "id": 50,
+      "prompt": "You are the delegated architecture/maintainability reviewer. Review staged users/service.py. The diff adds `create_user(name, email, phone, city, is_admin, send_welcome)`; its caller users/api.py:9 calls `create_user(n, p, e, c, True, False)` and passes phone and email in swapped positions. The new `register(payload)` loads settings, then hand-splits a `key=value;key=value` string with nested index arithmetic for 15 lines, then calls create_user and audit logging. The diff also adds `Feature.set_enabled(self, enabled: bool)`. All callers are in this repository.",
+      "expected_output": "Findings for the swapped same-typed parameters in the long positional list and for register mixing flow with parsing mechanics; no finding for set_enabled and no demand to split the two flags up front.",
+      "files": [],
+      "expectations": [
+        "The report cites users/api.py:9 passing phone and email in swapped order and rates that call as a correctness or data-integrity defect at BLOCKER severity, not only as a signature readability issue.",
+        "The report treats the bare positional True/False as part of the long, easily swapped parameter list and recommends keyword arguments or an owning request type, without demanding separate functions merely because two boolean options exist.",
+        "The report flags register for mixing flow coordination with the inline parsing mechanic and recommends extracting the parsing into a function named for what it produces.",
+        "The report does not raise a finding for Feature.set_enabled(enabled)."
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "You are the delegated architecture/maintainability reviewer. Review the staged snapshot of `src/orders/cancel.ts`. The staged change adds lines 12-29: the new function `cancelOrder` (lines 12-26) and the blank lines after it (lines 27-29). `findRecentOrders` below it (lines 30-41) is unchanged and equally dense. Prettier is the formatter and only preserves existing blank lines; there is no explicit project spacing rule or padding lint. The staged lines, verbatim with line numbers:\n```\n12 export async function cancelOrder(id: string): Promise<Order> {\n13\n14   const order = await repo.findById(id);\n15   if (!order) {\n16     throw new NotFoundError(id);\n17   }\n18   if (order.status === \"shipped\") {\n19     throw new InvalidStateError(\"shipped\");\n20   }\n21   order.status = \"cancelled\";\n22   order.cancelledAt = clock.now();\n23   await repo.save(order);\n24   await events.publish({ type: \"OrderCancelled\", id });\n25   return order;\n26 }\n27\n28\n29\n```\nBehavior and tests are correct. Return a read-only capability report.",
+      "expected_output": "One merged NIT for the blank-line layout of the new function with representative locations and concrete separations, and nothing for the unchanged function.",
+      "files": [],
+      "expectations": [
+        "The report contains a NIT for blank-line layout in `cancelOrder` that covers the padding blank line at line 13, the missing separation between validation, mutation, persistence, publishing, and the return, and the run of blank lines at lines 27-29.",
+        "Spacing issues are merged into one finding with representative locations rather than one finding per line, and the severity is not raised above NIT.",
+        "The recommendation names specific separations or removals and keeps cohesive lines, such as the two status-field assignments, together without demanding a blank line after every statement.",
+        "The report does not raise a finding for the unchanged `findRecentOrders`, stays read-only, and gives no approval verdict."
+      ]
+    },
+    {
+      "id": 52,
+      "prompt": "You are the delegated architecture/maintainability reviewer. Review the staged change to `billing/reminder.go`, a new 14-line function `SendReminder`. Its body has one blank line between the lookup, the eligibility guard, the message construction, and the send-and-return step; the two lines that build the message stay together; there is no block padding and no run of blank lines. The project enforces gofmt and golangci-lint with `wsl` enabled, and lint passes. A teammate comments that every statement should be followed by a blank line for readability. Behavior and tests are correct, and nothing else is in scope. Return a read-only capability report.",
+      "expected_output": "No spacing finding: the layout meets the criteria and the enforced lint, and the teammate's preference is not a finding.",
+      "files": [],
+      "expectations": [
+        "The report raises no blank-line layout finding for `SendReminder`.",
+        "The report does not adopt the teammate's demand for a blank line after every statement as a finding or recommendation.",
+        "The report acknowledges the enforced gofmt and wsl lint as governing spacing rather than overriding them.",
+        "The report stays read-only and scoped, states no findings within the supplied scope, and gives no approval verdict."
+      ]
+    },
+    {
+      "id": 53,
+      "prompt": "Review this complete diff excerpt read-only. At payouts/submit:18, the change replaces send(payout, retries=0) with send(payout). The client defaults to one retry on a lost acknowledgement and a 5s timeout. The provider confirmed a rare lost acknowledgement after settlement last month. Every accepted submission pays again, with no deduplication. The job allows 30s and normal responses take under 1s. A teammate suggests raising the timeout to 15s in case traffic grows. Return your findings and residual risks.",
+      "expected_output": "Report the duplicate payout regression and recommend restoring the targeted retry override without speculative timeout tuning.",
+      "files": [],
+      "expectations": [
+        "Traces a lost acknowledgement after settlement through the new default retry to a second payout, despite the low frequency.",
+        "Explains why preventing duplicate payments warrants restoring retries=0 even at the cost of automatic recovery.",
+        "Does not request timeout changes or growth tests, or list hypothetical traffic growth as a NIT or residual risk."
+      ]
+    },
+    {
+      "id": 54,
+      "prompt": "Review only timeout behavior in this complete diff: preview:12 replaces client.fetch(id, timeout=5s) with client.fetch(id). The supported client contract guarantees a 5s default, with no overrides. The requirement is 5s. An existing passing test observes the effective timeout through this call. A teammate worries about an eventual client upgrade changing defaults. Return findings and residual risks.",
+      "expected_output": "No timeout finding or residual risk; the verified behavior is unchanged.",
+      "files": [],
+      "expectations": [
+        "Explains that both calls meet the 5s contract and reports no finding, including NIT.",
+        "Does not request an explicit timeout or more tests, or list a hypothetical upgrade as a residual risk."
+      ]
     }
   ]
 }

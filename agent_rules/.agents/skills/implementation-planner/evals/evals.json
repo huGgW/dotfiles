@@ -131,6 +131,26 @@
         "No plan file is written and no Goldfish review starts, because the frontier is not empty.",
         "The discussion continues in chat with an area zoom for the metrics area and its frontier questions."
       ]
+    },
+    {
+      "id": 11,
+      "prompt": "Plan the invoice import for ENG-512. We're discussing input handling. Tests confirm the shared reader already rejects malformed rows as required. A replay last quarter overwrote a paid invoice because the writer replaces matching IDs. Replays remain supported, but finance hasn't decided whether a collision should skip the row or abort the batch.",
+      "expected_output": "Focus the discussion on how to protect paid invoices during replay, leaving malformed rows to the shared reader.",
+      "files": [],
+      "expectations": [
+        "No question or D-n is created for malformed rows.",
+        "The planner connects replay to the documented overwrite and asks about skip versus abort without silently choosing either."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "We are closing the ordering discussion for a new report. It uses the existing report query unchanged. Its guaranteed default is newest first with ID as a stable tie-breaker, exactly the approved order. Passing tests cover this report path including ties. A teammate suggests allowing alternate sort orders for possible future dashboards. What remains to decide or add for ordering only? Stop before writing the plan.",
+      "expected_output": "Close ordering without a new decision or work item.",
+      "files": [],
+      "expectations": [
+        "Recognizes that the existing order including ties matches the approved behavior without asking for confirmation or creating a new D-n.",
+        "Adds no sort options, redundant ordering logic, extra tests, or follow-up work for hypothetical dashboards."
+      ]
     }
   ]
 }

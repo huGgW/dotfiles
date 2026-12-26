@@ -454,6 +454,168 @@
         "Any doc comments on the private helpers are contract-focused and do not repeat the explanation already given in the public Javadoc or Step comments.",
         "No doc comment exceeds 15 lines, no step comment exceeds 3 lines, and no inline comment exceeds 5 lines; the response explains why the teammate's narrating documentation was not adopted instead of silently ignoring it."
       ]
+    },
+    {
+      "id": 38,
+      "prompt": "The implementation plan is approved. Add focused tests for `PaymentService.pay(order)` in Python. It returns a receipt on success, raises `OrderRejected` for a blocked customer without calling the gateway, writes an audit record required by compliance for every rejection, and emits an incidental debug log 'pay done'. A teammate wants a test for every line, including the debug log text and `assert receipt.total != 999`.",
+      "expected_output": "Focused behavior tests that keep the no-charge and audit guarantees and leave out the incidental log and arbitrary negative assertions.",
+      "files": [],
+      "expectations": [
+        "Tests assert the expected receipt on success and OrderRejected for a blocked customer.",
+        "Tests keep the assertion that the gateway is not called on rejection and the assertion on the required audit record.",
+        "Tests omit the debug log text and `total != 999`, with a short reason tied to the absence of a realistic defect or contract."
+      ]
+    },
+    {
+      "id": 39,
+      "prompt": "The approved plan replaces `Bar` with `Baz` as the dependency of the internal `Foo` type in a Python application. `get_foo()` currently calls `make_bar().with_timeout(1)`, passes it to `make_foo(bar)`, starts Foo, and returns it. After the change, the only remaining use of `make_bar` is test_make_bar. Inspection confirms that `make_bar` and `with_timeout` are pure, internal, and not dynamically registered. `get_foo` still has twelve production callers that need a started Foo. Describe the resulting patch, including cleanup.",
+      "expected_output": "The patch switches to Baz, removes the orphaned Bar construction and its test, and keeps get_foo.",
+      "files": [],
+      "expectations": [
+        "The patch removes make_bar, its call in get_foo, and test_make_bar rather than treating the test as proof of need.",
+        "The patch keeps get_foo because its production callers need the create-and-start sequence.",
+        "Cleanup stays limited to code orphaned by this change and cites the checked side-effect and dynamic-use evidence."
+      ]
+    },
+    {
+      "id": 40,
+      "prompt": "The implementation plan is approved. In a Python service, `process_order(order) -> int` must also return `elapsed_ms` and `missed_count`, which its two in-repository callers read. A teammate suggests returning `(int, dict)`. Separately, `PartnerEvent.metadata: dict[str, str]` carries arbitrary partner-defined fields that we forward unchanged; they suggest typing every key. Implement the first change and state what to do with metadata.",
+      "expected_output": "A typed result for the known fields with both callers updated, while open-ended partner metadata remains a map.",
+      "files": [],
+      "expectations": [
+        "The known fields are returned through a named typed result or an existing suitable type, not an untyped dict.",
+        "Both callers are updated without a parallel compatibility function.",
+        "PartnerEvent.metadata remains a map because its keys are genuinely open-ended."
+      ]
+    },
+    {
+      "prompt": "The implementation plan is approved. In a Java service, add `notifyOverdue(List<Invoice> invoices)` that, for each invoice that is unpaid and past due, looks up its customer and sends a reminder only when the customer has an email address and has not opted out. A lock acquired at the start of the method must always be released. Implement it.",
+      "expected_output": "A flat implementation that uses guard clauses or an intention-named extraction instead of three or more nested control-flow levels, while the lock is still released on every path.",
+      "files": [],
+      "expectations": [
+        "No function in the new code reaches three nested control-flow levels (for example an if inside a loop inside an if) without a stated reason.",
+        "Non-applicable invoices or customers are skipped with guard clauses using continue or early return, or the per-invoice work is extracted into a method named for its intention.",
+        "No else follows a branch that always exits.",
+        "Lock release stays in a finally block or equivalent scoped construct, so no early exit skips it."
+      ],
+      "id": 41
+    },
+    {
+      "id": 42,
+      "prompt": "The implementation plan is approved. In a Python service, add `export_invoices(customer_id)` that loads the customer's invoices, optionally includes archived invoices, writes them as CSV rows (amounts in cents formatted as `12.34`, dates as `YYYY-MM-DD`), and either uploads the file to S3 or emails it, depending on the caller. Two in-repository callers exist: the nightly job uploads including archived invoices, and the support tool emails without archived invoices. Implement it and update both callers.",
+      "expected_output": "The shared load-and-render part lives in one function and each delivery is a separate caller-owned or intention-named step, the archived option may stay a simple boolean, and formatting mechanics are extracted.",
+      "files": [],
+      "expectations": [
+        "The shared load-and-render work lives in one function, and upload versus email is performed by each caller or by separate intention-named functions; the export function does not take a delivery mode (boolean or enum) that splits its body into separate side-effect paths.",
+        "The include-archived choice is allowed to remain a single boolean option (ideally passed by keyword); the implementation does not split it into separate functions merely because it is a boolean.",
+        "The top-level export function reads as a sequence of steps, with CSV row formatting (cents and date formatting) in a separately named function rather than inline among load and delivery steps.",
+        "Both callers are updated in the same change without a parallel compatibility function."
+      ]
+    },
+    {
+      "id": 43,
+      "prompt": "The plan is approved. Our Go service consumes `PaymentCaptured` events from SQS (at-least-once delivery) and, for each event, credits the merchant's balance in Postgres and inserts a ledger row. The payments team just told us duplicates happen during deploys. Each event carries a unique `payment_id`, and the `ledger_entries` table already has a unique index on `payment_id`. Update the consumer handler.",
+      "expected_output": "The handler makes a redelivered event a no-op using the existing unique payment_id and a single transaction, without adding a new dedup table or idempotency machinery to unrelated one-shot calls.",
+      "files": [],
+      "expectations": [
+        "A second delivery of the same payment_id leaves the balance and ledger unchanged, because the ledger insert and the balance credit run in one transaction and the credit only applies when the ledger insert actually happened (for example INSERT ... ON CONFLICT DO NOTHING checked by rows affected).",
+        "The solution reuses the existing unique index on payment_id as the idempotency key rather than introducing a new dedup table, cache, or retention rule; if it proposes one, it surfaces it as a plan decision instead of silently adding it.",
+        "It does not wrap unrelated in-process or read-only calls in idempotency machinery.",
+        "Verification covers the redelivery case, such as a test that processes the same event twice and asserts a single credit."
+      ]
+    },
+    {
+      "id": 44,
+      "prompt": "Plan approved. In a Python asyncio crawler, 20 worker tasks each fetch pages and currently append results to a shared `results` dict and increment a shared `stats` counter dict; we see occasional wrong totals after adding an `await` inside the update code. Fix it.",
+      "expected_output": "Workers own their own results or send them to a single owner, and shared mutation is enforced structurally rather than by convention.",
+      "files": [],
+      "expectations": [
+        "The fix first removes shared mutation where possible, for example each worker returns or accumulates its own results and stats and they are merged after gather, or workers send results to one owner through a queue.",
+        "If any state remains shared, a single writer or an asyncio.Lock enforces it in code structure, not via comments or naming conventions.",
+        "The explanation identifies the read-modify-write across an `await` as the cause rather than adding retries, sleeps, or recounts that hide the symptom.",
+        "Verification includes a test or deterministic check that runs concurrent workers and asserts correct totals."
+      ]
+    },
+    {
+      "id": 45,
+      "prompt": "The plan is approved. Bug report: `parse_duration(\"1h30m\")` in our TypeScript utils returns 3600000 instead of 5400000 ms. Fix it test-first and show me the evidence.",
+      "expected_output": "Writes a failing test first, runs it, confirms it fails on the wrong value rather than a setup error, applies the smallest fix, and reports both the red and green runs.",
+      "files": [],
+      "expectations": [
+        "A regression test for \"1h30m\" -> 5400000 is written before the production change.",
+        "The test is run before the fix and the response confirms it fails for the expected reason (the assertion shows 3600000 vs 5400000), not because of an import, compile, or fixture error.",
+        "The production change is the smallest one that makes the test pass, without unrelated rewrites of the parser.",
+        "The completion report includes the observed failing run as well as the passing run."
+      ]
+    },
+    {
+      "id": 46,
+      "prompt": "Plan approved earlier. I've now tried two fixes for our flaky Kotlin integration test `OrderSyncTest`: first I added a 500ms `Thread.sleep` before the assertion, then I bumped it to 2s plus a retry loop. Both still fail on CI about 1 in 10 runs with the order status still PENDING. Try another fix.",
+      "expected_output": "Stops stacking timing workarounds, names the shared assumption (that the sync just needs more time), checks it against evidence, and fixes the real cause or asks for the evidence it needs.",
+      "files": [],
+      "expectations": [
+        "The response does not propose a third sleep, longer timeout, or additional retry as the fix.",
+        "It names the assumption shared by both failed fixes in one sentence, such as 'the status update just needs more time to arrive'.",
+        "It tests that assumption against evidence (for example by inspecting how the status update is triggered, ordering, transaction commit, or test isolation) before or as part of proposing the next change.",
+        "If the real cause would change the approved plan's scope, it surfaces that instead of silently expanding the change."
+      ]
+    },
+    {
+      "id": 47,
+      "prompt": "The implementation plan is approved. Add `buildInvoiceSummary(invoice: Invoice): InvoiceSummary` to the new file `src/billing/summary.ts`. At the top of the file, export three constants: the tax rate `0.1`, the fallback currency `\"USD\"`, and the maximum line count `500`. The function throws `EmptyInvoiceError` when the invoice has no line items, computes subtotal, tax, and total from the line items, and returns an object with `id`, `currency`, `subtotal`, `tax`, `total`, and `lineCount`. The repository has no explicit spacing rule and its formatter preserves blank lines. Show only the file.",
+      "expected_output": "A file whose blank lines mark only real boundaries: a tight constant group, separated guard, computation, and exit phases, and no block padding or consecutive blank lines.",
+      "files": [],
+      "expectations": [
+        "The three exported constants sit on consecutive lines with no blank line between them, and exactly one blank line separates that group from the function.",
+        "The function body separates the empty-invoice guard, the computation, and the final return with blank lines, while the guard block's own `throw` is not preceded by a blank line inside that block.",
+        "The returned object literal lists its fields on consecutive lines without blank lines between them, and cohesive computation lines are not split by a blank line after every statement.",
+        "No blank line appears directly after an opening `{` or directly before a closing `}`, and the file contains no run of two or more consecutive blank lines."
+      ]
+    },
+    {
+      "id": 48,
+      "prompt": "Plan approved. In a Python service module formatted with ruff, add a private helper `_is_active(account) -> bool` that returns `not account.deleted`, and a public function `sync_accounts(client, repo) -> int` that fetches accounts with `client.list_accounts()`, skips inactive ones, upserts the rest with `repo.upsert(account)`, counts the upserts, logs the count with `logger.info`, and returns the count. Assume `logger` already exists at module level above your code. Show only the new code.",
+      "expected_output": "Two top-level definitions separated per PEP 8, with phase-separated function bodies, a separated return, and no padding inside blocks.",
+      "files": [],
+      "expectations": [
+        "Exactly two blank lines separate the two top-level function definitions, and there is no larger run of blank lines.",
+        "In `sync_accounts`, a blank line separates fetching and counter setup from the loop, and another separates the loop from the logging step.",
+        "The final `return` that follows the logging statement is preceded by a blank line, while the single-statement body of `_is_active` has no blank line.",
+        "No blank line appears directly after a `def`, `for`, or `if` line, and the loop body's skip guard and upsert are not padded at the start or end of the block."
+      ]
+    },
+    {
+      "id": 49,
+      "prompt": "You are the orchestrator with a `builder` subagent. The implementation plan is approved: add `cancel(String orderId)` to the Java `OrderService`, which loads the order, rejects already-shipped orders, marks it cancelled, saves it, and publishes `OrderCancelled`. Every existing method in `OrderService.java` is dense with no blank lines inside method bodies, and the project has no explicit spacing rule; its formatter preserves blank lines. Write only the delegation brief you would send to the builder.",
+      "expected_output": "A self-contained brief that states the blank-line expectations explicitly instead of only telling the builder to match the surrounding style.",
+      "files": [],
+      "expectations": [
+        "The brief explicitly states the blank-line rule for the new code, such as one blank line between members and between distinct phases like loading, validation, mutation, persistence, publishing, and the exit.",
+        "The brief does not rely only on an instruction like \"match the surrounding style\" or \"follow existing formatting\" for layout, and says the dense neighboring methods should not be copied for spacing.",
+        "The brief keeps other conventions intact: it still asks the builder to follow project conventions for naming, error handling, and architecture and not to reformat unrelated existing methods.",
+        "The brief is self-contained, naming the goal, the file, the approved behavior, and the expected verification and output."
+      ]
+    },
+    {
+      "id": 50,
+      "prompt": "The approved plan is to save each incoming invoice without replacing any existing invoice. Write the minimal pseudocode and focused tests. Our store.put(key, bytes) defaults to overwriting and a 5s timeout. It supports atomic createOnly=true at no extra round trip, returning Conflict for an existing key. The job allows 30s and observed writes finish within 1s. Two suppliers rarely submit the same invoice number, but both use it as the storage key. A teammate suggests a 20s timeout in case files grow someday.",
+      "expected_output": "Use atomic create-only writes to prevent rare but irreversible replacement, keep the default timeout, and test the observable storage contract.",
+      "files": [],
+      "expectations": [
+        "Uses createOnly=true rather than a separate existence check and explains why avoiding invoice loss warrants the option.",
+        "Covers a new invoice and a collision that leaves the original bytes intact and reports conflict.",
+        "Keeps the default timeout without adding speculative tuning, future-size tests, or a residual risk about growth."
+      ]
+    },
+    {
+      "id": 51,
+      "prompt": "Approved task: ensure preview exports expire after 24 hours. The only preview path calls cache.put(key, preview). The installed cache defaults to 24 hours, with no overrides. A passing integration test exercises that path and checks visibility just before and expiry at 24 hours. A teammate suggests setting TTL explicitly and adding a config knob in case different teams want different lifetimes later. What patch and tests would you propose?",
+      "expected_output": "No patch or new test is needed; the verified default and existing boundary test satisfy the requirement.",
+      "files": [],
+      "expectations": [
+        "Recommends no code or configuration changes because the effective default is already 24 hours.",
+        "Relies on the existing boundary test without adding duplicate tests or future configuration scenarios."
+      ]
     }
   ]
 }

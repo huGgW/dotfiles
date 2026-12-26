@@ -1,0 +1,109 @@
+{
+  "skill_name": "mermaid",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "주문 서비스 v2 출시 일정을 간트 차트로 그려줘. 설계 2주, 구현 4주(설계 끝나고 시작), QA 1주, 주말 제외, 출시일은 마일스톤으로.",
+      "expected_output": "Valid gantt block with dateFormat, excludes weekends, tasks chained with `after`, a milestone task, and sections; renders with the validator.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "GitHub README에 넣을 월별 매출(막대)과 목표치(선) 차트를 mermaid로 만들어줘. 우리 GitHub Enterprise 서버는 mermaid가 좀 오래된 버전이야.",
+      "expected_output": "xychart diagram with bar and line series and axis labels, choosing the legacy `xychart-beta` keyword (or explaining the choice) because the target renderer is old.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "이 mermaid가 안 그려져. 고쳐줘.\n\n```mermaid\nflowchart LR\n  start --> check{ok?}\n  check -->|yes| end\n  check -->|no| retry --> start\n```",
+      "expected_output": "Identifies lowercase `end` as the parser breaker, renames or capitalizes it, and returns a block that renders.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "TCP 헤더의 비트 레이아웃을 다이어그램으로 보여줘.",
+      "expected_output": "Chooses the packet diagram with correct bit ranges (0-15 source port, 16-31 destination port, sequence and ack numbers, flags) and valid syntax.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "결제 장애 원인을 사람/프로세스/시스템/외부요인으로 나눠서 피쉬본으로 정리해줘.",
+      "expected_output": "Chooses the Ishikawa diagram with the effect and four cause categories, using the keyword documented in the reference, and the block renders.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "주문이 생성되고 결제, 배송, 취소, 환불되는 동안 주문 상태가 어떻게 바뀌는지 그려줘.",
+      "expected_output": "Chooses a state diagram (states plus event-labelled transitions, including cancel/refund paths), not a flowchart of steps; renders.",
+      "files": [],
+      "expected_keywords": [
+        "stateDiagram-v2",
+        "stateDiagram"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "모바일 앱 로그인할 때 앱, API 게이트웨이, 인증 서버, DB 사이에 어떤 요청이 오가는지 그려줘.",
+      "expected_output": "Chooses a sequence diagram with the four participants and request/response messages; renders.",
+      "files": [],
+      "expected_keywords": [
+        "sequenceDiagram"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "다음 분기 기능 후보 8개를 영향도랑 노력 기준으로 정리해서 그림으로 보여줘: 검색 개선, 다크모드, 결제 간소화, 알림 설정, 리포트 내보내기, SSO, 온보딩 개편, 오프라인 모드. 점수는 적당히 가정해도 돼.",
+      "expected_output": "Chooses a quadrant chart with impact/effort axes, labelled quadrants, and eight points; renders.",
+      "files": [],
+      "expected_keywords": [
+        "quadrantChart"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "지난달 랜딩페이지 방문자 10만 명이 어디서 와서(검색/광고/SNS) 가입, 이탈, 결제까지 얼마나 이어졌는지 그림으로 보여줘. 숫자는 적당히 가정해도 돼.",
+      "expected_output": "Chooses a sankey diagram with consistent flow quantities from sources to outcomes; renders.",
+      "files": [],
+      "expected_keywords": [
+        "sankey",
+        "sankey-beta"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "회사 연혁을 그림으로 정리해줘: 2019 창업, 2020 시드 투자, 2021 첫 제품 출시, 2023 시리즈 A, 2024 해외 진출, 2025 흑자 전환.",
+      "expected_output": "Chooses a timeline (events in order, no durations) rather than gantt or flowchart; renders.",
+      "files": [],
+      "expected_keywords": [
+        "timeline"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "신규 회원이 앱을 처음 깔고 첫 구매까지 가는 경험을 단계별로 만족도랑 같이 그려줘.",
+      "expected_output": "Chooses a user journey with sections, tasks, satisfaction scores, and actors; renders.",
+      "files": [],
+      "expected_keywords": [
+        "journey"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "블로그 서비스 DB 테이블 구조 그려줘. 사용자, 게시글, 댓글, 태그가 있고 게시글과 태그는 다대다야.",
+      "expected_output": "Chooses an ER diagram with keys and cardinality, modelling the many-to-many with a join table; renders.",
+      "files": [],
+      "expected_keywords": [
+        "erDiagram"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "이번 스프린트 작업 현황을 한눈에 보이게 그려줘. 할 일 3개, 진행 중 2개, 리뷰 1개, 완료 4개야. 작업명은 적당히 지어줘.",
+      "expected_output": "Chooses a kanban board with four status columns and the right item counts; renders.",
+      "files": [],
+      "expected_keywords": [
+        "kanban"
+      ]
+    }
+  ]
+}

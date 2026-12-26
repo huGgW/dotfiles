@@ -1,6 +1,6 @@
 ---
 name: excalidraw-validated-diagram-generator
-description: Generate validated Excalidraw diagrams and PNG exports from natural language descriptions. Use whenever the user asks to create, draw, visualize, diagram, make a flowchart, create an architecture diagram, generate an Excalidraw file, or export/validate a diagram as PNG. This skill combines canonical Excalidraw starter scenes with a mandatory render-read-fix validation loop.
+description: Generate validated Excalidraw diagrams with SVG exports by default, and PNG on request, from natural language descriptions. Use whenever the user asks to create, draw, visualize, diagram, make a flowchart, create an architecture diagram, generate an Excalidraw file, or export/validate a diagram as SVG or PNG. This skill combines canonical Excalidraw starter scenes with a mandatory render-read-fix validation loop.
 ---
 
 # Excalidraw Validated Diagram Generator
@@ -12,11 +12,13 @@ Create a focused diagram from a canonical Excalidraw template, render it, inspec
 Produce one matching source/render pair per resulting diagram unless the user explicitly requests otherwise:
 
 1. One `.excalidraw` source file.
-2. One `.png` rendered from that source file.
+2. One `.svg` rendered from that source file.
 
-When the content must be split, define each diagram's primary question, exactly one catalog ID, and target display profile, then produce a matching `.excalidraw` and `.png` pair for every diagram. Keep vocabulary, semantic colors, and component names consistent across the set.
+Deliver a `.png` only when the user asks for PNG: in addition to the SVG by default, or instead of it when the user asks for PNG only.
 
-Do not claim validation is complete until the final PNG has been read with the image-capable Read tool.
+When the content must be split, define each diagram's primary question, exactly one catalog ID, and target display profile, then produce a matching `.excalidraw` and `.svg` pair for every diagram. Keep vocabulary, semantic colors, and component names consistent across the set.
+
+Do not claim validation is complete until a PNG rendered from the final source has been read with the image-capable Read tool, which cannot view SVG as an image. Keep this validation PNG in a temporary directory unless the user requested PNG.
 
 ## Workflow
 
@@ -99,7 +101,7 @@ Audit the taxonomy before rendering: identifier role count and duplicate-defense
 
 Treat the first render as a draft, not as a deliverable. Use this loop after adapting the canonical scene:
 
-1. Render the current `.excalidraw` source to PNG.
+1. Render the current `.excalidraw` source to a temporary validation PNG.
 2. Read the PNG with the image-capable Read tool.
 3. Inspect the rendered image in this order:
    - shape labels that are clipped, overflow their safe area, lack consistent padding, use awkward line breaks, or become unreadable at whole-diagram scale;
@@ -109,17 +111,24 @@ Treat the first render as a draft, not as a deliverable. Use this loop after ada
    - broken type-specific semantics such as missing decision labels, lifelines, keys, or cardinality;
    - whether the target display size supports a whole-image overview and readable details without zoom, or uses an explicit detail-view strategy;
    - every comprehension question derived from the user's prompt.
-4. If any defect exists, fix the `.excalidraw` source. Correct all obvious defects found in that pass together rather than making one render per defect. Do not patch or post-process the PNG.
-5. Re-render to the intended final PNG path and read that PNG again.
+4. If any defect exists, fix the `.excalidraw` source. Correct all obvious defects found in that pass together rather than making one render per defect. Do not patch or post-process the SVG or PNG.
+5. Re-render the validation PNG and read it again. Write each re-render to a new filename, because the Read tool may return a cached image for the same path. Delete the previous validation PNG. After the last source edit, also render the final SVG and any requested PNG.
 
-Repeat steps 3-5 until the latest render has no obvious visual, semantic, legibility, or comprehension defect. Legibility is not comprehension: if any mandatory reader question is difficult to answer from the image, the diagram cannot receive a visual PASS. A large source PNG or `fontSize >= 16` alone is insufficient. If target-size detail fails, simplify, split, or omit nonessential prose; move supporting prose to companion documentation only when the user explicitly requested or allowed it. The loop is complete only after reading both the temporary target-size validation raster and the original final PNG rendered from the final source; never infer visual correctness from JSON alone. Follow `references/visual-brief-and-comprehension.md` for target-size profiles, raster procedure, and the pass gate.
+Repeat steps 3-5 until the latest render has no obvious visual, semantic, legibility, or comprehension defect. Legibility is not comprehension: if any mandatory reader question is difficult to answer from the image, the diagram cannot receive a visual PASS. A large source PNG or `fontSize >= 16` alone is insufficient. If target-size detail fails, simplify, split, or omit nonessential prose; move supporting prose to companion documentation only when the user explicitly requested or allowed it. The loop is complete only after reading both the temporary target-size validation raster and the full-size validation PNG rendered from the final source; never infer visual correctness from JSON alone. Follow `references/visual-brief-and-comprehension.md` for target-size profiles, raster procedure, and the pass gate.
 
 Render with the bundled renderer:
 
 ```bash
 cd ~/.agents/skills/excalidraw-validated-diagram-generator/references
-uv run python render_excalidraw.py <path-to-file.excalidraw> --output <path-to-file.png>
+
+# Validation PNG for the visual loop; keep it outside the deliverable directory.
+uv run python render_excalidraw.py <path-to-file.excalidraw> --output <temporary-directory>/<name>.png
+
+# Final SVG (default). Add --png only when the user also requested PNG.
+uv run python render_excalidraw.py <path-to-file.excalidraw> --output <path-to-file.svg>
 ```
+
+For a PNG-only request, pass the deliverable `.png` path to `--output`.
 
 If dependencies are missing:
 
@@ -144,10 +153,10 @@ Report:
 
 For each resulting diagram, report:
 
-1. `.excalidraw` source path and matching `.png` path.
+1. `.excalidraw` source path, matching `.svg` path, and `.png` path when requested.
 2. Selected catalog ID.
 3. Primary reader question.
 4. Target display profile.
-5. One-sentence content summary and confirmation that the target-size raster and original final PNG were inspected and passed the comprehension questions.
+5. One-sentence content summary and confirmation that the target-size raster and full-size validation PNG were inspected and passed the comprehension questions.
 
 Do not report intermediate renders as deliverables.

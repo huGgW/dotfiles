@@ -10,6 +10,9 @@ import stat
 import subprocess
 
 
+GITLINK_MODE = "160000"
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -28,10 +31,33 @@ def excluded(path):
 
 
 def object_entry(path, mode, object_id):
+    if mode == GITLINK_MODE.encode():
+        return [path.hex(), GITLINK_MODE, object_id.decode()]
+
     if mode not in (b"100644", b"100755", b"120000"):
-        raise ValueError("Unsupported Git mode (including submodules): " + repr(path))
+        raise ValueError("Unsupported Git mode: " + repr(path))
 
     return [path.hex(), mode.decode(), object_id]
+
+
+def submodule_commit(directory, path, recorded):
+    """Return the checked-out commit, or the recorded one when uninitialized.
+
+    Raises ValueError for nested content that a commit ID cannot represent.
+    """
+    # Without its own .git, Git commands here would resolve to the parent repository.
+    if not os.path.lexists(os.path.join(directory, b".git")):
+        if os.listdir(directory):
+            raise ValueError("Uninitialized submodule is not empty: " + repr(path))
+
+        return recorded
+
+    nested = os.fsdecode(directory)
+
+    if git(nested, "status", "--porcelain", "--untracked-files=normal", "--ignore-submodules=none"):
+        raise ValueError("Submodule has uncommitted changes: " + repr(path))
+
+    return git(nested, "rev-parse", "HEAD").decode().strip()
 
 
 def blob_digests(root, object_ids):
@@ -114,7 +140,7 @@ def index_entries(root):
     return entries
 
 
-def worktree_entry(root, path, tracked=False):
+def worktree_entry(root, path, tracked=False, gitlink=None):
     # Step 1: Validate lexical scope and avoid following symlink parents.
     parts = path.split(b"/")
 
@@ -142,7 +168,10 @@ def worktree_entry(root, path, tracked=False):
 
         raise ValueError("Expected file or symlink: " + repr(path)) from None
 
-    # Step 3: Bind raw link targets or regular bytes and executable mode.
+    # Step 3: Bind submodule commits, raw link targets, or regular bytes and mode.
+    if gitlink is not None and stat.S_ISDIR(mode):
+        return [path.hex(), GITLINK_MODE, submodule_commit(filename, path, gitlink)]
+
     if stat.S_ISLNK(mode):
         return [path.hex(), "120000", digest(os.readlink(filename))]
 
@@ -172,14 +201,17 @@ def state_identity(root, base, untracked=None):
     staged = index_entries(root)
     head_entries = tree_entries(root, head)
 
-    objects = blob_digests(
-        root,
-        (entry[2] for layer in (base_entries, staged) for entry in layer.values()),
-    )
+    gitlinks = {path: entry[2] for path, entry in staged.items() if entry[1] == GITLINK_MODE}
+    blob_entries = [
+        entry
+        for layer in (base_entries, staged)
+        for entry in layer.values()
+        if entry[1] != GITLINK_MODE
+    ]
+    objects = blob_digests(root, (entry[2] for entry in blob_entries))
 
-    for layer in (base_entries, staged):
-        for entry in layer.values():
-            entry[2] = objects[entry[2]]
+    for entry in blob_entries:
+        entry[2] = objects[entry[2]]
 
     # Step 2: Include tracked deletions and declared relevant untracked paths.
     if untracked is None:
@@ -196,12 +228,14 @@ def state_identity(root, base, untracked=None):
     tracked_paths = set(base_entries) | set(staged) | set(head_entries)
 
     for path in sorted(tracked_paths | untracked_paths):
-        entry = worktree_entry(root, path, tracked=path in tracked_paths)
+        entry = worktree_entry(
+            root, path, tracked=path in tracked_paths, gitlink=gitlinks.get(path)
+        )
 
         if entry is not None:
             working.append(entry)
 
-    # Step 3: Hash ordered content layers, never commit IDs or root paths.
+    # Step 3: Hash ordered content layers, never this repository's commit IDs or root path.
     payload = {
         "version": 1,
         "base": [base_entries[path] for path in sorted(base_entries)],

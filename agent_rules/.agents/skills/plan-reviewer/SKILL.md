@@ -125,10 +125,12 @@ Build the authority map yourself (see Authority Model). Check:
 
 #### Zero-Decision Rule
 
-- The implementer must not have to choose a schema, API shape or path, dependency,
-  ownership, or edge-case handling. Each remaining choice is a finding, or
-  `INCOMPLETE` when it prevents applying another check.
-- Do not flag detail that can safely be decided during implementation.
+- Flag only unresolved choices (schema, API shape or path, dependency, ownership,
+  edge cases) affecting the current contract or a reachable,
+  material risk, including rare but credible paths to serious loss. Use
+  `INCOMPLETE` when a gap prevents applying another check.
+- Do not flag safe implementation details or demand a `D-n` when verified
+  defaults suffice.
 
 #### File boundary exactness
 

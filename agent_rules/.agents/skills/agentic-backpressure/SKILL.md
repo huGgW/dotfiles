@@ -129,7 +129,7 @@ completed checks, and partial side effects before retrying. If recovery/resumpti
 is unsupported, replace only after quiescing the old action.
 
 Every reviewer invocation is fresh and independent, with no inherited worker or
-reviewer transcript. The final reviewer is fresh even after an early review.
+reviewer transcript. Each final lens gets a fresh reviewer even after an early review.
 Never switch roles, fork a worker transcript into a reviewer, or promote old
 checks merely because a child is reused.
 
@@ -145,10 +145,18 @@ checks merely because a child is reused.
 5. One verifier runs applicable targeted plus final required checks on that state.
    Run identical checks once on the frozen state and map all coverage IDs.
    Measure identity before/after the check set, not every command; detect drift.
-6. After mechanical `PASS`, one fresh independent whole-changeset reviewer covers
-   correctness/tests and applicable simplicity/risk lenses together.
-7. Map its report; confirm every criterion and active decision has current evidence
-   or an explicit blocker. Correctness passes only with all required gates.
+6. After mechanical `PASS`, the manager dispatches directly to one fresh independent
+   `code-reviewer` leaf per selected lens. Always separate correctness and testing;
+   add other lenses (e.g. security, reliability, performance, or simplicity)
+   only for a concrete trigger or explicit requirement.
+   Give every leaf the same entire in-scope base-to-candidate changeset, validation
+   hash, base, and frozen state. Split by question, never by file or layer. Run
+   in parallel when possible, otherwise in batches; never merge lenses, insert
+   a general reviewer, or let a reviewer delegate.
+7. Reconcile reports against the evidence, deduplicate findings, and map the gate.
+   Every selected lens must have complete current evidence; missing reports cannot
+   pass, and drift makes affected reports `STALE`. Confirm every criterion and
+   active decision has current evidence or an explicit blocker.
 8. Execute eligible publication/`after_final` actions. Observe selected external
    outcomes when applicable, then hand off at the declared stop occurrence.
 
@@ -180,9 +188,9 @@ whole-changeset review. If early checks cover every final requirement on the
 subsequently frozen unchanged state, reuse evidence; otherwise a verifier runs
 only uncovered required checks for that state.
 
-`references/simplicity-review.md` owns simplicity triggers and placement. Combine
-applicable lenses in the final reviewer by default. A separate early simplicity
-or risk child needs a sequencing reason, not merely a lens trigger.
+`references/simplicity-review.md` owns simplicity triggers and placement. A
+trigger adds a final lens, not an early gate. When early code review is justified,
+dispatch directly to one fresh leaf per selected lens on the same declared delta.
 
 ## Repairs And Root-Cause Safety
 

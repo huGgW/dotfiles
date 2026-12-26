@@ -30,6 +30,8 @@ README guardrails:
 
 API documentation is primarily reference. It can include examples, but examples should illustrate behavior rather than become a tutorial.
 
+When comparing endpoints, give each one a self-contained example with its method and path, request, and matching response. Verify the examples against the actual contract. Show a bodyless request or response as such rather than inventing a payload. Readers should not have to assemble an example from shared fragments.
+
 Core reference fields:
 
 - Endpoint, method, path, and stability status.
@@ -128,6 +130,7 @@ Useful section mapping:
 
 Design doc guardrails:
 
+- Open with the decision or proposal and its main reason; put background and alternatives after it.
 - Do not impose a rigid template when the problem is small.
 - Make decisions traceable, but avoid turning the whole document into a decision table.
 - Separate "why this design" from "how to roll it out".
@@ -149,6 +152,7 @@ Useful section mapping:
 
 Problem-analysis guardrails:
 
+- Put impact and root cause in the first lines of the summary, before the timeline.
 - Distinguish facts from interpretation.
 - Avoid assigning ownership, blame, or deadlines without evidence.
 - Link to runbooks for future operational procedures.

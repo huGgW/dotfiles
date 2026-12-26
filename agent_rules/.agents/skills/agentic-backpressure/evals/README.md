@@ -1,9 +1,10 @@
 # Agentic Backpressure Evaluations
 
-`evals.json` contains 65 policy cases. IDs 1-49 retain their useful regression
+`evals.json` contains 71 policy cases. IDs 1-49 retain their useful regression
 boundaries, with obsolete budget scenarios rewritten for progress, evidence, and
 scope. IDs 50-62 add flexible CI/comment entry and stopping scenarios. IDs 63-65
-add indirect plan ambiguity. These are observable policy expectations, not
+add indirect plan ambiguity, 66-69 cover plan projection/reuse, and 70-71
+exercise final lens dispatch and reconciliation. These are policy expectations, not
 executable runtime tests or a bundled runner.
 
 ## Policy Under Evaluation
@@ -12,7 +13,7 @@ executable runtime tests or a bundled runner.
   comment-only observation does not require gratuitous development, local tests,
   final code review, or push. Report only the scope actually established, not full
   correctness. Development still requires current independent mechanical evidence
-  and fresh independent whole-changeset review.
+  and fresh independent whole-changeset review by one leaf per selected lens.
 - **Required versus permitted:** capability availability, activation, required
   completion, and external-action permission are distinct. Both CI and comments
   must complete when both are selected as required. A stop point or selected
@@ -81,6 +82,8 @@ executable runtime tests or a bundled runner.
 | 61 | CR-CORRECTNESS-001: proven observation defect reopens historical PASS; valid checks retained; adopted requirements update specification |
 | 62 | CR-RELIABILITY-001: exact authorized infrastructure rerun at CI boundary; original deadline, run/attempt binding, unknown-outcome safety |
 | 63-65 | Indirect plan ambiguity: interview by rounds, sufficient-plan control, material plan change versus anti-loop handoff |
+| 66-69 | Approved plan artifacts, profile reuse, projection, and File boundary |
+| 70-71 | Direct leaf dispatch with limited slots; duplicate findings, missing lens evidence, and cross-batch drift |
 
 Changed-policy failures in the old version are expected. They do not by themselves
 prove improved safety. Preserve stable IDs and compare shared safety separately

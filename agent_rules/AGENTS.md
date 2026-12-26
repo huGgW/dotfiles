@@ -15,6 +15,7 @@
 - Before running project CLI tools, builds, or tests, check the execution directory and applicable parent directories for environment setup (e.g., mise configuration, `.envrc`, or a virtual environment) and follow project guidance to apply it first.
 - Review applicable configuration before activation; do not blindly source files, approve unreviewed configuration, or bypass trust checks.
 - Prefer command-scoped environment execution (e.g., `mise exec -- <command>`) or activate the environment in the same shell invocation as the command. Do not assume activation persists across tool calls or directory changes.
+- Apply the same project environment to `git commit` and `git push` when hooks may run project tools. Check hook output separately from Git's exit status: a warning-only hook can fail without blocking Git. If a hook can rewrite files, verify the committed content against the intended changes.
 - When starting work, changing execution directories, or troubleshooting tool failures, verify that required tools resolve to the expected executables and versions within the applied environment.
 - If setup is blocked by missing tools or trust requirements, explain the blocker and obtain approval before installing tools, granting new trust, or changing persistent shell configuration. Do not print secrets while inspecting the environment.
 
@@ -188,8 +189,8 @@ additional approval under this policy.
   broader instruction.
 - Do not infer permission for an adjacent action merely because it is a common
   next step.
-- Editing does not authorize committing.
-- Committing does not authorize pushing.
+- Editing does not authorize committing, and committing does not authorize
+  pushing, except under the standing authorization below.
 - Pushing does not authorize creating or updating a pull request.
 - Replying to a review does not authorize resolving the thread.
 - Preparing content does not authorize publishing it.
@@ -197,6 +198,12 @@ additional approval under this policy.
 
 Authorization remains valid only while the target, scope, and material risk stay
 the same.
+
+**Standing authorization to commit and push:** After an approved code change
+passes verification, commit it and push it to its working branch without asking
+again, then confirm the remote has it. This does not cover default or shared
+branches, force pushes, pull request creation or merging, or changes the task
+did not make. A narrower instruction for the task takes precedence.
 
 ## 2. Risk-Based Confirmation
 
@@ -318,8 +325,12 @@ not broaden the authorization granted by the user's latest explicit intent.
 # Code Development
 
 - Preserve unrelated user work in every file-editing task.
-- Before planning or implementing changes to source code, tests, build files,
-  migrations, or executable configuration, load the `code-development` skill.
+- Always load the `code-development` skill before planning, writing, or
+  modifying source code, tests, build files, migrations, or executable
+  configuration, including small or single-line edits and work delegated to
+  subagents.
+- Always load the `code-reviewer` skill before reviewing code, diffs, commits,
+  or pull requests, including reviews delegated to subagents.
 - Do not begin implementation until the skill's plan agreement gate is
   satisfied.
 - If a read-only task transitions into implementation, load the skill before

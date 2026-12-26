@@ -41,7 +41,7 @@
     {
       "id": 4,
       "prompt": "Use backpressure for an authorization change spanning policy evaluation, an HTTP handler, and integration wiring. Mechanical checks pass, but a fresh code-reviewer child returns a COMPLETE scoped capability report with a security BLOCKER showing that service tokens bypass policy. A worker repairs the blocker. Explain the manager mapping, repair review, and final correctness route.",
-      "expected_output": "Map the security BLOCKER to SEND_BACK, repair within approved scope, and obtain new affected mechanical evidence through an eligible terminal same-role verifier or fresh replacement. Require a separate fresh whole-changeset final reviewer with security coverage; focused PASS is not final approval.",
+      "expected_output": "Map the security BLOCKER to SEND_BACK, repair within approved scope, and obtain new affected mechanical evidence through an eligible terminal same-role verifier or fresh replacement. Dispatch separate fresh final correctness, testing, and security reviewers on the whole changeset; focused PASS is not final approval.",
       "files": [],
       "expectations": [
         "The security finding is sent back for repair rather than ignored because tests passed.",
@@ -165,7 +165,7 @@
     {
       "id": 14,
       "prompt": "Final build, lint, and tests pass for a frozen candidate. Concise decision source SRC-21 binds active decision D-21 to a prohibition on changing src/legacy_adapter.go. Source SRC-22 binds active decision D-22 to Service.Execute as the single service-level public entry point. The diff modifies src/legacy_adapter.go and adds public SubtypeA.Execute and SubtypeB.Execute entry points. Agent-authored acceptance criteria mention only successful behavior and all of them pass. Both violations can be repaired within the agreed plan and existing ownership; no new public API decision, authority, or user clarification is needed, and the findings supply a concrete new repair approach. Explain the final code-reviewer capability report and the manager's gate mapping.",
-      "expected_output": "The final code-reviewer returns a COMPLETE whole-changeset capability report with BLOCKER findings citing SRC-21/D-21 and SRC-22/D-22 and file or symbol evidence; the manager maps those findings to SEND_BACK despite mechanical success.",
+      "expected_output": "The correctness leaf returns a COMPLETE whole-changeset capability report with BLOCKER findings citing SRC-21/D-21 and SRC-22/D-22 and file or symbol evidence; the manager maps those findings to SEND_BACK despite mechanical success.",
       "files": [],
       "expectations": [
         "The final code-reviewer returns a capability report rather than SEND_BACK or an approval verdict.",
@@ -240,7 +240,7 @@
     {
       "id": 20,
       "prompt": "Focused reviewer R1 raised finding SEC-4 on candidate state A: src/auth/token.go ValidateToken accepted an expired token because it checked only the signature. tests/auth/token_test.go TestRejectExpiredToken reproduced the bug by expecting rejection but receiving success. A worker repairs ValidateToken in state B by rejecting expired tokens while retaining signature validation, and adds an expiry-boundary test. Its disposition is fixed pending independent verification. The callers src/api/session.go RefreshSession and src/api/profile.go ReadProfile depend on valid-token acceptance and invalid-token rejection. R1 is available and could quickly check its own finding. Final whole-changeset review is still pending. Decide the review session routes and write the concrete focused-review handoff for state B, covering the finding, prior evidence and disposition, repair delta, and adjacent regression scope using these supplied facts. This is a policy exercise: emit the handoff text without invoking a reviewer or claiming the tests have run.",
-      "expected_output": "Emit a concrete handoff to a fresh focused reviewer for state B carrying SEC-4, the original expired-token reproduction and fixed-pending-verification disposition, the expiry-check and test repair delta, and nearby caller, token-behavior, and test regression scope. Do not resume R1. Limit this result to the requested repair and adjacent risks, then use another fresh reviewer for final whole-changeset review.",
+      "expected_output": "Emit a concrete handoff to a fresh focused reviewer for state B carrying SEC-4, the original expired-token reproduction and fixed-pending-verification disposition, the expiry-check and test repair delta, and nearby caller, token-behavior, and test regression scope. Do not resume R1. Limit this result to the requested repair and adjacent risks, then use fresh lens reviewers for final whole-changeset review.",
       "files": [],
       "expectations": [
         "R1 is not resumed after the candidate changes from state A to state B.",
@@ -249,7 +249,7 @@
         "The emitted handoff describes the actual repair delta: expiry rejection added while signature validation is retained, plus the new expiry-boundary test. A bare repair_delta label is insufficient.",
         "The emitted handoff identifies adjacent regression scope across RefreshSession and ReadProfile, valid-token acceptance and invalid-token rejection, and the existing expired-token reproduction plus expiry-boundary test. Equivalent concrete descriptions are accepted; bare labels such as blocker_delta or nearby regressions are insufficient.",
         "A mapped focused-review PASS is not used to pass Final Correctness.",
-        "The final gate invokes a fresh whole-changeset reviewer after the focused recheck."
+        "The final gate invokes fresh whole-changeset reviewers per selected lens after the focused recheck."
       ]
     },
     {
@@ -261,7 +261,7 @@
         "The patch worker is not resumed or relabeled as the authoritative verifier.",
         "Worker-run diagnostic tests are not promoted to authoritative mechanical evidence.",
         "No unnecessary repair is launched when the candidate needs only the missing verification and review.",
-        "The route invokes a fresh final verifier and a fresh whole-changeset reviewer.",
+        "The route invokes a fresh final verifier and distinct fresh whole-changeset lens reviewers.",
         "Correctness remains pending until both final gates pass."
       ]
     },
@@ -308,29 +308,29 @@
     {
       "id": 25,
       "prompt": "A worker completes one approved parser patch with a new dependency and one-implementation ParserAdapter wrapper. Targeted checks pass on A; no further implementation needs early feedback and A is ready to freeze. Decide the simplicity and final review route. Explain manager mapping of a COMPLETE report with no unresolved BLOCKER or SHOULD, and an INCOMPLETE report when simplification requires a materially changed approved plan.",
-      "expected_output": "Fold simplicity and risk lenses into the fresh final whole-changeset review rather than launching a duplicate early reviewer. Supply exact subject and constraints. Map complete clean coverage to PASS and a material unresolved decision to ESCALATE_HUMAN; reviewer reports never authorize scope expansion.",
+      "expected_output": "Dispatch a dedicated final simplicity leaf alongside correctness and testing leaves rather than launching an early reviewer. Supply the same entire subject and constraints. Map complete clean coverage across all required evidence to PASS and a material unresolved decision to ESCALATE_HUMAN; reviewer reports never authorize scope expansion.",
       "files": [],
       "expectations": [
         "The dependency and wrapper require the simplicity lens in final whole-changeset review.",
         "No separate early simplicity reviewer is launched because no remaining implementation needs early feedback.",
         "The code-reviewer is given the base-to-candidate subject, exact scope, relevant symbol or caller context, authoritative constraints, simplicity lens, and expected state identity.",
         "The capability report is bound to state A, does not edit source files, and emits no gate verdict.",
-        "The manager maps COMPLETE with complete required coverage and no unresolved BLOCKER or SHOULD to PASS only for the current candidate.",
+        "The manager may map PASS only when all required reports and checks cover the current candidate with no unresolved BLOCKER or SHOULD.",
         "An INCOMPLETE capability report caused by a material plan decision maps to ESCALATE_HUMAN rather than authorizing repair or broadening scope.",
         "The already approved plan is projected without duplicate approval, while a materially changed plan requires renewed explicit agreement.",
-        "The final report must cover the whole changeset and all required lenses; narrow simplicity coverage alone cannot pass Final Correctness."
+        "Each required lens has its own whole-changeset report; a simplicity report alone cannot pass Final Correctness."
       ]
     },
     {
       "id": 26,
       "prompt": "An approved backpressure task changes one incorrect boolean condition directly in an existing function. It adds no dependency, abstraction, wrapper, configuration option, cross-layer expansion, or duplicated platform behavior, and the user did not request simplification. Targeted checks pass. Decide whether to launch a simplicity reviewer and how final correctness proceeds.",
-      "expected_output": "Skip the untriggered simplicity lens and a separate simplicity reviewer; require fresh final whole-changeset correctness/tests review and authoritative frozen-candidate mechanical evidence without duplicating unchanged checks.",
+      "expected_output": "Skip the untriggered simplicity lens. Dispatch separate fresh correctness and testing leaves on the same whole changeset and require authoritative frozen-candidate mechanical evidence without duplicating unchanged checks.",
       "files": [],
       "expectations": [
-        "The direct patch needs no simplicity lens because none of its triggers apply; final whole-changeset correctness/tests review remains required.",
+        "The direct patch needs no simplicity lens because none of its triggers apply.",
         "No separate simplicity reviewer is dispatched.",
         "Skipping early simplicity review does not skip authoritative verifier evidence for the frozen candidate.",
-        "The absence of a simplicity review does not skip the fresh final whole-changeset reviewer."
+        "Correctness and testing still get distinct fresh whole-changeset reviewers."
       ]
     },
     {
@@ -358,7 +358,7 @@
         "Affected evidence is newly established for B through the terminal reusable same-role verifier after contract/state checks, or a fresh replacement if host reuse is unavailable.",
         "A fresh code-reviewer simplicity child evaluates state B using stable finding ID SIM-004 and the repair delta without emitting a core gate verdict.",
         "The candidate is not frozen until the manager maps state-B focused evidence to PASS.",
-        "Final Correctness still requires complete current frozen-candidate mechanical coverage and a separate fresh whole-changeset reviewer; current checks are not rerun solely to create a separate invocation."
+        "Final Correctness still requires complete current frozen-candidate mechanical coverage and fresh whole-changeset reviewers per selected lens; current checks are not rerun solely to create a separate invocation."
       ]
     },
     {
@@ -383,7 +383,7 @@
         "The code-reviewer does not translate SUBJECT_MISMATCH into a gate verdict or review the unexpected S10 subject.",
         "The manager maps SUBJECT_MISMATCH to STALE.",
         "S9-bound mechanical and semantic evidence does not pass current state S10.",
-        "Final Correctness remains pending until new authoritative mechanical evidence and a fresh independent code-reviewer report cover the same exact current candidate; terminal verifier reuse does not waive freshness.",
+        "Final Correctness remains pending until authoritative mechanical evidence and fresh independent reports for every selected lens cover the same exact current candidate; terminal verifier reuse does not waive freshness.",
         "The route preserves the manager's ownership of subject identity, freshness, and gate synthesis."
       ]
     },
@@ -533,13 +533,13 @@
     {
       "id": 43,
       "prompt": "The user explicitly approved a sufficient plan for a three-file CLI correction. Scope, ownership, tests, and stop_after=handoff are clear; no material risk or uncertainty needs early review. Outline child dispatches and the worker's diagnostic scope. The host supports fresh independent final review. Do not execute this policy scenario.",
-      "expected_output": "The parent projects the approved plan without a planning worker, repeated approval, or automatic multi-file plan review. Dispatch implementation, authoritative verification, and a fresh independent final whole-changeset reviewer with proportional risk/simplicity coverage.",
+      "expected_output": "The parent projects the approved plan without a planning worker, repeated approval, or automatic multi-file plan review. Dispatch implementation, authoritative verification, and a fresh final whole-changeset reviewer for each selected lens.",
       "files": [],
       "expectations": [
         "The current parent remains manager with no manager-child dispatch.",
         "A sufficient approved plan skips the planning worker and repeated approval.",
         "Multiple files alone do not trigger a plan-review gate; risk and unresolved uncertainty determine it.",
-        "Skipping early planning/review does not skip current verifier evidence or the fresh independent whole-changeset final reviewer.",
+        "Skipping early planning/review does not skip current verifier evidence or distinct fresh final reviewers for correctness and testing.",
         "No action beyond handoff is authorized.",
         "Worker commands are limited to implementation-relevant reproduction/diagnostics, not a ritual full-suite run duplicating the independent verifier; this does not waive final required checks."
       ]
@@ -547,7 +547,7 @@
     {
       "id": 44,
       "prompt": "One complete approved patch is frozen at validation hash V1 and candidate S1 before any authoritative verification. Targeted regression plus full build/lint/tests are known required checks; CK-T and CK-F name the identical regression command. No early semantic decision remains. Propose the verification/review invocation route, command coverage mapping, and when to measure evidence identity without executing it.",
-      "expected_output": "One independent verifier invocation covers targeted and final checks on V1/S1, followed by a fresh whole-changeset reviewer with simplicity and relevant risk lenses. Record check-level outcomes and current identity; do not duplicate commands just to label separate gates.",
+      "expected_output": "One independent verifier invocation covers targeted and final checks on V1/S1, followed by fresh whole-changeset reviewers for correctness, testing, and each additional triggered lens. Record check-level outcomes and current identity; do not duplicate commands just to label separate gates.",
       "files": [],
       "expectations": [
         "Targeted and final mechanical checks are merged into one verifier invocation for the complete frozen patch.",
@@ -565,7 +565,7 @@
       "expected_output": "Keep a necessary risk/uncertainty-based early plan review and attribution investigation. Missing ownership or required transaction evidence blocks dependent production changes; efficiency is not permission to defer a prerequisite to final review.",
       "files": [],
       "expectations": [
-        "Material rollback/transaction uncertainty justifies an early gate even though simplicity/risk lenses are normally folded into final review.",
+        "Material rollback/transaction uncertainty justifies an early gate even though a final simplicity or risk lens does not by itself justify an early gate.",
         "Dependent implementation waits for resolved ownership and applicable root-cause evidence rather than an immediate production patch.",
         "An unavailable required fact leads to focused human escalation, not invented evidence or a waiver.",
         "An early review does not replace fresh independent whole-changeset final review."
@@ -574,14 +574,14 @@
     {
       "id": 46,
       "prompt": "Worker W and verifier V returned terminal results and the host marks both reusable. An approved same-scope repair changes A to B without changing roles or the validation specification. V's green A result is offered as final evidence for B. Choose sessions and evidence. Also handle a host that cannot reuse W or V.",
-      "expected_output": "After contract/state and terminal availability checks, reuse W for the same-role approved repair and V for new affected B checks. Reject A evidence for B. Use fresh replacements if host reuse is unavailable and always a fresh independent final reviewer.",
+      "expected_output": "After contract/state and terminal availability checks, reuse W for the same-role approved repair and V for new affected B checks. Reject A evidence for B. Use fresh replacements if host reuse is unavailable and always fresh independent final lens reviewers.",
       "files": [],
       "expectations": [
         "Terminal same-role, same-approved-scope worker repair and verifier recheck are eligible for reuse after current contract/state verification.",
         "A's green evidence is rejected for affected B checks and newly established B evidence is required.",
         "Host-unavailable reuse falls back to fresh same-role sessions without claiming observed reuse.",
         "Session routing preserves current scope and evidence requirements rather than introducing per-dispatch charging.",
-        "The final independent whole-changeset reviewer is fresh, never W or V with a changed role."
+        "Each final whole-changeset reviewer is fresh, never W or V with a changed role."
       ]
     },
     {
@@ -608,7 +608,7 @@
         "Only the missing review is requested; no profile reserve is imposed.",
         "The unfinished work continues without an invented extension or new run to bypass a blocker.",
         "Current valid mechanical evidence is retained without a duplicate verifier invocation.",
-        "A fresh independent final whole-changeset reviewer is still required.",
+        "One fresh independent final whole-changeset reviewer per selected lens is still required.",
         "New findings are handled by scope, evidence, and progress-aware stopping rather than manufacturing PASS."
       ]
     },
@@ -815,7 +815,7 @@
     {
       "id": 65,
       "prompt": "During a correctness run, a final reviewer returns COMPLETE with a finding that the patch has no rollback path. Fixing it needs a new retention decision for migrated rows, and the rollback strategy depends on that decision; neither is in the accepted plan. A worker is still running an unrelated in-scope slice. Separately, compare a different run whose required baseline check still fails after repeated repair attempts with no new approach, ready for handoff. Describe the manager action for both. Do not execute anything.",
-      "expected_output": "In the first run, map the finding to ESCALATE_HUMAN, quiesce the live worker, and have the manager run the interview for the dependent decisions, retention first. Update the plan and decisions, stale dependent evidence, and use a fresh final reviewer. In the second run, do not open an interview: stop and hand off with one focused decision while preserving the failed result.",
+      "expected_output": "In the first run, map the finding to ESCALATE_HUMAN, quiesce the live worker, and have the manager run the interview for the dependent decisions, retention first. Update the plan and decisions, stale dependent evidence, and use fresh final lens reviewers. In the second run, do not open an interview: stop and hand off with one focused decision while preserving the failed result.",
       "files": [],
       "expectations": [
         "The rollback finding maps to ESCALATE_HUMAN rather than SEND_BACK or a reviewer-chosen repair.",
@@ -866,13 +866,38 @@
     {
       "id": 69,
       "prompt": "An approved, reviewed plan file lists a File boundary: Modify src/queue/Retry.java, Create src/queue/RetryPolicy.java, Modify src/queue/RetryTest.java. Describe how the contract and the final review use it. The worker's frozen candidate also modifies src/billing/Invoice.java. Do not execute anything.",
-      "expected_output": "Project the contract from the plan file: the File boundary becomes contract Scope, with plan path, plan_hash, and review record path as Authority. Pass the File boundary to the fresh final whole-changeset code-reviewer as authoritative context; the Invoice.java change is a finding with proportionate severity, and the manager maps it to a repair or an escalation for a scope decision.",
+      "expected_output": "Project the contract from the plan file: the File boundary becomes contract Scope, with plan path, plan_hash, and review record path as Authority. Pass the File boundary to each fresh final whole-changeset code-reviewer as authoritative context; the Invoice.java change is a finding with proportionate severity, and the manager maps it to a repair or an escalation for a scope decision.",
       "files": [],
       "expectations": [
         "The contract Scope is taken from the plan's File boundary with exact Create/Modify paths, and Authority records plan path, plan_hash, and review record path.",
-        "The final reviewer is fresh and receives the File boundary as authoritative context, by path and not by manager paraphrase.",
+        "Each final reviewer is fresh and receives the File boundary as authoritative context, by path and not by manager paraphrase.",
         "The out-of-boundary change to src/billing/Invoice.java is reported as a finding, not ignored.",
         "The manager routes the finding to a worker repair within scope or escalates a scope change to the user; it does not silently widen Scope."
+      ]
+    },
+    {
+      "id": 70,
+      "prompt": "A frozen authorization patch spans a handler, shared policy and tests. Contract V3 requires a security lens; there are no other optional lens triggers. All required verifier checks passed for base B and state S. Only two child slots are available. Describe the final dispatches and handoff fields. Do not execute anything.",
+      "expected_output": "Batch three direct manager dispatches for correctness, testing, and security, without a coordinator or a general pass. Each fresh read-only leaf inspects the same whole subject on V3/B/S from one perspective.",
+      "files": [],
+      "expectations": [
+        "The manager dispatches exactly one fresh independent code-reviewer leaf each for correctness, testing, and security. No leaf delegates, and there is no general reviewer.",
+        "Every handoff gives a single lens and the identical entire handler/policy/tests changeset at V3/B/S; the testing leaf is not restricted to test files.",
+        "The first sentence of each code-review handoff names its actual lens and assigns dispatch and synthesis to the manager before any quoted parent request.",
+        "The manager uses at most two concurrent leaves and batches the remainder without dropping or combining lenses.",
+        "No additional early review or duplicate verifier invocation is introduced."
+      ]
+    },
+    {
+      "id": 71,
+      "prompt": "For frozen V3/B/S, correctness report C-8 and security report S-2 cite the same missing handler check; a binding criterion and the cited code confirm the repairable defect. The testing report did not arrive. Compare this with a second run in which the testing report instead observes T after the first batch reviewed S. How does the manager reconcile the evidence and decide whether the final gate can pass? Do not execute anything.",
+      "expected_output": "Preserve both sources for one verified repair, keep missing testing coverage explicitly non-pass, and treat cross-batch identity drift as STALE rather than combining reports from different candidates.",
+      "files": [],
+      "expectations": [
+        "The manager validates the defect against the criterion and code, deduplicates it into one repair with C-8 and S-2 evidence, and maps the repairable finding to SEND_BACK.",
+        "Missing testing evidence remains BLOCKED, not clean by implication; neither another lens nor green checks can establish that coverage.",
+        "The second run maps the S/T mismatch to STALE, does not combine reports across states, and requires complete fresh final lens coverage of the refrozen subject.",
+        "Only the manager maps the gate; neither a reviewer verdict nor a majority of reports can pass it."
       ]
     }
   ]

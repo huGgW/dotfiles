@@ -110,7 +110,7 @@ When the requested content exceeds a budget:
 2. Group low-level details behind a clearly named overview node when that preserves meaning.
 3. If grouping would hide required semantics, split overview, partition/routing, idempotency, or atomicity into separate diagrams instead of shrinking text or crowding the scene.
 4. Record a split plan that assigns each resulting diagram one primary reader question, exactly one catalog ID, and one target display profile.
-5. Produce a matching `.excalidraw` and `.png` pair for each resulting diagram, using shared vocabulary, semantic colors, and component names.
+5. Produce a matching `.excalidraw` and `.svg` pair for each resulting diagram, using shared vocabulary, semantic colors, and component names.
 
 Do not evade budgets by converting required nodes into tiny annotations.
 

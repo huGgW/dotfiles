@@ -31,8 +31,9 @@ the surrounding text only to resolve ambiguity or record a judgment.
 ## Do not use when
 
 - Writing a final standalone document (use `document-writer` instead).
-- Managing a multi-phase design tree, agenda order, or consensus gates
-  (use `project-architect` instead).
+- Leading a project's design or deciding what to settle next (use
+  `project-architect`), or maintaining its design documents (use
+  `design-workspace`). Those skills may still load this one for explanations.
 - Doing research-only investigation without an explanation output
   (use deep research instead).
 

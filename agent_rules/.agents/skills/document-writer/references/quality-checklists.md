@@ -27,7 +27,9 @@ Check:
 - Reader fit: the assumed skill level matches the actual audience.
 - Use moment: the document works where it will be read, such as during work, during learning, or during reflection.
 - Shared-screen fit: the document can be followed during live review without burying key points in long prose.
+- Lead-first: the document, each section, and each bullet group open with the conclusion, decision, or outcome; supporting reasons and details follow. Reading only first lines gives the reader the main points.
 - Flow: the next needed information appears before the reader has to hunt for it.
+- Non-duplication: each thing is explained once, visually where possible. Content shown in a diagram, table, or example is not narrated again in prose or captions, and two visuals do not show the same information. Text beside a visual adds only what it cannot show, such as rationale, conditions, exceptions, or evidence.
 - Cognitive load: the document avoids unnecessary branching, formatting, tables, diagrams, and digressions.
 - Information density: each passage improves the reader's understanding, decision, or action rather than adding ornamental framing, repetition, inflated importance, or unrelated background.
 - Representation fit: compact structured forms are the default; bullets, steps, tables, visuals, and short prose match the information shape without forcing a rigid template.
@@ -35,7 +37,7 @@ Check:
 - Substance preservation: compression retains scope-relevant facts, conditions, exceptions, causal links, trade-offs, examples, and evidence from the source material.
 - Visual coverage: useful opportunities to explain relationships, flows, states, comparisons, or UI interaction are acted on without requiring a separate user request or imposing a visual count.
 - Visual utility: each visual answers a useful reader question; multiple views add distinct information rather than decoration or repeated narration.
-- Visual correctness and access: diagrams match source facts, charts use supported data, labels and captions explain the takeaway, and alt text or a concise text equivalent preserves essential meaning. Rendering is checked where possible, with limitations stated.
+- Visual correctness: diagrams match source facts, charts use supported data, and labels are meaningful. Rendering is checked where possible, with limitations stated.
 - Language fit: Korean documents minimize unnecessary English and difficult phrasing without losing technical precision.
 - Anticipation: likely next questions are answered or linked without derailing the current mode.
 - Confidence: the reader can tell when they are done, successful, or ready to continue elsewhere.
@@ -154,9 +156,12 @@ Avoid diagrams when:
 - The diagram duplicates nearby text without adding structure.
 - Maintaining it would be harder than maintaining the source facts.
 
+When a diagram or table is kept, cut the nearby prose that restates it instead of keeping both. Do not walk through each component, arrow, row, or step in sentences, and do not add a second visual that shows the same information.
+
 Use example screens or wireframes when spatial layout or user interaction is part of what the reader must understand:
 
 - Use verified captures when the actual product state matters.
+- For instructions, can a first-time reader locate the control? Keep a recognizable menu, tab, or page title in the crop or name it in the caption. Redact sensitive details rather than showing the entire screen for context.
 - Use clearly labeled wireframes for proposed, unavailable, or variable interfaces.
 - Do not present invented UI details as current product behavior.
 

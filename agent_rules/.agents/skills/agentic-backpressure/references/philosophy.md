@@ -36,7 +36,7 @@ Goal
 -> Work subagent writes a patch
 -> Freeze one completed patch
 -> One verifier covers targeted and required final checks
--> One fresh independent whole-changeset reviewer covers applicable lenses
+-> The manager dispatches one fresh whole-changeset reviewer per selected lens
 -> Final correctness decision
 -> Optional declared after-final actions
 -> Selected CI and PR feedback observations when applicable

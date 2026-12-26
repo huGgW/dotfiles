@@ -14,14 +14,14 @@ wrapper, configuration option, unnecessary cross-layer expansion, duplicated
 platform functionality, or the user explicitly requests simplification.
 Record the concrete trigger from the actual diff, not just patch size.
 
-Default: include this lens in the **one final whole-changeset reviewer**, alongside
-correctness/tests and applicable risk lenses. A trigger is not an automatic
-separate child call. A direct patch without a trigger needs no simplicity lens.
+When triggered, the manager assigns simplicity to its own fresh final
+`code-reviewer` leaf on the same whole changeset as the correctness and testing
+leaves. A direct patch without a trigger needs no simplicity leaf.
 
 Use a separate early simplicity review only when multiple slices, load-bearing
 uncertainty, or high repair risk makes feedback necessary before the next safe
 action. Explain that sequencing reason; run applicable targeted checks first.
-An early delta review never replaces the fresh final whole-changeset reviewer.
+An early delta review never replaces any final whole-changeset lens report.
 
 ## Subject And Preservation
 

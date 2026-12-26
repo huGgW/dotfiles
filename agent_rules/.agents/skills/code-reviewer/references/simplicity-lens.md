@@ -21,6 +21,12 @@ Look for dead branches, duplicate validation, obsolete compatibility paths, unre
 
 Duplicate validation means a second check for the same condition already enforced at its verified owner: the untrusted entry, a checked constructor/factory plus entry validation and tests, or a DAO/schema guarantee. DAO reads within schema constraints are trusted for those conditions. Report it when no named bypass path (second caller, queue, older producer, nullable schema, fallible upstream) is evidenced. Do not report defense-in-depth checks that own distinct threats such as authorization, untrusted parsing, or money/state integrity.
 
+The same applies to rechecking a postcondition the immediately preceding operation guarantees, such as asserting that a key exists right after inserting it. Recommend removing the check, or a type that carries the invariant when it meaningfully crosses boundaries.
+
+Look for self-sustaining code: a helper, wrapper step, or facade whose remaining users are only its own tests or another layer that no longer needs it. Follow the chain until it reaches a current requirement. Tests show what code does, not that it is still needed. A facade that coordinates a real sequence for current callers is not a finding.
+
+Look for tests with no protective value: arbitrary negatives, or assertions that restate each implementation line. Recommend deletion only after naming the remaining coverage or showing that no contract is protected. Negative, log, metric, and call-count assertions can be the only guard on a real guarantee.
+
 Recommend deletion only after checking references, runtime registration, reflection or dynamic loading, generated-code relationships, configuration, public API use, migration state, and tests as relevant. Absence from a text search alone is not proof that code is dead.
 
 ### Stdlib (standard library)
@@ -39,11 +45,13 @@ Prefer the native mechanism when it is supported by project versions and preserv
 
 Look for speculative extension points, unused configurability, premature plugin systems, abstract factories with one fixed implementation, generic layers built for hypothetical consumers, and fallback paths for unsupported scenarios.
 
+Also look for homemade primitives that combine low-level parts, such as a lock and a socket, without a clear invariant or current need. Show the misuse, lifecycle, or concurrency rule left to callers, and compare with an established mechanism or a direct design. A focused type that fully owns its synchronization or lifecycle is legitimate even with one caller. Its internals may still be a Stdlib finding when a standard facility preserves the same behavior.
+
 Distinguish speculation from an approved near-term requirement, public extension contract, staged migration, test seam, or operational contingency. Lack of a second implementation today does not by itself make an interface unnecessary.
 
 ### Shrink
 
-Look for a coherent owner that can absorb scattered logic, repeated transformations that can share an established implementation, excessive state transitions, wide APIs, deep call chains, or abstractions exposing more capability than callers need.
+Look for a coherent owner that can absorb scattered logic, repeated transformations that can share an established implementation, excessive state transitions, wide APIs, deep call chains, deeply nested conditionals and loops that guard clauses or an intention-named extraction would flatten (see the control-flow nesting checks in the architecture/maintainability lens), or abstractions exposing more capability than callers need.
 
 Shrink at the correct owner. Do not move cross-cutting coordination into a domain object, combine independent trust boundaries, collapse transaction phases, or hide meaningful failure handling just to reduce visible structure.
 
@@ -96,3 +104,9 @@ review contract. It does not copy Ponytail's mode, output, or scoring behavior.
 
 - Source: https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail-review/SKILL.md
 - License: https://github.com/DietrichGebert/ponytail/blob/main/LICENSE
+
+Checks for self-sustaining code, low-value tests, redundant postcondition checks,
+and unclear primitives are informed by The Big List of Slop, in independent
+wording and without its rankings.
+
+- Source: https://ohadravid.github.io/posts/2026-11-list-of-slop/

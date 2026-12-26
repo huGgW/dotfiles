@@ -15,7 +15,7 @@ Examples:
 
 | Goal | Thin recipe and stop |
 |---|---|
-| Approved local implementation | coherent patch -> freeze -> required checks -> fresh whole-changeset review -> handoff |
+| Approved local implementation | coherent patch -> freeze -> required checks -> manager dispatches fresh whole-changeset reviewers by lens -> handoff |
 | Existing PR, correctness requested | establish base/head and current evidence -> uncovered local gates -> selected external outcomes -> handoff |
 | CI-only observation | bind exact checks/runs -> observe until terminal or deadline -> CI status handoff; no patch or review by default |
 | PR feedback observation | load available capability -> evaluate bounded snapshot -> refresh -> findings/dispositions/drafts handoff; no posting by default |

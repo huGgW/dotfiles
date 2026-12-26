@@ -34,9 +34,34 @@ Verify transaction boundaries, commit points, retry ownership, cancellation prop
 
 Report clean-code concerns only with material comprehension, change, or reliability impact. Trace responsibilities and reasons to change, misleading names (especially query-like methods that mutate), deeply nested branches, hidden mutable state, ambiguous flag semantics, duplicated policy, and caller ordering required to protect invariants. Show the actual misunderstanding, divergent change, or failure path that the structure enables.
 
-Check both needless indirection and overfragmentation: a flow split into tiny wrappers can hide sequencing and ownership just as a method with unrelated responsibilities can. Preserve cohesive multi-phase operations when their intention and state guarantees are clear. Do not score by lines, function count, or fixed thresholds; do not require tiny methods, ban flags, demand comments, or split coherent flows solely for aesthetics.
+Check both needless indirection and overfragmentation: a flow split into tiny wrappers can hide sequencing and ownership just as a method with unrelated responsibilities can. Preserve cohesive multi-phase operations when their intention and state guarantees are clear. Do not score by lines, function count, or fixed thresholds other than the control-flow nesting criterion below; do not require tiny methods, ban boolean data parameters, demand comments, or split coherent flows solely for aesthetics.
 
 Preserve meaningful failure handling, transactions, authorization, resource cleanup, safety checks, and approved structures. A repair must not multiply DTOs, services, interfaces, or pass-through helpers without a demonstrated responsibility. Prefer the established suitable owner and a direct, intention-revealing contract.
+
+## Control-flow nesting
+
+Apply the nesting levels and severity rules from the main skill's architecture/maintainability lens to changed functions. Look for the main path buried under wrapping `if` blocks, an `else` kept after a branch that always exits, loops whose body nests further decisions, and nested `try` or resource blocks. Show the concrete cost: the branch a maintainer could miss, the condition evaluated at the wrong level, or the depth they must trace to change the main path.
+
+Recommend the smallest flattening that keeps the flow readable:
+
+- Guard clauses with early `return`, `throw`, `continue`, or `break` for preconditions, rejections, and not-applicable items.
+- Removing `else` after an exit and dedenting the rest.
+- Extracting a nested loop body or deep branch into a method named for its intention when it performs a distinct per-item operation or decision. Do not recommend extracting an unnamed fragment or a helper that needs many locals or mutable out-parameters.
+- An idiomatic collection operation or scoped-resource construct (`try`-with-resources, `with`, `defer`, `using`) when it replaces the nesting with equal semantics.
+
+The recommendation must preserve observable behavior. An early exit must not skip cleanup, unlock, rollback, commit, logging, or other side effects that the nested form still ran; `continue`, `break`, and `return` must match the original loop semantics; an inverted guard must cover exactly the complement of the original condition; and condition order, short-circuiting, and exception timing must stay the same. A flattening that changes any of these is a correctness concern, not a readability fix. Respect explicit single-exit or structured-programming project rules.
+
+## Abstraction level and parameters
+
+Check whether a changed function reads at one level of abstraction. A finding needs a flow-coordinating function that also spells out a low-level mechanic, such as parsing, query or string assembly, date or byte arithmetic, or collection bookkeeping, and evidence that the mechanic buries the flow: a maintainer must read through it to see the steps, or the same mechanic is repeated or likely to change independently. Recommend extracting the mechanic into a function named for what it produces. Do not recommend extracting a short, clear mechanic whose best name would only restate its code.
+
+Check new or changed signatures for parameters that hide meaning at call sites:
+
+- A mode parameter, boolean or enum, whose behaviors differ in side effects or required inputs while every caller already knows which one it wants. Show the separate paths and the callers; recommend letting the function do the shared part and each caller perform its own step. Replacing a boolean with an enum that still splits the body this way does not remove the cost.
+- Boolean flags or modes that have grown past simple options: three or more flags, invalid or untested combinations, a mode that turns the body into largely separate code paths, or call sites passing several bare literals (`export(report, true, false, true)`). Recommend moving the differing step to callers, separate functions named for each behavior, an enum for named modes of one behavior, or an existing options or request type. One or two boolean options, especially when call sites name them, and booleans that are data, such as `setEnabled(enabled)`, are not findings; do not recommend splitting them up front.
+- Four or more parameters, or adjacent same-typed parameters whose order is not obvious (`transfer(from, to)` with two strings). Cite the call sites that make a swap or misreading realistic. Recommend an existing request or value type that owns the values, a new one only when it names a real concept, or named arguments. Do not recommend a parameter object only to lower the count.
+
+Apply the main skill's overload guidance: updating in-repository callers is the normal fix, and a verified external contract turns the change into a trade-off to surface, not a defect.
 
 ## Compound Boolean decisions
 

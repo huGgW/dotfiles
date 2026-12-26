@@ -27,7 +27,7 @@ Derive facts from the user prompt and supplied sources. Do not invent missing gu
 
 Assign one primary reader question to each diagram. Overview, partition/routing, idempotency, and atomicity are often related but distinct questions. Split them when one scene would require dense prose, ambiguous legends, or tiny labels. Do not reduce text below the established 16/20/28 hierarchy to preserve a single canvas.
 
-Before drawing a split set, write a split plan with one row per resulting diagram: primary reader question, exactly one catalog ID, and target display profile. Every split result needs its own matching `.excalidraw` source and PNG. Across the set, reuse the same vocabulary, semantic colors, and component names so readers can move between views without relearning the taxonomy.
+Before drawing a split set, write a split plan with one row per resulting diagram: primary reader question, exactly one catalog ID, and target display profile. Every split result needs its own matching `.excalidraw` source and SVG. Across the set, reuse the same vocabulary, semantic colors, and component names so readers can move between views without relearning the taxonomy.
 
 ## Reader Questions Become Tests
 
@@ -54,7 +54,7 @@ Passing JSON checks, rendering successfully, avoiding clipping, generating a lar
 
 ## Target Display Profiles
 
-Choose the profile in the visual brief and inspect the final PNG at that intended whole-image presentation:
+Choose the profile in the visual brief and inspect the validation PNG at that intended whole-image presentation:
 
 | Profile | Default validation box | Validation intent |
 | --- | --- | --- |
@@ -65,10 +65,10 @@ Choose the profile in the visual brief and inspect the final PNG at that intende
 
 Use the user's supplied pixel target when present; otherwise use the profile's default bounding box. Validate reproducibly:
 
-1. Render the final source to its intended final PNG path.
-2. Create a temporary validation raster by aspect-ratio-preserving downscaling the final PNG to fit entirely inside the target bounding box. Letterbox any unused area; never crop or stretch.
+1. Render the final source to a full-size validation PNG in a temporary directory, or to the deliverable path when the user requested PNG.
+2. Create a temporary validation raster by aspect-ratio-preserving downscaling the validation PNG to fit entirely inside the target bounding box. Letterbox any unused area; never crop or stretch.
 3. Read the temporary raster with the image-capable Read tool and evaluate overview, details, and every comprehension question at that size.
-4. Read the original final PNG after the temporary raster to confirm source/render detail and consistency.
+4. Read the full-size validation PNG after the temporary raster to confirm source/render detail and consistency.
 5. Delete or ignore the temporary raster for delivery; it is validation evidence, not a deliverable.
 
 Require both:
@@ -80,7 +80,7 @@ If either fails, the diagram fails regardless of source or PNG dimensions. Simpl
 
 ## Standalone Pass Gate
 
-Before delivery, verify that each final PNG:
+Before delivery, verify that each validation PNG:
 
 - names its subject and primary question clearly enough to stand alone;
 - uses geometry for stages, components, split/merge, ownership, and boundaries;

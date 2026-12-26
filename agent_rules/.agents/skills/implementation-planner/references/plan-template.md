@@ -39,7 +39,7 @@ reviewed. Keep it to roughly one screen; if it grows, it is too detailed.
 
 ## Plan File
 
-Path: `.scratch/plans/<issue-id>.md` (or the `project-architect` `design/` tree).
+Path: `.scratch/plans/<issue-id>.md` (or the `design-workspace` `design/` tree).
 
 ````markdown
 # <issue-id>: <short title>
@@ -90,9 +90,10 @@ allowlist for implementation. Modify/Delete paths must exist today.>
 - <deferred item, post-deploy observation, open question; or "None">
 ````
 
-Zero-Decision self-check before review: no schema, API shape or path, dependency,
-ownership, or edge-case handling is left for the implementer to choose; every
-`open` decision is either resolved or listed in section 10 with its owner.
+Zero-Decision self-check before review: leave no choice affecting the current
+contract or a reachable, material risk to the implementer. Include rare but
+credible paths to serious loss. Verified defaults that suffice need no `D-n`. Resolve each
+`open` decision or list it in section 10 with its owner.
 
 ## Review Record File
 

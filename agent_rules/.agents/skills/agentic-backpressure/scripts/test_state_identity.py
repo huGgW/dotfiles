@@ -2,6 +2,7 @@
 
 import hashlib
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -94,11 +95,64 @@ class StateIdentityTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 self.identity(untracked=[path])
 
-    def test_submodule_mode_rejected(self):
-        self.git("update-index", "--add", "--cacheinfo", f"160000,{self.base},nested")
+    def add_submodule(self):
+        nested = self.root / "nested"
+        subprocess.check_call(["git", "init", "-q", str(nested)])
+        self.git("-C", "nested", "config", "user.name", "Test")
+        self.git("-C", "nested", "config", "user.email", "test@example.invalid")
+        self.git("-C", "nested", "commit", "-q", "--allow-empty", "-m", "first")
+        commit = self.git("-C", "nested", "rev-parse", "HEAD").strip().decode()
+        self.git("update-index", "--add", "--cacheinfo", f"160000,{commit},nested")
 
-        with self.assertRaises(ValueError):
+        return nested
+
+    def test_submodule_pointer_and_checkout_are_both_bound(self):
+        original = self.identity()
+        self.add_submodule()
+        added = self.identity()
+        self.assertNotEqual(original, added)
+        self.git("commit", "-qm", "add submodule")
+        self.assertEqual(added, self.identity())
+
+        self.git("-C", "nested", "commit", "-q", "--allow-empty", "-m", "second")
+        moved = self.identity()
+        self.assertNotEqual(added, moved)
+        self.git("add", "nested")
+        self.assertNotEqual(moved, self.identity())
+
+    def test_uninitialized_submodule_matches_clean_checkout(self):
+        nested = self.add_submodule()
+        checked_out = self.identity()
+        shutil.rmtree(nested)
+        self.assertNotEqual(checked_out, self.identity())
+        nested.mkdir()
+        self.assertEqual(checked_out, self.identity())
+
+    def test_unbound_submodule_content_rejected(self):
+        nested = self.add_submodule()
+        (nested / "untracked").write_bytes(b"pending")
+
+        with self.assertRaisesRegex(ValueError, "nested"):
             self.identity()
+
+        shutil.rmtree(nested / ".git")
+
+        with self.assertRaisesRegex(ValueError, "nested"):
+            self.identity()
+
+    def test_submodule_replaced_by_tracked_files(self):
+        nested = self.add_submodule()
+        self.git("commit", "-qm", "submodule base")
+        self.base = self.git("rev-parse", "HEAD").strip().decode()
+        original = self.identity()
+        self.git("rm", "-q", "--cached", "nested")
+        shutil.rmtree(nested / ".git")
+        (nested / "file.txt").write_bytes(b"inlined\n")
+        self.git("add", "nested")
+        inlined = self.identity()
+        self.assertNotEqual(original, inlined)
+        self.git("commit", "-qm", "inline submodule")
+        self.assertEqual(inlined, self.identity())
 
     def test_tracked_mode_and_symlink_target_changes(self):
         original = self.identity()
