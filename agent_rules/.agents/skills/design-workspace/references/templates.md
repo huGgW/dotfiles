@@ -46,10 +46,46 @@ status: draft
 {Only local context needed next time; link durable decisions instead of repeating why.}
 ```
 
+## Whole-System View — `architecture.md`
+
+Start here for a new project; a small one may need nothing else. Keep it one level
+deep: link to an area's document instead of describing its internals. Status stays
+in `plan.md`. Write choices as they are agreed, not in a batch at the end.
+
+```markdown
+---
+type: Architecture
+title: "{Project} Architecture"
+description: "Destination, areas, and shared choices for {Project}."
+status: draft
+---
+
+# {Project} Architecture
+
+## Destination
+{What reaching the end looks like, and what is out of scope.}
+
+## Areas
+{A small diagram when relationships matter.}
+
+| Area | Responsible for | State it owns | Depends on |
+|---|---|---|---|
+| {Name, linked to its document if one exists} | {One sentence} | {State or none} | {Areas} |
+
+## Shared Choices
+| Choice | Status | Why, and what it replaced if anything |
+|---|---|---|
+| {What every affected area must follow} | Agreed / Proposed / Assumed | {Reason or link} |
+
+## Still Foggy
+- {Something in scope that cannot be asked precisely yet, and what would clarify it}
+```
+
 ## Current Design — Topic or Selected Outcome
 
 Use this shape for problem, concept, architecture overview, operating model, or
-issue-ready detail. Omit irrelevant sections; do not create one file per lens.
+issue-ready detail. Omit irrelevant sections and create a file only for a topic that
+needs one.
 
 ```markdown
 ---
@@ -179,7 +215,7 @@ status: draft
 - Why: {Evidence, criteria, alternatives, and accepted tradeoff; link long analysis.}
 - Consequences: {Constraints, risks, obligations, and delivery/reversal impact.}
 - Related documents: {Actual owner/dependency links.}
-- Supersedes: {Prior important decision, only when relevant.}
+- Replaces: {Prior decision and why it no longer holds, in one line, only when relevant.}
 ```
 
 If `decisions.md` is a catalog, use `type: Decision Catalog` and a compact table of

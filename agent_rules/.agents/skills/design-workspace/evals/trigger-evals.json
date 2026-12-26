@@ -1,0 +1,58 @@
+[
+  {
+    "query": "방금 회의에서 나온 얘기 정리해서 문서로 남겨둬. 결정된 거랑 아직 안 정한 거 구분해서",
+    "should_trigger": true
+  },
+  {
+    "query": "아까 조사한 Kafka 보존 정책 내용 리서치 문서로 저장해줘",
+    "should_trigger": true
+  },
+  {
+    "query": "design/ 폴더 문서들 링크가 깨진 것 같은데 정리해줘",
+    "should_trigger": true
+  },
+  {
+    "query": "합의된 전송 설계를 파트너사에 보여줄 공유용 문서로 만들어줘",
+    "should_trigger": true
+  },
+  {
+    "query": "어제 결정한 거 왜 그렇게 정했는지 기록 남겨줘",
+    "should_trigger": true
+  },
+  {
+    "query": "설계 문서에 operater라고 된 오타만 고쳐줘",
+    "should_trigger": true
+  },
+  {
+    "query": "우리 정산 시스템 너무 커져서 새로 설계하고 싶은데 큰 그림부터 같이 잡아보자",
+    "should_trigger": false
+  },
+  {
+    "query": "쿠폰, 포인트, 멤버십이 다 엉켜 있는데 어떻게 나눠야 할지 모르겠어",
+    "should_trigger": false
+  },
+  {
+    "query": "help me architect a multi-tenant audit log platform, only have a rough idea so far",
+    "should_trigger": false
+  },
+  {
+    "query": "PROJ-123 이슈 구현 계획 세워줘",
+    "should_trigger": false
+  },
+  {
+    "query": "이 PR 코드 리뷰해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "OrderService에서 NPE 나는 거 고쳐줘",
+    "should_trigger": false
+  },
+  {
+    "query": "이 클래스에 전략 패턴 쓰는 게 맞을까?",
+    "should_trigger": false
+  },
+  {
+    "query": "README에 설치 방법 추가해줘",
+    "should_trigger": false
+  }
+]

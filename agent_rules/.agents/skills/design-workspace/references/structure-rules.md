@@ -10,8 +10,9 @@ illustration, not a scaffold to generate:
 ```text
 design/
   index.md                  # useful navigation when multiple topics exist
-  plan.md                   # short resume checkpoint
-  delivery.md               # current selected-scope design
+  architecture.md           # destination, area map, shared choices, foggy parts
+  plan.md                   # short resume checkpoint; the only home for status
+  delivery.md               # design of one area, created when it is deepened
   domain-model.md           # shared concepts, ownership, invariants, vocabulary
   contracts/delivery.md      # one authoritative shared contract
   decisions.md              # optional important decision memory
@@ -26,6 +27,9 @@ output/
     internal-source-map.md  # useful for independently maintained/shared output
 issues/                     # only when persistent issue handoff is requested
 ```
+
+Some projects nest `meeting/`, `external/`, or `issues/` under `design/`. Use that
+location when it exists; do not create a second one at the root.
 
 - Use descriptive kebab-case names. Date-topic meeting names aid retrieval.
 - Do not mandate phase directories, option files, indexes at every level, or a
@@ -83,12 +87,15 @@ alone is not the rationale for important choices.
 ## Proportional Change Handling
 
 1. Identify the authorized changed meaning and owning design. A meeting note,
-   outside update, or output comment is input, not automatic adoption.
+   outside update, or output comment is input, not automatic adoption. Judging
+   whether a new input should change the design belongs to `project-architect`.
 2. Apply the change and compare it once against the authorized input. Preserve
    scope, obligations, numbers, rationale, uncertainty, and unrelated content.
 3. Inspect direct dependents whose relevant meaning could change: shared model,
    contract consumers, linked output sections, and affected existing tickets.
    Continue only while impact continues; no full graph or full-tree audit needed.
+   Replace outdated meaning in the current design so a later session does not
+   follow it. Keep what an important decision replaced as one line in its record.
 4. For renames/moves, check affected links and source mappings. Do not silently
    restructure existing paths without authorization.
 5. Update affected current docs within authorized scope; surface conflicts with

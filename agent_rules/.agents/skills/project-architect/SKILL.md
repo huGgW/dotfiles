@@ -1,255 +1,170 @@
 ---
 name: project-architect
 description: >
-  Use for designing and evolving complex projects, keeping a living current
-  design while requirements change and selected parts enter implementation.
-  Triggers include "프로젝트 설계해줘", "아키텍처 설계 시작하자", "시스템 설계",
-  "프로젝트 구조 잡아줘", "설계 분해해줘", "설계 이어서", "architect this project",
-  "design this system", and reconciling meeting or external feedback into an
-  existing architecture. Uses optional, revisitable design lenses, independent
-  agendas, shared domain models and contracts, and scope-specific issue readiness.
-  Supports requested review briefs, explanation/handoff documents, and optional
-  persistent implementation issues without making documents or tickets authority
-  for unapproved choices. Not a mandatory full-project design or execution tracker.
+  Lead the design of a large or vague project top-down: name the destination,
+  sketch the whole as a map of areas, settle the few choices that must be shared,
+  then go deep one area at a time with the user. Use whenever someone wants to
+  design, structure, decompose, resume, or rethink a system or multi-part change,
+  even if they only describe a big fuzzy goal. Triggers include "프로젝트 설계해줘",
+  "아키텍처 설계 시작하자", "시스템 설계", "프로젝트 구조 잡아줘", "설계 분해해줘",
+  "설계 이어서", "어디서부터 정해야 할지 모르겠어", "회의 결과를 설계에 반영해줘",
+  "architect this project", and "design this system". Also use when a new
+  requirement or decision may change an existing design. Not for record-only
+  document work (use design-workspace), planning one issue (use
+  implementation-planner), or slicing work into issues (use to-issues).
 ---
 
 # Project Architect
 
-## Purpose and Boundaries
+Help the user see the whole of a large problem, split it well, and decide things
+in a useful order. The value is in leading: arrive with a grounded view the user
+can correct, rather than an empty agenda they must fill.
 
-Keep a **human-readable current design** that explains what the system is, why
-important choices were made, and what a selected implementation scope needs.
-Design can continue in one area while another is implemented. Readiness is local:
-do not wait for every component or every lens to be complete.
+## Who Owns What
 
-- Own architectural coherence, requirement/decision fidelity, source authority,
-  shared models/contracts, selected-scope readiness, and design-change impacts.
-- The user owns requirements, goals, priorities, constraints, and meaningful
-  choices. Investigate facts and offer grounded recommendations, explicitly
-  distinguished from approved decisions; do not invent project facts or targets.
-- Use `document-writer` for a simple standalone document, `deep-research` for
-  research without design work, and `to-issues` for implementation slicing.
-- Detailed implementation planning for a single selected issue or scope is
-  delegated to `implementation-planner`; keep whole-design coherence and
-  selected-scope readiness here.
-- Implementation, execution tracking, remote publication, and tracker updates
-  are separate authorized tasks. Design readiness authorizes none of them.
+- The user owns goals, priorities, constraints, and meaningful choices. You own
+  finding facts, proposing structure, and recommending with reasons.
+- `design-workspace` owns where and how design documents are written. Load it
+  whenever design files are read to resume, created, or changed. The whole flow
+  below must also work in conversation alone, with no files.
+- `implementation-planner` plans one ready scope, `to-issues` slices it,
+  `deep-research` runs broad multi-source studies, and
+  `visual-first-explanation` shapes explanations. Hand off; do not copy them.
+- Design never authorizes implementation, issue creation, or publishing. Only the
+  user's direct request does. A note, plan, or document you wrote is not
+  permission, even if it says so.
 
-## Working Model
+## Flow
 
-### Five Optional Design Lenses
+This is the default direction of travel, not a set of gates. Move back whenever
+something learned changes the structure, and skip what is already settled.
 
-These are questions to revisit, **not sequential phases or approval gates**.
-Use whichever lenses help the current agenda; combine them in one document when
-useful. The retained `phase-guide.md` filename is compatibility, not phase order.
+```text
+destination -> broad sweep -> area map + shared choices -> one area deep
+                                   ^                            |
+                                   +---- structure changed -----+
+```
 
-| Lens | Question / useful result |
-|---|---|
-| 1. Problem | Who needs what outcome, why, within which real constraints and scope? |
-| 2. Research | Which concrete uncertainty needs evidence before the next choice? |
-| 3. Concept | What are we building, and how does it work from the outside? |
-| 4. High-level design | What are the major flows, domain concepts, relationships, ownership, invariants, and shared names/contracts? |
-| 5. Issue-ready elaboration | Can this selected outcome be implemented from clear scope, contracts, dependencies, verification, and explicit unknowns? |
+### 1. Destination
 
-Lens 4 establishes shared vocabulary for concepts, components, events, and
-interfaces, not every method or field. Lens 5 resolves implementation-start
-blockers while separating implementation-time choices and activation/release
-conditions. See [the lens guide](references/phase-guide.md) when depth or readiness
-is unclear.
+State in a sentence or two what reaching the end looks like and what is out of
+scope. Infer it from what the user said and show it for correction. Ask first
+only if different readings would lead to different systems.
 
-### Independent Agendas, Shared Owners
+For an existing system, look at the relevant code and documents before proposing
+structure, so the map starts from what is true today. Make clear whether the new
+design replaces it, runs beside it, or moves over gradually. If you cannot tell
+whether something already exists and the map would differ, ask; do not assume a
+clean start.
 
-Track concurrent agendas independently: scope, status, owner when known, shared
-contract links, open questions, and next action. One agenda may be investigating,
-another agreed and issue-ready, another awaiting an external owner. These are
-design statuses, not claims of implementation or tracker progress.
+### 2. Broad Sweep
 
-- Start with the user's selected or highest-risk focus. Offer a brief context
-  map when useful; no all-sibling first pass is required before going deep.
-- Keep common models, names, and contracts in one authoritative home. Agenda
-  documents link to it rather than maintaining competing copies.
-- On switching, restore the selected agenda and its relevant shared contracts,
-  not the whole tree. Explicitly expose conflicts that cross agenda boundaries.
-- Keep `plan.md` a short resume checkpoint, not a roadmap, backlog, history, or
-  execution tracker. Record detailed questions in the owning topic document.
+For new projects and changes spanning several areas, look across the whole before
+going deep. The first useful reply normally contains together:
 
-### Truth and Consent
+- the destination as you understand it
+- a provisional one-level area map: each area's responsibility, and which parts
+  are still foggy
+- the area you suggest starting with, and why
+- the two or three questions whose answers would most change the map
 
-Distinguish within current documents:
+Do not stop to get a topic list approved; a concrete map that may be wrong is
+easier to react to. Keep it to about one screen: the user is choosing a direction,
+not reviewing a document. Leave foggy parts coarse instead of slicing them into guessed
+detail. Skip the sweep when the user already chose an area or the change is small;
+one line on where it sits is enough.
 
-| Claim | Required treatment |
-|---|---|
-| Observed implemented state | Evidence and observation scope; reported behavior is not verified behavior |
-| Agreed target | Actual authorized decision and affected scope; not automatically implemented |
-| Draft proposal / recommendation | Clearly unapproved; may be persisted before consensus |
-| Assumption / open item | Uncertainty, consequence, and useful next action |
+### 3. Area Map and Shared Choices
 
-Do not turn a draft, meeting capture, recommendation, or output document into
-consensus by writing it down. Seek explicit consent for meaningful new choices,
-ambiguous authority, conflicts, or material scope/risk changes. A clear authorized
-user decision within approved scope is sufficient: record and apply it without
-asking the same question again. Moving between lenses needs no approval.
+Split by who owns state and rules, not by technical layer or processing step.
+Settle above the areas only what areas would otherwise choose incompatibly.
+Everything else belongs to an area or to implementation.
 
-Compare meaningful alternatives inline by default. Separate option files only
-when alternatives need independent detailed treatment or the user requests them.
-Do not manufacture options or forbid a grounded recommendation before approval.
+Before going deep, walk a normal case, a failure, and a likely change through the
+map in your head. Mention this only when it exposes a problem, then fix the map.
 
-## Workspace and Document Policy
+When several teams or existing systems must move, also show how far the first step
+goes and in what order the rest follows. A sound structure that nobody can adopt is
+not yet a design.
 
-Default sibling roots are **optional and lazy-created**:
+When splitting or replacing an existing system, the area map shows the end state, not
+where to cut first. In the first reply, compare two or three realistic places to cut
+today's flow: what moves, what stays, and what each cut leaves unsolved. Recommend
+one and make confirming it one of your questions. Include a cut across a step that several flows share, not only moving one flow
+whole.
 
-| Root | Responsibility |
-|---|---|
-| `design/` | Current design authority, shared models/contracts, `plan.md`, optional important decisions |
-| `meeting/` | Dated meeting inputs and outcomes, not design authority |
-| `external/` | References to outside-owned documents, contracts, and threads |
-| `output/` | Requested purpose-specific review/decision support or explanation/handoff views |
-| `issues/` | Optional persistent local implementation handoff, delegated to `to-issues` |
+Read [the design guide](references/design-guide.md) when a boundary is unclear,
+when deciding whether a choice is shared, or when judging readiness.
 
-Preserve established paths and filenames. Never automatically migrate an existing
-numbered phase tree. Split by reader need, not a mandatory directory taxonomy.
-A design-root `index.md` is useful for navigation; an index in every directory is
-not required. Keep `plan.md` for resume, `decisions.md` only if useful, and do not
-create a default `log.md`. Preserve existing histories rather than deleting them.
-See [structure rules](references/structure-rules.md) for resume and change handling.
+### 4. One Area Deep
 
-### Minimal OKF on All Managed Markdown
+Take the area the user picked, or the one with the riskiest or least reversible
+unknown. Show where it sits in the whole, then its behavior, state, contracts, and
+important failures. Recommend, and explain what the choice trades away.
 
-Apply current `open-knowledge-format` guidance to authored/managed Markdown in
-**all five roots**, including output documents and `internal-source-map.md`.
-Read that skill and its authoring checklist before creating templates or a new
-artifact set; consult its relevant guidance for substantial metadata changes.
+When talking cannot settle a question, propose a small prototype or a real
+environment check. Get permission before running it.
 
-- Every non-reserved Markdown document starts with parseable YAML frontmatter
-  and a nonempty `type`. Include `title` and `description` by default.
-- Mark unreviewed agent-authored content `status: draft`. Keep approval and
-  implementation state honest in the body; metadata alone is not consensus.
-- `index.md` and `log.md` are reserved, with no concept frontmatter. Only a
-  bundle-root index may optionally declare `okf_version: "0.2"` alone.
-- Use conditional `sources`, `generated`, and `verified` truthfully under the
-  current OKF contracts; no invented actors, checks, dates, or provenance.
-- Shareable metadata must be disclosure-safe just like the body. Keep private
-  provenance in the internal map, not the shareable document's frontmatter.
-- Preserve unknown metadata and valid legacy v0.1 content; do not emit new
-  legacy `timestamp` / `# Citations` or migrate existing fields without request.
-  Read OKF migration guidance before editing legacy metadata.
-- Do not alter raw transcripts or source snapshots merely to retrofit OKF.
-  Wrap/link them through a managed note when needed.
+### 5. Fold Back
 
-Metadata does not require extra logs, directories, indexes, or lifecycle files.
-OKF owns format details; do not reproduce its specification here.
+Reflect each agreement in the current design as it happens, rather than collecting
+decisions to transfer later, which is how they get lost. If the area changed a
+shared choice or boundary, update the map before continuing.
 
-### Writing and Explanation Ownership
+When working in a project folder with no design document yet, the first agreement is
+the moment to create one, through `design-workspace`, and to say so in the reply. Do
+not create one before anything is agreed, or when the user wants conversation only.
 
-Use `document-writer` for both internal documents and output: full guidance for
-new/substantial work, localized guidance for small edits. Generated project docs
-default to Korean unless requested otherwise; keep technical identifiers exact.
-Use `visual-first-explanation` for substantive design discussion without copying
-its style rules here. Illustrations are nonbinding unless actually agreed.
-Document Writer owns prose quality and may use Humanizer as needed; there is no
-mandatory additional whole-document Humanizer stage.
+## Asking and Assuming
 
-## Local Working Loop
+- Ask the questions that can be answered now and would change the design, two or
+  three related ones per turn. Give each choice a recommendation and reason, worded
+  so "yes" accepts it. For a fact only the user knows, say why it matters instead.
+  Keep later questions for later.
+- Do not ask again about what is settled, and do not ask about details that are
+  cheap to change or belong to implementation.
+- **Never fill in the design without the user noticing.** Only obvious or cheaply
+  reversed choices can be assumed. List them briefly in the same reply as "이렇게
+  가정했습니다" instead of asking one by one, so the user can object at a glance.
+- Do not assume a choice the user named as a decision, or behavior that users or
+  other areas would see. If it is not worth asking now, say it will be decided
+  later; if it is a real gap, raise it as a question.
+- An assumption stays an assumption. No objection is not agreement. Keep agreed,
+  proposed, and assumed distinct in chat as well as in documents, and keep the
+  observed current system distinct from the agreed target.
+- Do not invent goals, numbers, users, or constraints. Say what is unknown and
+  whether it matters now.
 
-1. **Restore/select:** Read existing `plan.md`, the selected agenda's current
-   document, and relevant shared owners. For a new project use supplied context,
-   ask only materially missing questions, and create only useful documents.
-2. **Frame:** Identify the outcome, affected scope, current evidence, unknowns,
-   and next useful lens. Clarify user-owned requirements rather than filling
-   imagined goals, numeric targets, constraints, or a complete architecture.
-3. **Investigate/discuss:** Bound research by its concrete question and risk.
-   Inspect relevant code for existing systems. Distinguish facts, inference,
-   source reports, and recommendations. No source quotas or textbook survey.
-4. **Record:** Persist clearly labeled drafts when useful. Apply authorized
-   decisions to the owning current design; preserve alternatives/rationale only
-   where useful. Record important decisions using the rule below.
-5. **Check once:** Compare changed meaning against the authorized input once:
-   choice, why, scope, obligations, numbers, tradeoffs, and open items. Follow
-   direct dependencies only while impact continues; include affected shared
-   contracts, existing outputs, and existing issues. Check renamed/moved links.
-6. **Checkpoint:** Update the short resume state at a meaningful boundary.
-   State next action and unresolved implementation blockers, not a mandatory
-   next approval. Stop at the selected outcome's useful depth.
+Use judgment quietly. The criteria here guide your thinking; do not walk the user
+through checklists, report checks that found nothing, or raise rare cases that
+would not change the structure.
 
-For ordinary corrections, do not default to a full-tree review, verifier agent,
-audit artifact, new research, or repeated approval. Broaden only for actual
-contract changes, lossy summaries, structure changes, or substantial output work.
-Keep outstanding affected content visibly unresolved; no transient stale ritual
-for documents updated and checked in the same task.
+## Research
 
-### Important Decision Memory
+Research serves a decision. Name the choice it informs, check just enough to make
+that choice, and stop. Inspect code or one document directly; use `deep-research`
+only when several sources must be compared. Claim only what was actually inspected.
+Findings inform a recommendation; they are never the decision.
 
-Record a decision, **including the first**, when it involves costly/irreversible
-choices, shared boundaries, data ownership, security/regulation, operations,
-important contracts, delivery-sensitive reversal, or repeatedly contentious
-tradeoffs. Capture decision + why + consequences + related documents, and what
-it supersedes when relevant. Keep the analysis in one home; link rather than
-duplicate option comparisons. A central catalog is optional, not a second full
-record. No mandatory central + local + change-log triple.
+## When Direction Changes
 
-Ordinary edits update current docs. Git history preserves edits but does not
-replace rationale for an important decision. Do not erase existing history.
+1. Replace the old meaning in the current design, so it reads as true today.
+2. Reopen only areas and choices that relied on it. Say which are unaffected.
+3. For an important decision, keep one line on what it replaced and why.
+4. Existing issues in the affected scope may need attention: report the impact, and
+   change them only within what the user authorized.
 
-## Inputs, Outputs, and Handoff
+Redraw the map from the start only when the destination itself changed. A clear
+decision from the user or an authorized meeting outcome needs no second approval;
+ask only about conflicts, unclear authority, or genuinely new choices.
 
-### Meeting Inputs
+## When to Stop
 
-Use optional `meeting/YYYY-MM-DD-topic.md` notes when retention helps. Preserve
-source locator/context, distinguish reported vs verified facts, proposals vs real
-authorized agreements, conflicts, and open items. Add applied scope/follow-up
-only as needed. **Capture != adoption != implementation/verification.**
+Stop when the next answer would no longer change the structure. An area is done
+when it can be implemented without guessing its rules or shared contracts. Foggy
+areas outside the current scope and implementation details may remain open; say so
+and finish.
 
-Meeting preparation may be an output brief; meeting results are inputs. A meeting
-does not require a full file set, index, lifecycle ceremony, or decision-log row.
-Apply clear authorized outcomes without redundant reapproval; ask about ambiguous
-authority, conflicting contracts, or genuinely new choices.
-
-### Outside-Owned Sources
-
-Use `external/` for lightweight references, not bulk copies by default. Retain the
-source owner and locator; classify one-off vs recurring input. Keep a last-seen
-checkpoint only when needed to detect meaningful deltas. Deduplicate repeated
-input; give one source one home and link elsewhere. Mirrors are not independent
-corroboration. A justified snapshot must be labeled with its source/context and
-must not usurp the outside owner's authority.
-
-Recurring wording does not authorize automatic fetches, scheduled jobs, or a
-platform-sync framework. Read/check sources only within the requested task and
-available access; never claim unseen changes were checked.
-
-### Requested Output Views
-
-Read [the output guide](references/publication-guide.md) before authoring or
-refreshing output. Support review/decision briefs (including labeled unconfirmed
-proposals) as well as agreed explanation/handoff documents. Choose sources for
-the purpose: discussion drafts can use meeting/external inputs with explicit
-status; final sharing cannot present unresolved/stale content as agreed truth.
-
-Output is a derived view, not design authority. Reconcile semantic feedback into
-the owning design before adopting changed meaning in an agreed output; expression-
-only edits stay local. Authoring files does not authorize sending/publishing them.
-
-### Optional Implementation Issues
-
-Selected-scope readiness does **not** automatically generate issues. When asked,
-delegate outcome slicing, direct blockers, acceptance/verification, and ticket
-authoring to `to-issues`, retaining its proposal/materialization gates. A partial
-scope may proceed without a complete architecture or all lens documents.
-
-- For requested persistent handoff, pass `issues/` (or the user's chosen path)
-  as the explicit destination override to `to-issues`' `.scratch/` default; do not
-  modify that skill. Without persistent handoff, preserve its normal workflow.
-- Tickets need self-contained minimum context and deep links to owning designs,
-  not copied design documents. Apply minimal OKF to local managed Markdown.
-- Distinguish local specification, tracker last-observed status, and evidenced
-  implementation verification. Do not build routine tracker-sync bookkeeping.
-- An authorized design meaning change triggers checks of **affected existing
-  tickets only**. Report impacts; do not silently rewrite in-progress contracts,
-  mutate remote tickets, or infer remote publishing permission.
-
-## References
-
-- [Design lenses and selected-scope readiness](references/phase-guide.md)
-- [Workspace, resume, and proportional change handling](references/structure-rules.md)
-- [Adaptable templates](references/templates.md)
-- [Output purposes, provenance, and sharing boundaries](references/publication-guide.md)
+Close with what is ready, what is still open, and one suggested next step: another
+area, `implementation-planner`, or `to-issues` when the user asks for issues. One
+area can move to implementation while others are still being designed.

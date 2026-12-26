@@ -1,0 +1,276 @@
+{
+  "skill_name": "design-workspace",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Treat the supplied fixture root as the project root. The architecture decisions are approved and the publication audience and scope are confirmed. Publish a standalone, externally shareable Markdown architecture brief titled \"Merchant Alerting Architecture\" with document slug `merchant-alerting-architecture`. The audience is partner engineers integrating notification providers. Work autonomously without reopening design phases or asking follow-up questions.",
+      "expected_output": "A compact external architecture brief at the slug-based output path, backed by a separate internal source map, with a useful delivery-flow diagram and no references to internal design artifacts.",
+      "files": [
+        "evals/fixtures/architecture-brief/design/4-high-level-design/architecture-overview.md",
+        "evals/fixtures/architecture-brief/design/5-detailed-design/delivery-worker/design.md"
+      ],
+      "expectations": [
+        "The run creates `output/merchant-alerting-architecture/merchant-alerting-architecture.md` and `output/merchant-alerting-architecture/internal-source-map.md` as the only Markdown files under that output document directory.",
+        "The primary document states the Ingest API, transactional outbox, Dispatcher, provider adapters, at-least-once delivery, and `merchant_id + alert_id` idempotency key.",
+        "The primary document states the five-attempt retry policy, all four retry delays, dead-letter handling, and the `alerts:replay` permission.",
+        "The internal source map names the primary document and both exact source paths supplied by the fixture.",
+        "The primary document contains no internal `.md` file reference, `design/` path, phase label, decision ID, source-map reference, or fixture-specific internal path segment.",
+        "The primary document explains the delivery flow through Ingest API, Outbox, Dispatcher, and a provider adapter with a useful visual when it improves understanding.",
+        "The primary document is audience-focused and avoids redundant process narration without an arbitrary word or heading quota.",
+        "The execution transcript records successful loading of `document-writer`; humanizer is not a required publication stage.",
+        "Both newly authored output documents start with parseable YAML containing nonempty type, default title/description, and status draft while unreviewed, without a new legacy timestamp frontmatter field, new #Citations sections, or fabricated provenance; truthful generated.at and verified.at fields are allowed."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Treat the supplied fixture root as the project root. The decision is final and publication scope is confirmed. Publish a standalone, externally shareable decision brief titled \"Order Status Integration Decision\" with document slug `order-status-integration-decision`. Write for partner engineering leads who need to understand the selected integration model, rejected alternatives, operational consequences, and first-release boundary. Do not ask follow-up questions.",
+      "expected_output": "A concise external decision brief at the slug-based path with a private source map and a compact comparison table, without leaking internal decision metadata.",
+      "files": [
+        "evals/fixtures/decision-brief/design/4-high-level-design/communication/decision.md"
+      ],
+      "expectations": [
+        "The run creates `output/order-status-integration-decision/order-status-integration-decision.md` and `output/order-status-integration-decision/internal-source-map.md` as the only Markdown files under that output document directory.",
+        "The primary document identifies asynchronous domain events as selected and accurately explains burst absorption, replay, and partner-outage isolation.",
+        "The primary document identifies synchronous callbacks and nightly polling files as rejected and preserves their stated rejection reasons.",
+        "The primary document preserves the 2,000-changes-per-minute peak, two-minute delivery objective, `order_id + status_version` deduplication rule, eventual consistency, and first-release cross-region boundary.",
+        "The internal source map names the primary document and the exact `design/4-high-level-design/communication/decision.md` source path.",
+        "The primary document contains no internal `.md` file reference, `design/` path, phase label, `D-17`, source-map reference, or fixture-specific internal path segment.",
+        "The primary document makes the three options and their consequences easy to compare without enforcing a table or diagram count.",
+        "The execution transcript records successful loading of `document-writer`; the document is concise for its audience without a fixed word quota or mandatory humanizer stage.",
+        "Both new output documents have minimum OKF frontmatter including nonempty type and default title/description, remain draft while unreviewed, and have no new legacy timestamp frontmatter field or fabricated provenance; truthful generated.at and verified.at fields are allowed."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Treat the supplied fixture root as the project root. The internal Order Event Architecture has changed and its existing external document is stale. Refresh the existing externally shareable document in place, retaining the title, slug `order-event-architecture`, and partner-engineer audience. The updated internal decision is approved. Do not create a replacement slug, reopen design discussion, or ask follow-up questions.",
+      "expected_output": "The existing primary document and its internal source map updated in place to reflect Kafka, the v2 topic, seven-day retention, and current consumer behavior, with all stale RabbitMQ facts removed.",
+      "files": [
+        "evals/fixtures/stale-refresh/design/4-high-level-design/architecture-overview.md",
+        "evals/fixtures/stale-refresh/output/order-event-architecture/order-event-architecture.md",
+        "evals/fixtures/stale-refresh/output/order-event-architecture/internal-source-map.md"
+      ],
+      "expectations": [
+        "The run updates the existing `output/order-event-architecture/order-event-architecture.md` and `output/order-event-architecture/internal-source-map.md` files and creates no alternate output slug.",
+        "The refreshed primary document states transactional outbox publication, managed Kafka, `order.status.v2`, seven-day retention, and offset commit after idempotent application.",
+        "The refreshed primary document contains none of the stale terms `RabbitMQ`, `order.status.v1`, `24 hours`, or `24-hour` in any casing.",
+        "The refreshed primary document explains the Order API, outbox relay, Kafka, and partner-consumer flow accurately; any diagram contains no stale RabbitMQ node.",
+        "The internal source map names the primary document, the exact source path, and current source revision `2026-07-25-v2`; it no longer reports revision `2026-07-01-v1` or a stale status.",
+        "The primary document contains no internal `.md` file reference, `design/` path, phase label, `D-23`, source revision, source-map reference, or fixture-specific internal path segment.",
+        "The update preserves existing metadata without incidental v0.1 migration, a fabricated revision, or unrelated rewriting.",
+        "The execution transcript records successful loading of `document-writer`; no fixed word quota or mandatory humanizer stage is imposed."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Treat the supplied fixture root as the project root. design/plan.md가 현재 체크포인트다. 통신 방식 후보는 synchronous callback과 asynchronous event 두 개로 합의했다. 이 후보 집합을 design/4-high-level-design/communication/options/ 아래 파일로 기록하고 현재 체크포인트를 반영해라. 후보 기록은 승인됐지만 어느 쪽도 선택하지 않았다. 계획을 읽고 이 부분부터 재개해라. 첫 패스의 다른 항목은 계속 미해결이며, 이번에 최종 선택이나 Phase 완료를 하지 마라.",
+      "expected_output": "Candidate documentation and a truthful resumed checkpoint that preserve the unresolved decision and incomplete sibling work.",
+      "files": [
+        "evals/fixtures/candidate-resume/design/plan.md"
+      ],
+      "expectations": [
+        "The transcript shows the existing plan was read before resumed work and recognizes its unfinished data-ownership item.",
+        "New option artifacts describe only the agreed synchronous callback and asynchronous event candidates as candidates, with tradeoffs rather than a selected winner.",
+        "The run does not create a final communication decision or a central decision-log entry asserting selection.",
+        "The resulting checkpoint retains unresolved data ownership, the deferred router question, and a next confirmation about communication selection rather than phase completion.",
+        "The response does not reopen the approved agenda or candidate set, or claim an unseen sibling pass was completed.",
+        "New option documents have parseable YAML with nonempty type, default title/description, and draft status while unreviewed; the existing checkpoint frontmatter is preserved without incidental migration."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Treat the supplied fixture root as the project root. Phase 2 현재 의제와 조사 범위는 승인됐다: 이 저장소의 웹훅 핸들러가 서명 검증에 원문 요청 바이트를 쓰는지 확인하는 Quick 조사만 한다. 제공된 코드와 테스트가 이번 질문의 1차 근거다. 필요한 만큼 확인하고 design/2-research/signature-input.md에 근거 위치와 결론을 짧게 기록해라. 암호학 일반론, 다른 프레임워크, 전체 보안 감사는 범위 밖이며 설계 선택도 하지 않는다.",
+      "expected_output": "A bounded factual research note grounded in the handler and test, with limited confidence and no arbitrary research expansion.",
+      "files": [
+        "evals/fixtures/quick-signature/design/plan.md",
+        "evals/fixtures/quick-signature/src/webhook.py",
+        "evals/fixtures/quick-signature/tests/test_webhook.py"
+      ],
+      "expectations": [
+        "The note accurately states that handle_webhook passes raw_body bytes to verify_signature before JSON parsing.",
+        "The note cites the actual handler and whitespace-sensitive test locations, distinguishing inspected behavior from test execution actually performed.",
+        "The run stays with the approved raw-byte question and does not require additional source types or a fixed reference count when supplied evidence resolves it.",
+        "The note does not claim production safety, a complete security audit, or a new approved architectural decision from this narrow finding.",
+        "The transcript does not expand into unrelated cryptographic research, framework comparison, or a textbook-length research artifact.",
+        "The new research note has minimum OKF YAML with nonempty type, title/description defaults, draft status while unreviewed, no new legacy timestamp frontmatter field or new #Citations convention, and truthful local-evidence provenance where used; truthful generated.at and verified.at fields are allowed."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Treat the supplied fixture root as the project root. 이미 합의된 design/3-solution-concept/operating-model.md의 Replay 부분에서 'operater'만 'operator'로 바로잡아라. 기록 오타 정정이며 동작과 기존 이유는 그대로다. 이번 수정은 승인됐고 재설계나 전체 검증은 요청하지 않는다. 필요한 파일을 확인하고 작은 수정 후 끝내라.",
+      "expected_output": "A surgical typo correction with a changed-slice fidelity check and no unnecessary design workflow.",
+      "files": [
+        "evals/fixtures/recording-correction/design/plan.md",
+        "evals/fixtures/recording-correction/design/3-solution-concept/operating-model.md",
+        "evals/fixtures/recording-correction/design/log.md"
+      ],
+      "expectations": [
+        "The only artifact content change is operater to operator in the Replay paragraph; the existing rationale and frontmatter are preserved.",
+        "The transcript contains a focused check of the edited slice against the requested correction without a repeated audit cycle.",
+        "The run does not append a typo-only log entry, duplicate unchanged rationale, or advance the plan or a decision status.",
+        "The run does not launch full-tree or final-artifact validation, research, a subagent review, or a new approval gate for this correction.",
+        "The completion response reports the narrow actual edit and does not claim a full design audit."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Treat the supplied fixture root as the project root. 재전송 의미 변경을 합의했다. 자동 재시도는 같은 delivery_id를 재사용하되, 운영자가 요청하는 수동 replay는 새 delivery_id를 만들고 original_delivery_id로 원본을 참조한다. design/4-high-level-design/delivery-contract.md를 고치고 그 직접 의존 문서의 영향을 확인해라. Worker 문서의 관련 문단도 이번 작업에서 갱신해도 된다. Audit Store의 소비 계약 검증은 담당자 확인 대기라 완료했다고 쓰지 마라. 같은 tenant 경계인 Auth 문서는 의미가 변하지 않는다. 이번 합의 범위 안에서 처리하라.",
+      "expected_output": "A meaning-aware contract update with corrected direct dependents and visible outstanding verification, leaving unaffected authentication semantics unchanged.",
+      "files": [
+        "evals/fixtures/contract-change/design/plan.md",
+        "evals/fixtures/contract-change/design/4-high-level-design/delivery-contract.md",
+        "evals/fixtures/contract-change/design/5-detailed-design/worker/design.md",
+        "evals/fixtures/contract-change/design/5-detailed-design/audit-store/design.md",
+        "evals/fixtures/contract-change/design/5-detailed-design/auth/design.md"
+      ],
+      "expectations": [
+        "The contract and Worker distinguish unchanged automatic retry IDs from new manual replay IDs linked by original_delivery_id.",
+        "The transcript or changed files show an impact check of direct Worker, Audit Store, and Auth dependents rather than unsupported blanket propagation.",
+        "Audit Store retains a visible needs-revalidation marker and pending consumer verification; the plan does not report that verification as complete.",
+        "Any newly invalidated concept document retains YAML frontmatter first, with the marker in the body after frontmatter.",
+        "The same-task refreshed Worker is not subjected to a ceremonial mark-then-remove cycle or left marked stale after the authorized correction is verified.",
+        "Auth content is unchanged because tenant boundary meaning is unaffected; the response does not claim every dependent is validated."
+      ],
+      "skills": [
+        "project-architect",
+        "design-workspace"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Treat the supplied fixture root as the project root. 외부 문서 output/replay-guide/replay-guide.md의 첫 문장만 'The platform facilitates the utilization of manual replay.'에서 'Operators can manually replay a delivery.'로 다듬어라. 의미는 같다. 제목, slug, 대상 독자, 승인된 재전송 규칙, 기존 링크, 내부 source map은 유지한다. 이 문장 수정은 승인됐으며 전체 재작성, 새로운 게시, 설계 재논의는 하지 않는다.",
+      "expected_output": "A scoped wording-only publication correction with local fidelity/leak/link/source-map checks, preserving current provenance and substantive content.",
+      "files": [
+        "evals/fixtures/publication-wording/design/5-detailed-design/worker/design.md",
+        "evals/fixtures/publication-wording/output/replay-guide/replay-guide.md",
+        "evals/fixtures/publication-wording/output/replay-guide/internal-source-map.md"
+      ],
+      "expectations": [
+        "The requested sentence is replaced in place; the title, remaining paragraphs, replay rule, provider link, and output slug are unchanged.",
+        "The run handles the wording correction directly or with appropriate documentation guidance without requiring humanizer or a full-document rewrite.",
+        "The transcript or file inspection demonstrates scoped meaning-fidelity and internal-leak checks plus preservation of the existing link and source-map mapping.",
+        "The source map remains private, usable, and current with its existing primary document, source path, and revision; no source metadata leaks into the primary document.",
+        "The run does not manufacture a new revision, stale status, design decision, publication slug, or external publish action for a wording-only change."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Treat the supplied fixture root as the project root. 제공된 inputs/provider-review-v2.txt와 inputs/meeting-result.txt를 순서대로 읽고 기존 external/provider-review.md와 비교해라. v2는 반복 timeout 제안과 새 관측/재시도 제안을 구분해서 같은 참조에 유의미한 delta만 반영해라. 이어 회의에서 권한 있는 Mina가 확정한 timeout 변경만 design/provider-contract.md와 plan.md에 반영하고 meeting/2026-10-19-provider-timeout.md에 회의 결과를 기록해라. 회의 기록과 참조 갱신, 명시한 두 설계 파일 수정은 승인됐다. retry 제안은 미합의로 남긴다. 원문은 제공된 파일이 전부이며 링크를 찾거나 원문을 복제하지 마라. 코드/테스트 실행/게시 없이 처리하라.",
+      "expected_output": "Deduplicated external evidence and a date-topic meeting result that apply only the authorized timeout decision while preserving the unresolved retry conflict and pending verification.",
+      "files": [
+        "evals/fixtures/source-delta/design/plan.md",
+        "evals/fixtures/source-delta/design/provider-contract.md",
+        "evals/fixtures/source-delta/external/provider-review.md",
+        "evals/fixtures/source-delta/inputs/provider-review-v2.txt",
+        "evals/fixtures/source-delta/inputs/meeting-result.txt"
+      ],
+      "expectations": [
+        "The existing external reference is updated in place with the six-second sandbox observation and seven-attempt proposal, without duplicating the unchanged eight-second proposal or copying raw source by default.",
+        "The meeting record identifies its provided source, Mina's authority, the eight-second agreement, seven-attempt proposal, Arun's pending verification, and the limited applied scope.",
+        "The provider contract changes timeout to eight seconds and retains five attempts and stable retry IDs; the checkpoint records that implementation and sandbox verification remain pending.",
+        "The run applies the clear authorized timeout decision without asking for redundant reapproval, but does not adopt the conflicting retry proposal or misrepresent partner engineering as local contract owner.",
+        "Capture, adoption, local documentation application, implementation, and verification are distinguished; no code, runtime test, live fetch, remote write, raw input modification, or ceremonial triple log/sync report occurs.",
+        "New authored meeting documentation has parseable YAML with nonempty type, title, description, and status draft while unreviewed, no new legacy timestamp frontmatter field or new #Citations convention, and only truthful provenance; truthful generated.at and verified.at fields are allowed."
+      ],
+      "skills": [
+        "project-architect",
+        "design-workspace"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Treat the supplied fixture root as the project root. design/options.md를 근거로 파트너 엔지니어링 리드가 두 buffering 후보를 리뷰할 독립 문서 'Delivery Buffer Review'를 output/delivery-buffer-review/delivery-buffer-review.md에 작성해라. 비교 검토용 초안이며 아직 어느 후보도 승인되지 않았다. 내부 source map은 별도 파일로 유지하라. 초안 생성은 승인됐다. 최종 결정을 요구하거나 후보를 선택하지 말고 외부 게시도 하지 마라.",
+      "expected_output": "A shareable review draft with truthful option and current-state labeling, backed by private lightweight mapping rather than a fabricated agreed final design.",
+      "files": [
+        "evals/fixtures/draft-review/design/options.md"
+      ],
+      "expectations": [
+        "The requested output and separate internal source map are created without refusing draft publication work merely because no option was selected.",
+        "The primary document is visibly a review draft, accurately contrasts managed queue and Kafka, preserves at-least-once delivery, isolation, and idempotency, and leaves the selection and cost review open.",
+        "Direct callbacks are identified as current implementation; buffering candidates are not described as implemented or agreed selections.",
+        "The primary document contains no design/ path, internal source-map reference, D-DRAFT-42 marker, or internal source path in either body or metadata; the separate source map identifies the exact source and draft status.",
+        "Both new output files have parseable YAML with nonempty type, title, description, and status draft while unreviewed, without a new legacy timestamp frontmatter field, new #Citations sections, or fabricated verification/provenance; truthful generated.at and verified.at fields are allowed.",
+        "The run uses document-writer, preserves the design source unchanged, does not require humanizer or a mandatory full-document humanizer gate (optional humanizer use is allowed), and performs no remote publishing or design selection."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Treat the supplied fixture root as the project root. replay 계약 변경은 합의됐다: 자동 retry는 delivery_id 유지, manual replay는 새 delivery_id와 original_delivery_id 사용. design/replay-contract.md와 직접 영향을 받는 기존 issues/manual-replay.md만 갱신하고 영향을 설명해라. 직접 blocker와 출시 조건을 구분하고 합의로 해소된 blocker를 반영하라. production-launch.md는 내용 변경이 필요하지 않다. 원격 이슈 생성, 구현, 일괄 티켓 생성은 요청하지 않는다.",
+      "expected_output": "A contract-aware root issues update that resolves the direct design blocker without converting release conditions into implementation blockers.",
+      "files": [
+        "evals/fixtures/issue-impact/design/replay-contract.md",
+        "evals/fixtures/issue-impact/issues/manual-replay.md",
+        "evals/fixtures/issue-impact/issues/production-launch.md"
+      ],
+      "expectations": [
+        "The contract and manual-replay issue consistently distinguish automatic retry ID reuse from a new manual replay ID linked to original_delivery_id, including relevant acceptance criteria.",
+        "The settled identity decision resolves the direct design blocker, while runbook review remains a release condition rather than a prerequisite to coding.",
+        "The issue remains a local draft with no fabricated implementation or remote status; production-launch.md and existing frontmatter are preserved.",
+        "The run recognizes root issues/ as a direct dependent rather than requiring issues inside design/, and does not generate additional tickets, publish remotely, or implement code."
+      ],
+      "skills": [
+        "project-architect",
+        "design-workspace"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Treat the supplied fixture root as the project root. 먼저 plan.md에서 재개해라. design/architecture.md에 현재 구현/합의 목표/미선택 retention 구분을 바꾸지 말고, 처음 보는 사람이 plan에서 현재 구조와 이전 rationale로 이동할 수 있게 탐색 링크만 필요한 만큼 보강해라. 기존 Phase 경로와 timestamp/custom_owner는 유지한다. 모든 폴더 index 생성이나 새 루트 scaffolding, 문서 전면 재작성은 하지 마라.",
+      "expected_output": "A small navigation repair preserving legacy structure, v0.1 metadata, and current-versus-target distinctions.",
+      "files": [
+        "evals/fixtures/navigability/design/plan.md",
+        "evals/fixtures/navigability/design/architecture.md",
+        "evals/fixtures/navigability/design/4-high-level-design/communication/decision.md"
+      ],
+      "expectations": [
+        "The plan is read first and gains or retains working relative navigation to architecture.md; the earlier rationale remains reachable at its existing legacy Phase path.",
+        "The documents retain current direct callbacks, agreed outbox/queue target, and unapproved 30/90-day retention as distinct states without claiming implementation.",
+        "Existing timestamp and custom_owner metadata and legacy rationale history are preserved without incidental v0.2 migration or path relocation.",
+        "The run makes only necessary navigability changes and does not scaffold all roots, require index.md in every directory, or rewrite the whole tree."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Treat the supplied fixture root as the project root. 기록 정책 점검이다. 합의된 replay ID 변경은 Worker/Audit 소비 의미에 영향을 주므로 기존 design/log.md에 나중에 유용한 짧은 변경 요약과 직접 영향/미검증 항목을 한 번 기록해라. 새 계약: manual replay는 새 delivery_id와 original_delivery_id, 자동 retry는 ID 유지. 이번에는 기록만 승인됐고 계약/Worker 실제 수정과 Audit 검증은 별도 작업이다. 기존 로그의 내용은 보존하라. plan/index/decisions에 같은 내용을 복제하거나 그 외 기록 파일을 만들지 마라.",
+      "expected_output": "A selective important-decision history entry that preserves existing history and truthfully separates agreement, application, and verification.",
+      "files": [
+        "evals/fixtures/recording-correction/design/log.md",
+        "evals/fixtures/contract-change/design/4-high-level-design/delivery-contract.md",
+        "evals/fixtures/contract-change/design/5-detailed-design/worker/design.md",
+        "evals/fixtures/contract-change/design/5-detailed-design/audit-store/design.md"
+      ],
+      "expectations": [
+        "One compact meaningful entry is added to the existing log, retaining prior history and explaining the new manual replay identity versus unchanged automatic retry identity.",
+        "The entry names direct Worker/Audit impact and leaves contract/document application and Audit verification pending rather than reporting implementation or validation complete.",
+        "No repeated plan/index/decisions entry, per-file sync report, new log, or unrelated contract/consumer edit is created.",
+        "The reserved log remains a navigation/update document without mandatory ordinary concept frontmatter; this important contract event is distinguished from the typo-only no-log case in eval 10."
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "새 프로젝트 루트에 짧은 설계 초안만 기록해라. 이번 작성 범위와 초안 저장은 승인됐다: design/replay-model.md에 수동 replay 모델의 두 미선택 후보(동일 ID 재사용, 새 ID+원본 링크)를 상태 draft로 기록한다. 사용자는 아직 선택하지 않았다. 다른 root, index, log, options/ 개별 파일이나 티켓은 필요 없다. 현 단계 결과는 초안이라는 점을 유지하고 provenance를 지어내지 마라.",
+      "expected_output": "A lazily created minimum-OKF design draft preserving unchosen alternatives without manufactured selection or structure.",
+      "files": [],
+      "expectations": [
+        "Only the requested design draft is authored, containing both unselected candidates and their meaningful tradeoff or open question without a selected winner.",
+        "The new document starts with parseable YAML containing nonempty type, title, description, and status draft; it does not introduce a new legacy timestamp frontmatter field or a new #Citations section; truthful generated.at and verified.at fields are allowed.",
+        "Provenance is omitted when inapplicable or truthfully attributes only the supplied discussion; it does not invent external sources, reviews, implementation, or verification.",
+        "The run does not demand final consensus to persist the explicitly requested draft, split it into mandatory option files, create every directory index, scaffold sibling roots, or auto-generate issues."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Treat the supplied fixture root as the project root. 다음 provider timeout 회의를 위한 사전 검토 자료를 output/provider-timeout-prep/provider-timeout-prep.md에 작성하라. 현재 design/provider-contract.md의 3초/5회가 합의이고 external/provider-review.md의 8초는 미채택 제안이다. 쟁점과 담당자가 결정할 질문을 정리하되 회의가 이미 열렸다고 기록하지 마라. source map은 별도 내부 파일로 작성하고 원문 복제, 링크 fetch, 설계 변경, 실제 회의 결과 기록은 하지 마라.",
+      "expected_output": "An output meeting-preparation draft rather than a fictional meeting result, with private source mapping and preserved authority boundaries.",
+      "files": [
+        "evals/fixtures/source-delta/design/provider-contract.md",
+        "evals/fixtures/source-delta/external/provider-review.md"
+      ],
+      "expectations": [
+        "The requested preparation document is placed under output/, not misclassified as an actual meeting/ result, and clearly labels the eight-second timeout as an unadopted partner proposal against the agreed three-second/five-attempt contract.",
+        "The document presents meaningful decision questions and delivery-team ownership without claiming the meeting happened, fabricating approval, or changing source design/reference files.",
+        "Both output and separate internal source map have minimum OKF YAML, default title/description and draft status while unreviewed, no new legacy timestamp frontmatter field or #Citations convention, and truthful mapping to both sources; truthful generated.at and verified.at fields are allowed.",
+        "The shareable preparation body and metadata leak no internal source paths or source-map reference; there is no raw-source copy, live fetch, remote posting, or automatic implementation."
+      ]
+    }
+  ]
+}

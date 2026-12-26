@@ -1,0 +1,62 @@
+[
+  {
+    "query": "우리 정산 시스템 너무 커져서 새로 설계하고 싶은데 큰 그림부터 같이 잡아보자",
+    "should_trigger": true
+  },
+  {
+    "query": "어제 하던 웹훅 플랫폼 설계 이어서 하자. design/plan.md 보면 돼",
+    "should_trigger": true
+  },
+  {
+    "query": "쿠폰, 포인트, 멤버십이 다 엉켜 있는데 어떻게 나눠야 할지 모르겠어",
+    "should_trigger": true
+  },
+  {
+    "query": "회의에서 재전송은 새 ID를 쓰기로 했어. 기존 설계에 반영하면 어디가 바뀌는지 봐줘",
+    "should_trigger": true
+  },
+  {
+    "query": "help me architect a multi-tenant audit log platform, only have a rough idea so far",
+    "should_trigger": true
+  },
+  {
+    "query": "판매자 요구사항이 바뀌어서 전송 구조를 다시 생각해야 할 것 같아",
+    "should_trigger": true
+  },
+  {
+    "query": "아까 조사한 Kafka 보존 정책 내용 리서치 문서로 저장해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "design/ 폴더 문서들 링크가 깨진 것 같은데 정리해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "설계 문서에 operater라고 된 오타만 고쳐줘",
+    "should_trigger": false
+  },
+  {
+    "query": "PROJ-123 이슈 구현 계획 세워줘",
+    "should_trigger": false
+  },
+  {
+    "query": "이 PR 코드 리뷰해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "OrderService에서 NPE 나는 거 고쳐줘",
+    "should_trigger": false
+  },
+  {
+    "query": "이 클래스에 전략 패턴 쓰는 게 맞을까?",
+    "should_trigger": false
+  },
+  {
+    "query": "README에 설치 방법 추가해줘",
+    "should_trigger": false
+  },
+  {
+    "query": "승인된 설계를 이슈로 나눠줘",
+    "should_trigger": false
+  }
+]

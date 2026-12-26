@@ -25,7 +25,7 @@ eligible for final agreed explanation.
 3. Apply `document-writer`: full guidance for a new document/major rewrite,
    localized guidance for a small edit. It owns readability and any needed
    Humanizer use; no mandatory separate full-document stage.
-4. Organize around the reader's questions, not lens order, directory layout, or
+4. Organize around the reader's questions, not design order, directory layout, or
    discussion chronology. Include the essential context rather than requiring
    readers to open internal design files. Use meaningful visuals/examples under
    delegated writing guidance, not a duplicate style checklist here.
@@ -94,6 +94,8 @@ existing source maps intact on scoped edits, updating only affected mappings.
   stale/blocked scope in the private map or appropriate checkpoint. Remove that
   state only after the relevant check succeeds. No transient stale ritual for
   changes completed and checked now.
+- A refreshed document describes the current design. Remove the replaced content, and
+  add a comparison with the previous version only when the reader asked for one.
 - If only source formatting changed, confirm unchanged meaning and adjust only
   necessary mapping details. Do not rewrite the output or update unrelated
   metadata. A missing source blocks only claims that actually depend on it.
