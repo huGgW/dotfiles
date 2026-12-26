@@ -11,7 +11,6 @@ stow_common() {
 
     $StowOnHome \
         ghostty \
-        ideavim \
         nvim \
         neovide \
         starship \
