@@ -51,7 +51,7 @@ first. A flow diagram alone is not enough.
   the user later asks for a comment, treat it as a separate step and confirm
   whether to create a new comment or edit an existing one.
 - **User decisions are inputs.** When the user states a policy decision
-  ("A/B migration blocks all refunds"), use it as a requirement to trace
+  ("cancelled orders cannot be reopened"), use it as a requirement to trace
   against. Do not reopen it.
 
 ## Workflow
@@ -70,7 +70,7 @@ Resolve exactly what is being walked through before reading code:
 
 Compare against the merge base so base-only changes are not attributed to the
 PR. Watch for a wrong base (for example a PR targeting a feature branch rather
-than `exp`).
+than the integration branch).
 
 ### 2. Classify the changed files
 
@@ -109,15 +109,13 @@ exception, or settlement routine), name that mechanism and say whether the PR
 reuses it, duplicates it, or deliberately diverges from it.
 
 For project-specific layer names, policy sources, and domain lenses, read the
-matching file under `references/`:
-
-- `references/ch-dropwizard.md`: ch-dropwizard (Process / Behavior /
-  InternalBehavior / DAO layering, Billing edition27, policy source authority).
+target repository's own guidance: `AGENTS.md`, `AGENTS.local.md`, and the
+documents they link. Do not store project-specific guidance in this skill.
 
 ### 4. Collect the "why"
 
 Read the PR body, linked issue, commit messages, and the policy sources named
-in the project reference. Treat these as rationale claims, not proof. Record
+in the project guidance. Treat these as rationale claims, not proof. Record
 the source of each reason. If no reason is found, say so ("근거 미기재") rather
 than inventing one.
 
@@ -169,7 +167,7 @@ Separate the normal (synchronous) path from recovery/background paths.
 ### 5. 새로 추가된 구성요소         (only when new types/exceptions/limits/overloads/DTOs/config appear)
 | 구성요소 | 추가 이유 (출처) | 기존 대안 | 판단 |
 |---|---|---|---|
-| `NewXException` | ... | `BillExistingException` | 대체 가능 / 불가 조건: ... |
+| `NewXException` | ... | `ExistingException` | 대체 가능 / 불가 조건: ... |
 
 ### 6. 정책 대조                   (only when behavior encodes business policy)
 | 동작 | 근거 | 등급 |
@@ -204,8 +202,8 @@ Separate the normal (synchronous) path from recovery/background paths.
   `git log -S`/`git blame` with commit and author. Do not answer from memory of
   the diff.
 - **Name things by responsibility.** If a new name does not match the layer or
-  owning domain (for example a Post-side publishing flow named as a generic
-  Billing pre-charge), point it out as a question in section 5 or in the
+  owning domain (for example an order-specific flow named as a generic
+  payment step), point it out as a question in section 5 or in the
   closing questions.
 - **One fact, one place.** Do not narrate a diagram node by node. Put each fact
   in the table or diagram that owns it.
