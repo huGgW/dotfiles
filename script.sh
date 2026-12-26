@@ -7,6 +7,7 @@ stow_common() {
     mkdir -p "$HOME/.agents/skills"
     mkdir -p "$HOME/.config/opencode"
     mkdir -p "$HOME/.config/herdr"
+    mkdir -p "$HOME/.config/nvim"
     mkdir -p "$HOME/.pi/agent"
 
     $StowOnHome \
@@ -28,9 +29,11 @@ stow_common() {
 stow_macos() {
     mkdir -p "$HOME/.config/karabiner"
     mkdir -p "$HOME/.config/rex"
+    mkdir -p "$HOME/.config/rift"
 
     $StowOnHome \
         aerospace \
+        rift \
         karabiner \
         rex \
         hammerspoon
